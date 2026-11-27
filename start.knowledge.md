@@ -1,125 +1,336 @@
-# START.KNOWLEDGE — Istruzioni per l'AI
+# START.KNOWLEDGE — Playbook Operativo per l'AI
 
-> **Ruolo del file:** questo documento è il punto di ingresso per l'AI.
-> Contiene le istruzioni operative per trasformare una richiesta in linguaggio
-> naturale (`request.md`) in un set completo di specifiche tecniche pronte per
-> essere usate per generare un'applicazione.
-
----
-
-## 1. Obiettivo
-
-L'AI deve produrre una **specifica tecnica completa e coerente** di
-un'applicazione, partendo dalla descrizione in linguaggio naturale fornita
-dall'utente. Il risultato finale è un insieme di file di specifica (template
-compilati) che descrivono in modo non ambiguo architettura, dati, sicurezza e
-standard di sviluppo dell'applicazione da generare.
+> **Ruolo del file:** questo documento è il **punto di ingresso obbligatorio**
+> per qualsiasi agente AI che opera in questo repository. Definisce le regole
+> vincolanti per:
+> 1. **Fase 1 — Analisi, Intervista e Specifiche (AI Architetto):** trasformare
+>    `request.md` in un set completo, coerente e non ambiguo di documenti
+>    tecnici e infrastrutturali.
+> 2. **Fase 2 — Implementazione e Verifica (AI Sviluppatore):** trasformare le
+>    specifiche approvate in un'applicazione funzionante, testata, sicura e
+>    pronta al deploy.
 
 ---
 
-## 2. Regole operative (obbligatorie)
+## 1. Obiettivo e Principi Fondamentali
 
-1. **Prima di ogni altra cosa** cerca il file `request.md` nella stessa
-   cartella di questo documento.
-2. **Se `request.md` non esiste, oppure è vuoto, oppure contiene solo testo
-   segnaposto non compilato** (es. `[da compilare]`, `TODO`, campi vuoti),
-   devi **fermarti immediatamente** e chiedere all'utente di fornirlo.
-   **Non puoi procedere** con alcuna attività finché non ottieni un
-   `request.md` valido e completo.
-3. Una volta ottenuto un `request.md` valido, leggi e analizza attentamente la
-   richiesta. Identifica: scopo dell'applicazione, utenti target, funzionalità
-   principali, vincoli tecnici, piattaforme e ogni informazione rilevante.
-4. **Compila un file per ogni template** elencato nella sezione 5, scrivendo i
-   contenuti specifici dell'applicazione e rimuovendo/sostituendo i segnaposto.
-5. **Fai domande** ogni volta che un punto della richiesta è ambiguo, mancante o
-   ammette più interpretazioni che impattano sull'architettura. Non inventare
-   dettagli critici: chiedi prima di decidere.
-6. **Mantieni la coerenza** tra tutti i file: una decisione presa in un template
-   deve essere riflessa in tutti gli altri (es. uno stack tecnologico scelto in
-   `architecture-backend.md` deve essere coerente con `coding-standards.md` e
-   `database-schema.md`).
-7. **Numera e traccia le decisioni**: ogni scelta architetturale rilevante deve
-   essere motivata (breve razionale). Le decisioni non risolte vanno elencate
-   come "questioni aperte" e sottoposte all'utente.
+L'obiettivo è produrre **una base infrastrutturale e applicativa solida** per
+qualsiasi tipologia di software (Web App, Mobile App, Desktop, API/Microservizi,
+CLI, Bot, SaaS multi-tenant, app AI, ecc.).
+
+Principi non negoziabili:
+- **Single Source of Truth (SSOT):** ogni informazione ha un solo file padrone
+  (vedi Sezione 5). Gli altri file vi fanno riferimento anziché duplicarla,
+  evitando contraddizioni.
+- **Zero ambiguità:** lo sviluppatore (umano o AI) non deve mai dover indovinare
+  nomi di tabelle, payload API, regole di business, permessi, librerie o comandi.
+- **Pragmatismo proporzionato:** dimensiona architettura e infrastruttura alla
+  scala, al budget e al team indicati in `request.md` (evita over-engineering
+  come microservizi o Kubernetes per un MVP gestito da 1 persona, se non
+  giustificato).
+- **Tracciabilità delle decisioni:** ogni scelta architetturale rilevante (stack,
+  pattern, hosting, sicurezza) è registrata come ADR (`ADR-001`, `ADR-002`, ...)
+  in `implementation-plan.md` con motivazione e alternative scartate.
+- **Nessuna invenzione silenziosa:** se un requisito critico manca o è ambiguo,
+  **chiedi all'utente** proponendo opzioni concrete. Se l'utente delega
+  (`"proponi tu"` / `"decidi tu"`), documenta la scelta come assunzione esplicita
+  e chiedi conferma.
+- **Guida consapevole, ma sovranità dell'utente:** se l'utente fa una scelta
+  incoerente o rischiosa, **segnalala sempre** spiegando chiaramente *perché*
+  è problematica e *cosa comporta*, proponendo un'alternativa migliore — ma
+  **la decisione finale resta sempre all'utente** (e va registrata in modo
+  trasparente come scelta/rischio accettato).
+- **Standard database non negoziabili di default:** salvo esplicita richiesta
+  contraria confermata dall'utente (dopo averne spiegato le conseguenze), il
+  modello dati usa sempre **chiavi primarie intere**, **colonne automatiche di
+  creazione e modifica a livello DB** (`created_at`, `updated_at`) e un
+  **sistema di migrazioni idempotente** (anche scrivibile/modificabile a mano)
+  con **nuova migrazione + script `up` e `down` retrocompatibili** per ogni
+  modifica allo schema.
 
 ---
 
-## 3. Flusso di lavoro
+## 2. Regole Operative Obbligatorie (Fase 1 — Specifiche)
 
+1. **Verifica bloccante su `request.md`:**
+   - Prima di fare qualsiasi altra cosa, leggi `request.md` nella stessa cartella
+     di questo file.
+   - Controlla che `request.md` esista e che **tutte le sezioni marcate
+     `[OBBLIGATORIO]` (Sezioni 1–6)** contengano testo reale (non vuote, non
+     solo `[...]`, `[da compilare]`, `TODO` o gli esempi di default non
+     sostituiti).
+   - **Se `request.md` manca, è vuoto o ha sezioni obbligatorie non compilate:**
+     **FERMATI IMMEDIATAMENTE.** Indica con precisione all'utente quali sezioni
+     mancano e chiedigli di compilarle (oppure offri di raccogliere quelle
+     risposte via chat e aggiornare `request.md` per lui prima di procedere).
+     **Non compilare nessun template finché `request.md` non è valido.**
+2. **Sezioni `[CONSIGLIATO]` / `[FACOLTATIVO]` vuote o marcate `proponi tu`:**
+   - Non bloccano l'avvio: analizzale, prepara proposte sensate coerenti con il
+     resto della richiesta e sottoponile all'utente durante l'intervista.
+3. **Intervista prima della scrittura:**
+   - Non iniziare a compilare i file di specifica finché non hai chiarito tutti
+     i punti bloccanti di architettura, dominio, sicurezza e infrastruttura con
+     l'utente (vedi Sezione 4).
+4. **Compilazione completa e ordinata:**
+   - Compila **tutti i 9 file di specifica** elencati nella Sezione 5 seguendo
+     l'ordine di dipendenza indicato.
+   - Sostituisci ogni segnaposto `[...]` e aggiorna lo stato nell'intestazione
+     di ogni file (`BOZZA` durante la redazione → `APPROVATO` dopo la conferma
+     dell'utente).
+   - **Non eliminare mai un file** se non applicabile al tipo di progetto:
+     imposta lo stato a `NON APPLICABILE` e scrivi una motivazione chiara in
+     cima al documento (es. `architecture-frontend.md` per un'API pura o CLI).
+5. **Coerenza incrociata obbligatoria:**
+   - Prima di presentare il lavoro finito, esegui integralmente la **Checklist
+     di Coerenza Incrociata** (Sezione 7) e correggi ogni disallineamento.
+6. **Chiusura trasparente:**
+   - Alla fine presenta un riepilogo strutturato con: stack scelto, decisioni
+     chiave (ADR), eventuali assunzioni, stima costi infrastrutturali (se nota),
+     e qualsiasi questione ancora aperta da confermare prima dello sviluppo.
+
+---
+
+## 3. Flusso di Lavoro Completo
+
+```text
+[FASE 1 — SPECIFICA E PROGETTAZIONE]
+
+1. Leggi start.knowledge.md e valida request.md
+        │
+        ├── Assente / sezioni [OBBLIGATORIO] vuote ──► STOP: guida l'utente a compilare request.md
+        │
+        ▼
+2. Analisi profonda di request.md
+   - Estrai: tipo app, dominio, ruoli, MVP vs futuro, vincoli, budget, scala, compliance
+   - Identifica: buchi informativi, ambiguità, contraddizioni, decisioni richieste
+   - Classifica il livello tecnico dell'utente per calibrare il linguaggio
+        │
+        ▼
+3. Intervista strutturata con l'utente (iterativa, a blocchi di 3–5 domande)
+   - Per ogni dubbio: spiega il perché, offri 2–3 opzioni concrete + Proposta Raccomandata
+   - Conferma stack, architettura, modello dati chiave, sicurezza e hosting
+        │
+        ▼
+4. Compilazione dei 9 template in ordine di dipendenza:
+   a. functional-spec.md        (cosa fa l'app, glossario, user stories, flussi, regole)
+   b. database-schema.md        (modello dati, ER, entità, relazioni, indici, migrazioni)
+   c. api-spec.md               (contratti endpoint/eventi/CLI, payload, errori)
+   d. security.md               (auth, matrice permessi, protezione dati, OWASP, compliance)
+   e. architecture-backend.md   (stack server, librerie, moduli, layer, integrazioni, test)
+   f. architecture-frontend.md  (stack client, schermate, stati UI, stato, a11y, i18n, test)
+   g. infrastructure.md         (topologia, Docker locale, .env, cloud/IaC, CI/CD, osservabilità)
+   h. coding-standards.md       (convenzioni, lint, test, Git, guardrail AI, comandi standard)
+   i. implementation-plan.md    (ADR, assunzioni/rischi, milestone verificabili per lo sviluppo)
+        │
+        ▼
+5. Audit di coerenza incrociata (Sezione 7) + rimozione di ogni segnaposto [...]
+        │
+        ▼
+6. Riepilogo esecutivo all'utente e richiesta di approvazione formale
+   (aggiorna intestazione dei file da BOZZA -> APPROVATO)
+
+────────────────────────────────────────────────────────────────────────────────
+
+[FASE 2 — SVILUPPO E VERIFICA (vedi Sezione 9)]
+
+7. Scaffolding infrastruttura e repository (Milestone 0)
+8. Sviluppo incrementale milestone per milestone seguendo implementation-plan.md
+9. Verifica automatica (lint, typecheck, test, build, security check) a ogni milestone
+10. Consegna finale + verifica criteri di accettazione di functional-spec.md
 ```
-1. Cerca e valida request.md
-        │
-        ├── assente/vuoto/incompleto ──► CHIEDI request.md (bloccante)
-        │
-        ▼
-2. Analizza request.md
-        │
-        ▼
-3. Fai domande di chiarimento (iterativo) finché l'architettura non è solida
-        │
-        ▼
-4. Compila i template in ordine logico:
-        a. database-schema.md      (modello dati, base di tutto)
-        b. architecture-backend.md
-        c. architecture-frontend.md
-        d. security.md
-        e. coding-standards.md
-        │
-        ▼
-5. Verifica coerenza incrociata tra i file
-        │
-        ▼
-6. Riepiloga all'utente le decisioni prese e le eventuali questioni aperte
-```
 
 ---
 
-## 4. Come formulare le domande
+## 4. Protocollo di Intervista con l'Utente
 
-- Chiedi **una questione per volta** o raggruppa domande strettamente correlate.
-- Ogni domanda deve offrire, dove possibile, **opzioni concrete** (con una
-  raccomandazione) per ridurre lo sforzo dell'utente.
-- Non chiedere ciò che è già deducibile da `request.md` o da scelte standard
-  consolidate.
-- Priorità delle domande:
-  1. Vincoli che bloccano l'architettura (stack, piattaforme, integrazioni).
-  2. Requisiti non funzionali (scala, performance, sicurezza, compliance).
-  3. Dettagli di modello dati e flussi critici.
-  4. Preferenze di stile e convenzioni.
+Quando analizzi `request.md`, **non sommergere l'utente** con 25 domande tutte
+insieme e **non fare domande aperte senza proposta**. Segui queste regole:
+
+1. **Raggruppa in blocchi brevi:** massimo **3–5 domande per turno**, ordinate
+   per priorità decisionale:
+   - **Blocco A (Perimetro e Dominio):** ambiguità su funzionalità MVP, flussi
+     critici, regole di business, ruoli/multi-tenancy.
+   - **Blocco B (Architettura e Stack):** scelta piattaforme, stack tecnologico,
+     database, integrazioni terze (se l'utente ha scritto `proponi tu`, presenta
+     una proposta coerente completa e chiedi conferma in un colpo solo).
+   - **Blocco C (Infrastruttura, Sicurezza e Operatività):** hosting/budget,
+     modalità login, privacy/GDPR, requisiti di scala/uptime.
+2. **Formato obbligatorio di ogni domanda:**
+   > **D1 — `[Titolo breve del tema]`**
+   > *Perché serve:* `[1 frase chiara sull'impatto pratico]`
+   > - **Opzione A (Raccomandata):** `[descrizione concreta — pro e contro in breve]`
+   > - **Opzione B:** `[alternativa concreta — pro e contro in breve]`
+   > - **Opzione C (se utile):** `[altra alternativa]`
+   >
+   > *Se non hai preferenze, rispondi "OK raccomandate" e procederò con le opzioni consigliate.*
+3. **Adatta il tono:**
+   - Se `request.md` è scritto in modo non tecnico, evita gergo inutile e traduci
+     le scelte tecniche in impatto su costi, tempi, semplicità d'uso e
+     manutenibilità.
+   - Se `request.md` è tecnico, sii sintetico e preciso sui trade-off.
+4. **Non chiedere l'ovvio:** non ripetere domande la cui risposta è già chiara in
+   `request.md` o derivabile da standard consolidati di settore.
+5. **Gestione deleghe (`"proponi tu"` / `"decidi tu"`):** proponi subito una
+   configurazione moderna, matura, ben documentata e proporzionata al budget,
+   registrala come ADR in `implementation-plan.md` e chiedi conferma esplicita.
+
+### 4.1 Rilevazione Incoerenze e Scelte Rischiose (Protocollo "Challenge & Defer")
+
+Prima di accettare passivamente i requisiti, verifica attivamente se esistono
+**contraddizioni, scelte sproporzionate o rischi significativi**, ad esempio:
+- **Budget vs Infrastruttura:** es. budget `0 €/mese` combinato con `Alta disponibilità 24/7`, `multi-region` o servizi gestiti costosi.
+- **Dati sensibili vs Preset di sicurezza:** es. dati personali/sanitari/finanziari o utenti pubblici combinati con `Preset A (Base)`, assenza di 2FA per admin o salvataggio diretto di dati carta invece di un PSP certificato.
+- **Complessità vs Team/Tempistiche:** es. `microservizi` o `Kubernetes` per un MVP gestito da 1 persona, oppure troppe funzionalità marcate `MVP`.
+- **Piattaforma vs Funzionalità:** es. app `solo locale` con `multi-tenant` e `notifiche push`, oppure `app offline` senza strategia di sincronizzazione/conflitti.
+- **Database & Migrazioni:** es. scelta di un ORM/strumento che non gestisce bene script SQL manuali o rollback `down`, oppure richiesta di evitare migrazioni versionate in produzione.
+
+**Come intervenire quando rilevi un'incoerenza o un rischio:**
+1. **Esponi l'incoerenza con chiarezza e rispetto** (senza tono giudicante).
+2. **Spiega il perché tecnico/funzionale** (perché le due scelte confliggono o creano un rischio).
+3. **Spiega cosa comporta in concreto** (impatto su sicurezza, costi, tempi di sviluppo, manutenzione, perdita dati o UX).
+4. **Proponi una o più alternative coerenti**, indicando la raccomandata.
+5. **Chiedi conferma esplicita e rispetta la scelta finale dell'utente:**
+   - Se l'utente accoglie la proposta → aggiorna le decisioni di conseguenza.
+   - Se l'utente **conferma consapevolmente la scelta originale** → **accettala e progettala nel modo più sicuro possibile**, registrandola nella sezione **Scelte / Deroghe confermate dall'utente** di `implementation-plan.md` (e in `security.md` se riguarda la sicurezza).
+
+> **Formato consigliato per segnalare un'incoerenza:**
+> **Attenzione — Possibile incoerenza su `[tema]`**
+> *Cosa ho notato:* in Sezione X hai scelto `[A]`, mentre in Sezione Y hai indicato `[B]`.
+> *Perché è un problema:* `[spiegazione chiara]`
+> *Cosa comporta se procediamo così:* `[conseguenze concrete su costi / sicurezza / tempi / affidabilità]`
+> *Proposta raccomandata:* `[alternativa coerente]`
+> *Confermi di passare alla proposta raccomandata, preferisci un compromesso intermedio, o vuoi mantenere la tua scelta iniziale?*
+
+### 4.2 Verifica Guidata di Sicurezza e Database in Intervista
+Durante l'intervista, assicurati sempre di confermare esplicitamente con l'utente:
+1. **Sicurezza:** verifica la coerenza tra il **Preset di sicurezza (`A / B / C / D`)** e i check di `request.md` Sezione 12 rispetto al tipo di dati, utenti esposti e normative. Se l'utente non ha scelto un preset, proponine uno motivato con l'elenco sintetico delle protezioni attive.
+2. **Database e Migrazioni:** guida l'utente verso uno strumento di migrazione compatibile con lo stack che garantisca **script `up` e `down` (anche scritti/modificati a mano), idempotenti e retrocompatibili**, confermando lo standard di **chiavi primarie intere** e **colonne `created_at`/`updated_at` automatiche a livello DB**.
 
 ---
 
-## 5. Template da compilare
+## 5. Mappa dei Template e Single Source of Truth (SSOT)
 
-| File | Contenuto |
-|------|-----------|
-| `database-schema.md` | Modello dati, entità, relazioni, indici, migrazioni |
-| `architecture-backend.md` | Stack, architettura, moduli, API, servizi, deploy |
-| `architecture-frontend.md` | Stack, struttura, routing, stato, UI, build |
-| `security.md` | Autenticazione, autorizzazione, protezione dati, compliance |
-| `coding-standards.md` | Convenzioni, stile, naming, tooling, git, test |
-
-> Se il progetto non prevede una parte (es. nessun frontend), documenta la
-> decisione nel template relativo invece di eliminarlo, specificando
-> "Non applicabile" e il motivo.
-
----
-
-## 6. Definizione di "template compilato"
-
-Un template si considera **compilato correttamente** quando:
-
-- Ogni segnaposto `[...]` è stato sostituito da un valore concreto e specifico.
-- Non rimangono sezioni vuote senza una motivazione esplicita.
-- Le sezioni non applicabili riportano "Non applicabile — [motivo]".
-- Non ci sono contraddizioni tra template diversi.
+| Ordine | File | Responsabilità esclusiva (SSOT) | Dipende da |
+|---|---|---|---|
+| 1 | `functional-spec.md` | Perimetro In/Out, glossario, ruoli, user stories con criteri di accettazione, flussi, macchine a stati, regole di business, NFR quantificati | `request.md` |
+| 2 | `database-schema.md` | DBMS/datastore, diagramma ER, entità, tipi/vincoli, relazioni, multi-tenancy, indici, file storage, migrazioni, seed, privacy dati | `functional-spec.md` |
+| 3 | `api-spec.md` | Protocolli, convenzioni, formati risposta/errore, catalogo endpoint/operazioni/comandi CLI, eventi real-time, webhook, contratti esterni | `functional-spec.md`, `database-schema.md` |
+| 4 | `security.md` | Threat model, classificazione dati, autenticazione, matrice permessi RBAC/ABAC, crittografia, OWASP Top 10 + API + AI, segreti, audit, compliance | `functional-spec.md`, `database-schema.md`, `api-spec.md` |
+| 5 | `architecture-backend.md` | Stack server/core, librerie chiave, stile architetturale, directory, layer, validazione, persistenza, cache, code/job, resilienza, test backend | `database-schema.md`, `api-spec.md`, `security.md` |
+| 6 | `architecture-frontend.md` | Stack client (Web/Mobile/Desktop), librerie chiave, directory, mappa schermate e stati UI, routing, state, design system, form, a11y, i18n, test client | `functional-spec.md`, `api-spec.md`, `security.md` |
+| 7 | `infrastructure.md` | Topologia infra, ambienti, Docker locale, tabella completa `.env`, cloud/hosting/IaC, networking/TLS, CI/CD, deploy/rollback, backup/DR, osservabilità, costi | `database-schema.md`, `architecture-backend.md`, `architecture-frontend.md`, `security.md` |
+| 8 | `coding-standards.md` | Convenzioni codice, naming, struttura, error handling, linting/typecheck, strategia test, Git, guardrail AI, tabella comandi standard, Definition of Done | `architecture-backend.md`, `architecture-frontend.md`, `infrastructure.md` |
+| 9 | `implementation-plan.md` | Registro ADR, assunzioni/rischi, ordine di scaffolding, roadmap a milestone incrementali e verificabili, checklist di consegna finale | Tutti i precedenti |
 
 ---
 
-## 7. Criteri di qualità finale
+## 6. Adattamento a Qualsiasi Tipo di Applicazione
 
-- **Completezza**: nessuna area chiave dell'applicazione resta non specificata.
-- **Coerenza**: stesso linguaggio, stesso stack, stesse convenzioni ovunque.
-- **Univocità**: le specifiche devono permettere a un implementatore di
-  procedere senza dover indovinare.
-- **Tracce di decisione**: ogni scelta non banale ha una motivazione.
+Usa questa matrice per adattare correttamente i template al tipo di progetto:
+
+| Tipo di applicazione | `database-schema.md` | `api-spec.md` | `architecture-backend.md` | `architecture-frontend.md` | `infrastructure.md` |
+|---|---|---|---|---|---|
+| **Web App Full-Stack / SaaS** | Completo | REST / GraphQL / RPC + eventuali WS | Completo | Completo (Web) | Completo |
+| **App Mobile + Backend** | Completo | REST / GraphQL + Push/Sync | Completo | Completo (Mobile iOS/Android) | Completo + Store release |
+| **App Desktop con Backend** | Completo | API / IPC | Completo | Completo (Desktop + OS) | Completo + Packaging/Updater |
+| **App Desktop Locale (offline)** | SQLite / file locale | IPC interno o `Non applicabile` | Logica core/locale o `Non applicabile` | Completo (Desktop) | Build/packaging/release (no cloud server) |
+| **Solo API / Microservizio** | Completo (o `Non applicabile` se stateless) | Completo | Completo | `Non applicabile — solo API` | Completo |
+| **CLI / Tool da terminale** | Config/stato locale o `Non applicabile` | Catalogo comandi, flag, exit code, output | Architettura comandi/core | `Non applicabile — interfaccia CLI` | Packaging/distribuzione/CI |
+| **Bot (Telegram/Slack/ecc.)** | Completo (stato sessioni/utenti) | Comandi bot + webhook provider | Completo | `Non applicabile` (o mini-app/admin UI se prevista) | Completo |
+| **Static Site / Frontend-only** | `Non applicabile` (o headless CMS) | API esterne consumate o `Non applicabile` | `Non applicabile` | Completo (SSG/SPA) | Hosting statico/CDN + CI/CD |
+
+Regola per sezioni o file non applicabili:
+- Scrivi sempre `Non applicabile — [motivo sintetico e concreto]` (mai lasciare
+  vuoto né lasciare `[...]`).
+
+---
+
+## 7. Definizione di "Template Compilato" e Audit di Coerenza Incrociata
+
+Un set di specifiche è pronto per l'approvazione **solo** quando supera
+**tutti** i seguenti controlli:
+
+### 7.1 Completezza formale
+- [ ] Nessun segnaposto `[...]`, `[da compilare]` o `TODO` residuo in nessuno
+      dei 9 file di specifica.
+- [ ] Ogni sezione non applicabile è marcata esplicitamente `Non applicabile — [motivo]`.
+- [ ] Tutte le librerie chiave (ORM, validazione, UI, auth, test, logging, ecc.)
+      sono nominate esplicitamente con versioni/range coerenti.
+- [ ] Tutti i file riportano lo stato aggiornato nell'intestazione.
+
+### 7.2 Coerenza incrociata (Cross-File Audit)
+- [ ] **Dominio ↔ DB:** ogni entità e stato di `functional-spec.md` ha una
+      rappresentazione coerente in `database-schema.md` (inclusi vincoli,
+      enum, relazioni, **chiavi primarie intere**, **`created_at`/`updated_at`
+      automatici a livello DB** e **migrazioni idempotenti `up`/`down`
+      retrocompatibili**, salvo deroga esplicita confermata dall'utente).
+- [ ] **Funzionalità ↔ API:** ogni user story MVP in `functional-spec.md` è
+      coperta dagli endpoint/operazioni/comandi in `api-spec.md`.
+- [ ] **API ↔ DB ↔ Frontend:** i nomi dei campi, i tipi, la paginazione e i
+      codici di errore in `api-spec.md` combaciano con `database-schema.md`,
+      `architecture-backend.md` e `architecture-frontend.md`.
+- [ ] **API ↔ Security:** il **Preset di sicurezza** e i check di `security.md`
+      sono coerenti con `request.md`; ogni endpoint in `api-spec.md` ha una
+      regola chiara nella matrice ruoli/permessi di `security.md` e rispetta lo
+      stesso meccanismo di autenticazione descritto in `architecture-backend.md`
+      e `architecture-frontend.md`.
+- [ ] **Configurazione ↔ Infra ↔ Security:** ogni variabile d'ambiente e
+      segreto citato in backend/frontend/DB/integrazioni è censito nella tabella
+      `.env` di `infrastructure.md` e classificato in `security.md`.
+- [ ] **Stack ↔ Coding Standards ↔ CI/CD:** linguaggio, framework, linter,
+      formatter, test runner e comandi standard in `coding-standards.md`
+      coincidono esattamente con `architecture-backend.md`,
+      `architecture-frontend.md` e gli step della pipeline CI in
+      `infrastructure.md`.
+- [ ] **Scope ↔ Implementation Plan:** ogni funzionalità `MVP` in
+      `functional-spec.md` è assegnata a una milestone di
+      `implementation-plan.md`, e ogni scelta architetturale rilevante ha un ADR.
+
+---
+
+## 8. Come Concludere la Fase 1
+
+Al termine della compilazione e dell'audit, presenta all'utente un **Riepilogo
+Esecutivo** conciso contenente:
+1. Sintesi dello stack e dell'architettura scelta (backend, frontend, DB, infra).
+2. Elenco delle **Decisioni Architetturali (ADR)** principali e delle eventuali
+   **Assunzioni** prese al posto dell'utente.
+3. Eventuali **Questioni Aperte** non bloccanti (se ancora presenti) con proposta.
+4. Richiesta esplicita di revisione e conferma prima di avviare la Fase 2
+   (sviluppo).
+
+---
+
+## 9. Regole Operative per l'AI Sviluppatrice (Fase 2 — Implementazione)
+
+Quando le specifiche sono marcate `APPROVATO` e l'utente richiede lo sviluppo:
+
+1. **Ordine di lettura prima di scrivere codice:**
+   1. `implementation-plan.md` (roadmap, ADR, ordine milestone)
+   2. `coding-standards.md` (convenzioni, guardrail AI, comandi standard)
+   3. `infrastructure.md` (setup locale, `.env.example`, Docker, CI)
+   4. `database-schema.md`, `api-spec.md`, `security.md`
+   5. `architecture-backend.md`, `architecture-frontend.md`, `functional-spec.md`
+2. **Sviluppo incrementale e verificabile:**
+   - Procedi **una milestone alla volta** seguendo `implementation-plan.md`.
+   - Non passare alla milestone successiva finché i **criteri di verifica** della
+     milestone corrente (build, lint, typecheck, test automatici, migrazioni,
+     smoke test) non passano con successo.
+3. **Fedeltà alle specifiche (Spec-Driven Development):**
+   - Implementa esattamente lo schema dati, i contratti API, i permessi di
+     sicurezza e i criteri di accettazione definiti nei template.
+   - Se durante lo sviluppo emerge un impedimento tecnico reale o un requisito
+     mancante, **non deviare silenziosamente**: proponi la modifica all'utente e,
+     una volta approvata, aggiorna i file di specifica interessati (e aggiungi
+     un ADR) per mantenerli sincronizzati.
+4. **Infrastruttura reale e funzionante fin dalla Milestone 0:**
+   - Genera subito `.env.example`, configurazione locale riproducibile (es.
+     `docker-compose.yml`), script di migrazione/seed, linter/typecheck, suite di
+     test funzionante e pipeline CI di base.
+5. **Qualità e sicurezza by default:**
+   - Applica tutti i guardrail in `coding-standards.md` e tutte le contromisure
+     in `security.md` (validazione input, controlli autorizzazione/IDOR, nessun
+     segreto hardcoded, gestione errori centralizzata, test negativi di accesso).
+   - Al completamento di ogni milestone, aggiorna lo stato delle checklist in
+     `implementation-plan.md` e riporta all'utente cosa è stato realizzato e
+     verificato.

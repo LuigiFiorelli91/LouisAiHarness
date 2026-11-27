@@ -1,123 +1,358 @@
-# REQUEST — Richiesta applicazione (input utente)
+# REQUEST — Richiesta applicazione (Input Utente)
 
-> **Istruzioni per l'utente:** compila questo file descrivendo in linguaggio
-> naturale l'applicazione che vuoi realizzare. Non serve essere tecnici: scrivi
-> cosa deve fare l'applicazione, per chi, e gli eventuali vincoli che conosci.
-> L'AI userà questo file come unica fonte di partenza e farà domande per i punti
-> non chiari.
+> **Benvenuto!** Compila questo file descrivendo l'applicazione che vuoi realizzare.
 >
-> **Nota per l'AI:** questo file DEVE essere presente e compilato per poter
-> procedere (vedi `start.knowledge.md`). I segnaposto `[...]` devono essere
-> sostituiti da testo reale.
+> **Come compilarlo al meglio:**
+> - **Non serve essere tecnici:** scrivi in italiano semplice cosa deve fare l'app, chi la userà e quali risultati vuoi ottenere.
+> - **Legenda dei tag:**
+>   - `[OBBLIGATORIO]` → Compila sempre queste sezioni: senza questi dettagli l'AI non può partire.
+>   - `[CONSIGLIATO]` → Più dettagli fornisci, meno domande dovrà farti l'AI. Se non sai cosa scrivere, scrivi `proponi tu`.
+>   - `[FACOLTATIVO]` → Compila solo se hai già vincoli, riferimenti o preferenze; altrimenti lascia `proponi tu` o `nessuno`.
+> - **Sostituisci i segnaposto `[...]`** con il tuo testo reale e seleziona le caselle pertinenti mettendo una `x` tra parentesi (es. `- [x] Web`).
+> - **Scelte guidate e coerenza:** nei riquadri `> Consiglio:` trovi indicazioni pratiche per evitare scelte incoerenti o troppo costose. Se durante l'intervista l'AI rileva una possibile incoerenza tra le tue risposte, ti spiegherà **perché** e **cosa comporta** proponendoti un'alternativa — **la decisione finale resta sempre tua**.
+> - Gli esempi nei riquadri `> Esempio:` servono solo come guida: puoi lasciarli o rimuoverli.
+>
+> **Nota per l'AI:** questo file è la fonte di verità iniziale (vedi `start.knowledge.md`). Prima di procedere, verifica che tutte le sezioni `[OBBLIGATORIO]` siano compilate con contenuto reale. Per le sezioni marcate `proponi tu` o incomplete, formula proposte sensate con pro/contro durante la fase di intervista. Se rilevi scelte incoerenti o rischiose, segnala chiaramente motivazioni e conseguenze e chiedi conferma prima di applicarle.
 
 ---
 
-## 1. Descrizione generale
+## 1. Identità del progetto `[OBBLIGATORIO]`
 
-Descrivi l'applicazione in poche frasi: che cos'è e a quale problema risponde.
+- **Nome del progetto (anche provvisorio):** [...]
+- **Riassunto in una frase (elevator pitch):** [...]
+- **Tipo di iniziativa:**
+  - [ ] Nuovo progetto da zero (greenfield)
+  - [ ] Evoluzione / riscrittura di un sistema esistente (specificare sotto)
+  - [ ] Prototipo / Proof of Concept (PoC)
+  - [ ] Prodotto destinato alla produzione (MVP → evoluzione continua)
+
+> *Esempio:* Nome: `BookFlow` — *"Una web app per piccoli studi medici che permette ai pazienti di prenotare visite online e allo staff di gestire calendario, promemoria e referti."* — Prodotto destinato alla produzione.
+
+---
+
+## 2. Problema, scopo e obiettivi `[OBBLIGATORIO]`
+
+### 2.1 Quale problema risolve e perché serve?
+Descrivi la situazione attuale, cosa oggi non funziona o fa perdere tempo, e quale valore porta questa applicazione.
+
+[...]
+
+### 2.2 Obiettivi principali (cosa deve essere vero per considerare il progetto riuscito?)
+Elenca 2–5 obiettivi concreti.
+
+1. [...]
+2. [...]
+3. [...]
+
+### 2.3 Cosa NON deve fare l'applicazione (Fuori perimetro / Out of Scope) `[CONSIGLIATO]`
+Indicare cosa **non** vuoi (almeno nella prima versione) evita complessità inutile e fraintendimenti.
+
+- [...]
+
+> *Esempio Out of Scope:* "Nella v1 non serve la fatturazione elettronica verso SDI, né un'app mobile nativa negli store."
+
+---
+
+## 3. Utenti target, ruoli e accesso `[OBBLIGATORIO]`
+
+### 3.1 Chi userà l'applicazione?
+Compila la tabella per ogni tipologia di utente/ruolo (aggiungi o rimuovi righe se necessario).
+
+| Ruolo / Tipo utente | Chi è | Cosa può fare in sintesi | Deve fare login? |
+|---|---|---|---|
+| `[es. Visitatore]` | `[es. Utente non registrato]` | `[es. Consulta catalogo pubblico]` | `[Sì / No]` |
+| `[es. Utente standard]` | `[es. Cliente finale]` | `[es. Crea e gestisce i propri ordini]` | `[Sì / No]` |
+| `[es. Amministratore]` | `[es. Staff interno]` | `[es. Gestisce utenti, contenuti e impostazioni]` | `[Sì / No]` |
+
+### 3.2 Come accedono gli utenti?
+- [ ] Nessun login richiesto (app pubblica o strumento locale monoutente)
+- [ ] Registrazione autonoma aperta a tutti
+- [ ] Accesso solo su invito o creazione da parte di un amministratore
+- [ ] Login aziendale / SSO (es. Google Workspace, Microsoft Entra ID, Okta)
+- [ ] Social login (es. Google, Apple, GitHub)
+- [ ] Altro / proponi tu: [...]
+
+### 3.3 L'applicazione è multi-organizzazione / multi-tenant?
+*(Es. più aziende/clienti usano la stessa app, ma ognuno deve vedere solo i propri dati)*
+- [ ] No, un'unica organizzazione / spazio condiviso
+- [ ] Sì, ogni cliente/azienda/team ha il proprio spazio dati isolato (multi-tenant)
+- [ ] Non so / proponi tu
+
+---
+
+## 4. Funzionalità principali e priorità `[OBBLIGATORIO]`
+
+Elenca tutto ciò che l'applicazione deve fare, indicando la priorità:
+- **MVP (Essenziale):** deve esserci subito nella prima versione.
+- **Importante:** molto utile, da includere subito se veloce o nella fase 2.
+- **Futuro:** bella idea ma non prioritaria ora.
+
+| # | Area / Modulo | Descrizione della funzionalità | Chi la usa | Priorità |
+|---|---|---|---|---|
+| 1 | `[es. Autenticazione]` | `[es. Registrazione, login, recupero password]` | `[Tutti]` | `[MVP]` |
+| 2 | `[es. ...]` | `[...]` | `[...]` | `[MVP / Importante / Futuro]` |
+| 3 | `[es. ...]` | `[...]` | `[...]` | `[MVP / Importante / Futuro]` |
+
+### 4.1 Flussi utente chiave (User Journeys) `[CONSIGLIATO]`
+Racconta 2–4 scenari d'uso concreti passo dopo passo (dal punto di vista di chi usa l'app). Questo aiuta enormemente l'AI a capire come funzionano insieme le schermate e i dati.
+
+- **Flusso 1 — `[Nome flusso, es. Prenotazione visita]`:**
+  1. [...]
+  2. [...]
+  3. [...]
+- **Flusso 2 — `[Nome flusso]`:**
+  1. [...]
+  2. [...]
+  3. [...]
+
+### 4.2 Regole di business e casi particolari `[CONSIGLIATO]`
+Ci sono calcoli specifici, stati/approvazioni, limiti o regole che l'app DEVE rispettare?
+
+> *Esempi:* "Un appuntamento non può essere annullato a meno di 24 ore dall'orario", "Gli importi includono IVA al 22%", "Ogni documento passa dagli stati Bozza → In Revisione → Approvato".
+
+- [...]
+
+---
+
+## 5. Tipo di applicazione, piattaforme e canali `[OBBLIGATORIO]`
+
+Seleziona tutto ciò che l'applicazione deve includere:
+
+- [ ] **Web App desktop** (browser su PC/Mac)
+- [ ] **Web App responsive / mobile web** (browser su smartphone/tablet)
+- [ ] **PWA** (installabile da browser, eventuale supporto offline/notifiche)
+- [ ] **App Mobile nativa o cross-platform** (iOS / Android)
+- [ ] **App Desktop** (Windows / macOS / Linux)
+- [ ] **Solo API / Backend / Microservizio** (nessuna interfaccia grafica)
+- [ ] **Strumento CLI / Script / Automazione da terminale**
+- [ ] **Bot / Integrazione chat** (Telegram, Slack, WhatsApp, Discord, ecc.)
+- [ ] **Estensione browser / Plugin**
+- [ ] **Altro:** [...]
+
+**Note su piattaforme o dispositivi specifici (es. uso su tablet in magazzino, funzionamento offline, browser aziendali datati):**
+[...]
+
+---
+
+## 6. Dati, file e contenuti gestiti `[OBBLIGATORIO]`
+
+### 6.1 Quali informazioni principali gestisce l'app?
+Elenca gli "oggetti" principali del tuo dominio e le informazioni più importanti di ciascuno.
+
+> *Esempio:* "Pazienti (nome, codice fiscale, email, telefono), Medici (nome, specializzazione, disponibilità oraria), Prenotazioni (paziente, medico, data/ora, stato, note)."
+
+- [...]
+
+### 6.2 File, immagini, documenti o media
+L'app deve gestire upload, download, anteprime o generazione di file?
+- [ ] No, solo dati testuali/numerici
+- [ ] Immagini / foto (es. avatar, gallerie)
+- [ ] Documenti (es. PDF, DOCX, CSV, Excel)
+- [ ] Audio / Video
+- [ ] Generazione automatica di report / PDF / export CSV-Excel
+- **Dettagli (dimensione massima stimata, chi può vederli):** [...]
+
+### 6.3 Importazione o migrazione di dati esistenti `[FACOLTATIVO]`
+Esistono già fogli Excel, vecchi database o sistemi da cui importare dati iniziali?
 
 [...]
 
 ---
 
-## 2. Scopo e obiettivi
+## 7. Esperienza utente (UX), stile visivo e comunicazioni `[CONSIGLIATO]`
 
-Quali sono gli obiettivi principali dell'applicazione? Quali problemi risolve e
-quale valore porta agli utenti?
+- **Stile grafico desiderato:** (es. minimal/pulito, dashboard aziendale densa di dati, consumer moderno, stile simile a `[prodotto]`, o `proponi tu`)
+  [...]
+- **Tema:**
+  - [ ] Solo Light mode
+  - [ ] Solo Dark mode
+  - [ ] Light + Dark mode selezionabile dall'utente
+  - [ ] Proponi tu
+- **Identità visiva già esistente?** (logo, colori brand, font, Figma/mockup — indica link o file nella repo se presenti):
+  [...]
+- **Notifiche verso gli utenti:**
+  - [ ] Email transazionali (conferme, reset password, avvisi)
+  - [ ] Notifiche in-app (campanella / centro notifiche)
+  - [ ] Notifiche push (web o mobile)
+  - [ ] SMS / WhatsApp
+  - [ ] Nessuna / proponi tu
+- **Aggiornamenti in tempo reale (real-time)?** (es. chat, dashboard live, modifica collaborativa, notifiche istantanee senza ricaricare la pagina):
+  - [ ] Sì — descrivere dove: [...]
+  - [ ] No, è sufficiente il normale caricamento delle pagine
+  - [ ] Proponi tu
+
+---
+
+## 8. Integrazioni esterne e funzionalità AI `[CONSIGLIATO]`
+
+Seleziona eventuali servizi esterni o capacità speciali richieste:
+
+- [ ] **Pagamenti / Abbonamenti** (es. Stripe, PayPal, bonifico, fatturazione): [...]
+- [ ] **Email / Newsletter / SMS** (es. Resend, SendGrid, Postmark, Twilio): [...]
+- [ ] **Mappe / Geolocalizzazione** (es. Google Maps, Mapbox, OpenStreetMap): [...]
+- [ ] **Calendari / Produttività** (es. Google Calendar, Outlook, Slack, Notion): [...]
+- [ ] **ERP / CRM / Gestionali aziendali** (es. SAP, Salesforce, HubSpot, API custom): [...]
+- [ ] **Analytics / Tracciamento** (es. Plausible, PostHog, Google Analytics): [...]
+- [ ] **Funzionalità AI / LLM** (es. chatbot, riassunti, ricerca semantica/RAG, estrazione dati da documenti, generazione immagini): [...]
+- [ ] **Altre API esterne o webhook (in ingresso o in uscita):** [...]
+- [ ] **Nessuna integrazione esterna prevista**
+
+---
+
+## 9. Infrastruttura, hosting e budget `[CONSIGLIATO]`
+
+> *Se non hai preferenze tecniche, seleziona "Proponi tu": l'AI sceglierà una soluzione solida, manutenibile e commisurata al tuo budget.*
+> *Consiglio:* mantieni coerenti **budget**, **team operativo** e **disponibilità** (es. alta disponibilità 24/7 con zero-downtime non è compatibile con un piano gratuito; per un team ridotto conviene un PaaS o un monolite containerizzato invece di cluster complessi).
+
+- **Dove vorresti che girasse l'applicazione?**
+  - [ ] Solo in locale sul mio computer (nessun deploy pubblico per ora)
+  - [ ] PaaS gestito semplice (es. Vercel, Railway, Render, Fly.io, Supabase)
+  - [ ] Cloud provider (es. AWS, Google Cloud, Azure, DigitalOcean, Hetzner)
+  - [ ] Server aziendale / VPS / On-premise con Docker
+  - [ ] Proponi tu
+- **Esiste già un dominio, account cloud o infrastruttura aziendale da riutilizzare?**
+  [...]
+- **Budget mensile indicativo per l'infrastruttura (hosting, DB, servizi terzi):**
+  - [ ] Gratis / Free tier (0 €/mese)
+  - [ ] Contenuto (< 30–50 €/mese)
+  - [ ] Medio (50–300 €/mese)
+  - [ ] Enterprise / senza vincolo stretto
+  - [ ] Proponi tu
+- **Esigenze di manutenzione / team operativo:**
+  - [ ] Gestita da una sola persona o piccolo team (preferire semplicità operativa)
+  - [ ] Team DevOps / IT dedicato
+
+---
+
+## 10. Vincoli tecnici e preferenze `[FACOLTATIVO]`
+
+Hai già deciso o hai vincoli obbligatori su uno di questi punti? (Se no, scrivi `proponi tu`.)
+
+> *Consiglio sugli standard database del template:* per garantire solidità,
+> performance e aggiornamenti sicuri nel tempo, l'AI progetterà il database di
+> default con **chiavi primarie intere**, **colonne di creazione e modifica
+> automatiche a livello DB** (`created_at`, `updated_at`) e un **sistema di
+> migrazioni idempotente** (anche scrivibile/modificabile a mano) con script
+> **`up` e `down` retrocompatibili** per ogni evoluzione dello schema. Indica
+> sotto solo se hai preferenze sul motore DB o sullo strumento di migrazione.
+
+- **Linguaggi / Framework preferiti o obbligatori:** [...]
+- **Database preferito o obbligatorio:** [...]
+- **Preferenza gestione migrazioni DB:**
+  - [ ] Migrazioni SQL esplicite scritte/modificabili a mano con `up` e `down` (es. `golang-migrate`, `Flyway`, `Liquibase`, `dbmate`, `node-pg-migrate`) *(Raccomandato per controllo totale e retrocompatibilità)*
+  - [ ] Migrazioni generate da ORM ma **con file SQL/script modificabili a mano e coppia `up`/`down` esplicita** (es. `Alembic`, `Knex`, `TypeORM`/`Drizzle` con rollback verificato)
+  - [ ] Proponi tu in base allo stack scelto (garantendo sempre idempotenza e `up`/`down` retrocompatibili)
+- **Tecnologie da EVITARE assolutamente:** [...]
+- **Struttura repository:** (es. monorepo unico vs repo separati, o `proponi tu`): [...]
+- **Licenza / Tipo codice:** (proprietario chiuso, open source MIT/Apache/GPL, ecc.): [...]
+- **Lingua in cui scrivere il codice (nomi variabili, commenti, commit):**
+  - [ ] Inglese (raccomandato per standard internazionali)
+  - [ ] Italiano
+  - [ ] Proponi tu
+
+---
+
+## 11. Requisiti non funzionali (Scala, Qualità, Lingue) `[CONSIGLIATO]`
+
+Seleziona l'opzione più vicina al tuo scenario (o scrivi `proponi tu`):
+
+- **Scala prevista (utenti attivi e crescita):**
+  - [ ] Piccola (1–100 utenti, uso interno o nicchia)
+  - [ ] Media (100–10.000 utenti, crescita graduale)
+  - [ ] Alta (10.000+ utenti o picchi di traffico elevati)
+  - [ ] Stima specifica: [...]
+- **Performance e reattività:**
+  - [ ] Standard (pagine fluide, risposte API < 500 ms)
+  - [ ] Alta reattività / bassa latenza (specificare): [...]
+- **Disponibilità e continuità operativa (uptime):**
+  - [ ] Best effort (qualche minuto di manutenzione pianificata è accettabile)
+  - [ ] Business critical (orario lavorativo garantito, backup giornalieri)
+  - [ ] Alta disponibilità 24/7 (zero-downtime deploy, failover)
+- **Lingue dell'interfaccia (i18n):**
+  - [ ] Solo Italiano
+  - [ ] Solo Inglese
+  - [ ] Multilingua — elencare lingue: [...]
+- **Fusi orari e valute:**
+  - [ ] Un solo fuso orario e valuta (es. Europe/Rome, EUR)
+  - [ ] Più fusi orari e/o più valute — specificare: [...]
+- **Accessibilità:**
+  - [ ] Buone pratiche standard (navigazione tastiera, contrasto leggibile)
+  - [ ] Conformità formale richiesta (es. WCAG 2.1 AA / Legge Stanca / EAA)
+
+---
+
+## 12. Sicurezza, privacy e compliance normativa `[CONSIGLIATO]`
+
+> *Consiglio:* scegli il **Preset di sicurezza** coerente con i dati che tratti.
+> Se tratti dati personali o pagamenti, seleziona almeno il **Preset B**. L'AI
+> verificherà che il preset scelto sia adeguato ai tuoi dati e ti avviserà in
+> caso di incongruenze.
+
+### 12.1 Preset di sicurezza desiderato (selezionane uno)
+- [ ] **Preset A — Base (Uso locale, prototipo o tool interno a basso rischio):**
+  nessun dato personale sensibile; protezione base (validazione input, query sicure, nessun segreto nel codice, HTTPS se esposto in rete).
+- [ ] **Preset B — Standard Produzione *(Raccomandato per Web/Mobile/SaaS)*:**
+  tutto il Preset A + password hashing forte (Argon2id), sessioni sicure (cookie HttpOnly o token con rotazione), ruoli/permessi default-deny, protezione IDOR, rate limiting, security headers (CSP/HSTS), backup cifrati, audit login, controllo vulnerabilità dipendenze e GDPR base.
+- [ ] **Preset C — Elevato / Dati Sensibili & Multi-Tenant (Enterprise, Sanità, Fintech):**
+  tutto il Preset B + 2FA/MFA obbligatoria, isolamento tenant rigoroso a livello DB, audit trail completo immutabile su tutte le modifiche critiche, cifratura applicativa campi ultra-sensibili, secret manager con rotazione, scan sicurezza bloccanti in CI e compliance avanzata.
+- [ ] **Preset D — Personalizzato:** parto da uno dei preset sopra con le eccezioni indicate sotto.
+- [ ] **Proponi tu** il preset più adatto in base ai dati e all'uso descritti.
+
+### 12.2 Tipo di dati trattati
+- [ ] Solo dati pubblici o non personali
+- [ ] Dati personali comuni (nome, email, indirizzo, telefono)
+- [ ] Dati sensibili / particolari (salute, dati finanziari, minori, documenti d'identità)
+- [ ] Segreti aziendali / proprietà intellettuale riservata
+
+### 12.3 Check di sicurezza consapevoli (seleziona ciò che vuoi attivo o chiedi all'AI)
+- [ ] **Pagamenti delegati a provider certificato** (es. Stripe/PayPal — l'app NON salva mai numeri di carta) *(fortemente raccomandato se gestisci pagamenti)*
+- [ ] **Verifica email obbligatoria** alla registrazione prima di accedere alle funzioni critiche
+- [ ] **Autenticazione a due fattori (2FA/MFA):**
+  - [ ] Obbligatoria per gli amministratori
+  - [ ] Opzionale per tutti gli utenti
+  - [ ] Obbligatoria per tutti gli utenti
+  - [ ] Non necessaria / proponi tu
+- [ ] **Registro attività (Audit Log):** tracciare chi ha creato/modificato/eliminato dati critici e quando
+- [ ] **Controllo rigoroso sugli upload file** (limite peso, verifica tipo reale file, archivio privato)
+- [ ] **Privacy GDPR integrata:** export dei propri dati e cancellazione/anonimizzazione account su richiesta
+- [ ] **Protezione dati verso AI esterne** *(se l'app usa LLM)*: mascherare/non inviare dati sensibili a modelli di terze parti
+
+### 12.4 Normative applicabili (seleziona se note)
+- [ ] GDPR (utenti in Unione Europea)
+- [ ] PCI-DSS (gestione carte di pagamento — consigliato delegare a Stripe/PSP)
+- [ ] HIPAA / dati sanitari
+- [ ] ISO 27001 / SOC 2 / audit aziendali
+- [ ] Nessuna normativa speciale nota / proponi tu
+
+### 12.5 Altre esigenze specifiche di sicurezza (o deroghe desiderate rispetto al preset)
+[...]
+
+---
+
+## 13. Tempistiche, fasi di rilascio e riferimenti `[FACOLTATIVO]`
+
+- **Tempistiche o scadenze (es. demo, lancio MVP, fasi successive):**
+  [...]
+- **Applicazioni simili, competitor o riferimenti di ispirazione:**
+  *(Indica cosa ti piace e cosa NON ti piace di questi esempi)*
+  - [...]
+- **Documenti, schizzi o file allegati nel repository:**
+  - [...]
+
+---
+
+## 14. Altre informazioni e note libere `[FACOLTATIVO]`
+
+Scrivi qui qualsiasi altro dettaglio, dubbio o idea che non rientra nelle sezioni precedenti.
 
 [...]
 
 ---
 
-## 3. Utenti target
+## Checklist di controllo prima di avviare l'AI
 
-Chi userà l'applicazione? (es. dipendenti interni, clienti finali, amministratori,
-utenti pubblici). Descrivi eventuali profili/ruoli distinti.
-
-[...]
-
----
-
-## 4. Funzionalità principali
-
-Elenca le funzionalità chiave, raggruppandole se utile. Indica per ognuna cosa
-deve permettere di fare.
-
-[...]
-
----
-
-## 5. Piattaforme e dispositivi
-
-Su quali piattaforme deve girare l'applicazione?
-
-- [ ] Web (browser desktop)
-- [ ] Web mobile
-- [ ] App mobile (iOS / Android)
-- [ ] Desktop (Windows / macOS / Linux)
-- [ ] API/backend (nessuna UI)
-- [ ] Altro: [...]
-
----
-
-## 6. Vincoli tecnici (se presenti)
-
-Lingua di sviluppo, framework, database, servizi cloud o integrazioni obbligatorie
-già decisi? (Se non ne hai, lascia "nessuno": l'AI proporrà lo stack.)
-
-[...]
-
----
-
-## 7. Integrazioni esterne
-
-Sono necessarie integrazioni con servizi terzi? (pagamenti, email, SMS, social
-login, servizi di terze parti, API esterne, ERP/CRM, ecc.)
-
-[...]
-
----
-
-## 8. Dati e contenuti
-
-Quali tipi di dati gestirà l'applicazione? Esistono fonti dati esistenti da
-importare o modelli dati noti?
-
-[...]
-
----
-
-## 9. Requisiti non funzionali
-
-- **Scala prevista:** quanti utenti/richieste contemporanee? [...]
-- **Performance:** esistono requisiti di latenza/velocità? [...]
-- **Sicurezza:** esistono requisiti specifici (dati sensibili, normative)? [...]
-- **Disponibilità/affidabilità:** uptime richiesto? [...]
-- **Localizzazione:** più lingue? più fusi orari/valute? [...]
-- **Accessibilità:** requisiti di accessibilità (es. WCAG)? [...]
-
----
-
-## 10. Vincoli di compliance / normativi
-
-Sono applicabili normative come GDPR, HIPAA, PCI-DSS o altre? [...]
-
----
-
-## 11. Tempistiche e fasi (facoltativo)
-
-Ci sono vincoli di tempo, fasi di rilascio o MVP da considerare? [...]
-
----
-
-## 12. Esempi o riferimenti (facoltativo)
-
-Esistono applicazioni simili a cui ispirarsi, mockup o documenti utili? [...]
-
----
-
-## 13. Qualsiasi altra informazione
-
-Qualsiasi altra cosa l'AI dovrebbe sapere.
-
-[...]
+Prima di chiedere all'AI di leggere `start.knowledge.md` e progettare il sistema, controlla rapidamente:
+- [ ] Ho compilato tutte le sezioni marcate **`[OBBLIGATORIO]`** (Sezioni 1, 2, 3, 4, 5, 6).
+- [ ] Ho indicato quali funzionalità sono **MVP** (essenziali subito) e quali possono aspettare.
+- [ ] Dove non avevo una preferenza tecnica ho scritto **`proponi tu`**.
+- [ ] Ho elencato eventuali vincoli non negoziabili (budget, stack obbligatorio, normative, piattaforme).
