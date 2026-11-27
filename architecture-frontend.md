@@ -12,6 +12,11 @@
 > - Se l'applicazione **non ha interfaccia grafica** (es. solo API, microservizio,
 >   CLI pura), imposta lo stato a `NON APPLICABILE` e indica il motivo subito
 >   sotto, senza lasciare segnaposto `[...]`.
+> - Controlla se nella cartella `mockup/` (`mockup/mockup.md`) l'utente ha
+>   fornito mockup o wireframe: collegali alle schermate nella Sezione 4.1
+>   trattandoli come **indicazione generale di layout e funzioni** (spesso in
+>   B/N o approssimativi) e ottimizzandoli liberamente per estetica, UX,
+>   responsive design e accessibilità.
 > - Adatta le sezioni al target reale (Web vs Mobile vs Desktop), marcando
 >   `Non applicabile — [motivo]` le sottosezioni specifiche di altre piattaforme
 >   (es. SEO su un'app desktop o backoffice privato; permessi OS su una web app).
@@ -79,13 +84,13 @@ frontend/
 ## 4. Mappa delle Schermate, Routing e Stati UI
 
 ### 4.1 Mappa delle rotte / schermate
-*(Ogni schermata deve essere tracciata ai requisiti `FR-XXX` di `functional-spec.md`.)*
+*(Ogni schermata deve essere tracciata ai requisiti `FR-XXX` di `functional-spec.md` e, se presenti, ai file di riferimento in `mockup/mockup.md` — usati come guida indicativa e ottimizzabile.)*
 
-| Rotta / Screen | Layout | Accesso / Ruoli | Requisiti (`FR`) | Funzionalità e azioni principali |
-|---|---|---|---|---|
-| `/login` | AuthLayout | Pubblico (redirect se autenticato) | `FR-001` | `[Form login, link recupero password]` |
-| `/dashboard` | AppShell | Autenticato (`ROLE_...`) | `FR-002` | `[KPI principali, attività recenti]` |
-| `[...]` | `[...]` | `[...]` | `[...]` | `[...]` |
+| Rotta / Screen | Layout | Accesso / Ruoli | Requisiti (`FR`) | Mockup (`mockup/`) | Funzionalità e azioni principali |
+|---|---|---|---|---|---|
+| `/login` | AuthLayout | Pubblico (redirect se autenticato) | `FR-001` | `[— / login.png]` | `[Form login, link recupero password]` |
+| `/dashboard` | AppShell | Autenticato (`ROLE_...`) | `FR-002` | `[— / dashboard.png]` | `[KPI principali, attività recenti]` |
+| `[...]` | `[...]` | `[...]` | `[...]` | `[...]` | `[...]` |
 
 ### 4.2 Guard di navigazione e Deep Linking
 - **Rotte protette:** `[Comportamento su utente non autenticato (redirect a /login con returnUrl) e su ruolo insufficiente (pagina 403)]`

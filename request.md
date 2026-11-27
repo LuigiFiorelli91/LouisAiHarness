@@ -168,8 +168,9 @@ Esistono già fogli Excel, vecchi database o sistemi da cui importare dati inizi
   - [ ] Solo Dark mode
   - [ ] Light + Dark mode selezionabile dall'utente
   - [ ] Proponi tu
-- **Identità visiva già esistente?** (logo, colori brand, font, Figma/mockup — indica link o file nella repo se presenti):
-  [...]
+- **Identità visiva e mockup già esistenti?** (logo, colori brand, font, Figma):
+  - Se hai immagini, schizzi o wireframe di pagine/funzioni, puoi inserirli nella cartella **`mockup/`** e descriverli in **`mockup/mockup.md`** *(facoltativo)*. I mockup non verranno presi alla lettera (possono essere anche in bianco e nero o solo indicativi per il layout): l'AI li userà come guida generale e potrà ottimizzarli.
+  - Note o link aggiuntivi: [...]
 - **Notifiche verso gli utenti:**
   - [ ] Email transazionali (conferme, reset password, avvisi)
   - [ ] Notifiche in-app (campanella / centro notifiche)
@@ -360,6 +361,7 @@ Seleziona l'opzione più vicina al tuo scenario (o scrivi `proponi tu`):
   *(Indica cosa ti piace e cosa NON ti piace di questi esempi)*
   - [...]
 - **Documenti, schizzi o file allegati nel repository:**
+  *(Ricorda: eventuali immagini/file mockup di pagine o funzioni vanno inseriti nella cartella `mockup/` ed elencati in `mockup/mockup.md`.)*
   - [...]
 
 ---

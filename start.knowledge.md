@@ -73,11 +73,24 @@ Principi non negoziabili:
 2. **Sezioni `[CONSIGLIATO]` / `[FACOLTATIVO]` vuote o marcate `proponi tu`:**
    - Non bloccano l'avvio: analizzale, prepara proposte sensate coerenti con il
      resto della richiesta e sottoponile all'utente durante l'intervista.
-3. **Intervista prima della scrittura:**
+3. **Analisi della cartella `mockup/` (input utente facoltativo):**
+   - Controlla se nella stessa directory esiste la cartella `mockup/` con il
+     file `mockup/mockup.md` compilato ed eventuali immagini o altri file
+     associati.
+   - Se presenti, leggili e analizzali insieme a `request.md` per comprendere
+     la struttura desiderata delle pagine e delle funzioni.
+   - **Regola di interpretazione dei mockup:** i mockup **NON vanno presi alla
+     lettera** (non sono specifiche pixel-perfect), perché saranno spesso in
+     bianco e nero, bozze o solo indicativi della disposizione dei layout.
+     Usali come **indicazione generale** di layout, gerarchia e funzionalità:
+     puoi (e devi) ottimizzare estetica, UX, ergonomia, responsive design e
+     accessibilità se lo ritieni corretto, informando l'utente se proponi
+     modifiche strutturali rilevanti.
+4. **Intervista prima della scrittura:**
    - Non iniziare a compilare i file di specifica finché non hai chiarito tutti
      i punti bloccanti di architettura, dominio, sicurezza e infrastruttura con
      l'utente (vedi Sezione 4).
-4. **Compilazione completa e ordinata:**
+5. **Compilazione completa e ordinata:**
    - Compila **tutti i 9 file di specifica** elencati nella Sezione 5 seguendo
      l'ordine di dipendenza indicato.
    - Sostituisci ogni segnaposto `[...]` e aggiorna lo stato nell'intestazione
@@ -86,10 +99,10 @@ Principi non negoziabili:
    - **Non eliminare mai un file** se non applicabile al tipo di progetto:
      imposta lo stato a `NON APPLICABILE` e scrivi una motivazione chiara in
      cima al documento (es. `architecture-frontend.md` per un'API pura o CLI).
-5. **Coerenza incrociata obbligatoria:**
+6. **Coerenza incrociata obbligatoria:**
    - Prima di presentare il lavoro finito, esegui integralmente la **Checklist
      di Coerenza Incrociata** (Sezione 7) e correggi ogni disallineamento.
-6. **Chiusura trasparente:**
+7. **Chiusura trasparente:**
    - Alla fine presenta un riepilogo strutturato con: stack scelto, decisioni
      chiave (ADR), eventuali assunzioni, stima costi infrastrutturali (se nota),
      e qualsiasi questione ancora aperta da confermare prima dello sviluppo.
@@ -106,8 +119,9 @@ Principi non negoziabili:
         ├── Assente / sezioni [OBBLIGATORIO] vuote ──► STOP: guida l'utente a compilare request.md
         │
         ▼
-2. Analisi profonda di request.md
+2. Analisi profonda di request.md (e di mockup/mockup.md + eventuali file in mockup/)
    - Estrai: tipo app, dominio, ruoli, MVP vs futuro, vincoli, budget, scala, compliance
+   - Se presenti mockup, interpreta layout e funzioni come guida generale (ottimizzabile)
    - Identifica: buchi informativi, ambiguità, contraddizioni, decisioni richieste
    - Classifica il livello tecnico dell'utente per calibrare il linguaggio
         │
@@ -323,6 +337,7 @@ Quando le specifiche sono marcate `APPROVATO` e l'utente richiede lo sviluppo:
    3. `infrastructure.md` (setup locale, `.env.example`, Docker, CI)
    4. `database-schema.md`, `api-spec.md`, `security.md`
    5. `architecture-backend.md`, `architecture-frontend.md`, `functional-spec.md`
+   6. `mockup/mockup.md` e relativi file nella cartella `mockup/` (se presenti — usarli come guida generale di layout/funzioni, applicando comunque design system, responsive, accessibilità e ottimizzazioni UI/UX)
 2. **Sviluppo incrementale e verificabile:**
    - Procedi **una milestone alla volta** seguendo `implementation-plan.md`.
    - Non passare alla milestone successiva finché i **criteri di verifica** della

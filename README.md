@@ -6,11 +6,12 @@ Questo repository contiene un sistema strutturato di template progettato per tra
 
 ## Come funziona (in 3 passi)
 
-### Passo 1 — L'utente compila `request.md`
+### Passo 1 — L'utente compila `request.md` (e facoltativamente `mockup/`)
 Apri [`request.md`](./request.md) e descrivi ciò che vuoi realizzare.
 - Non serve essere tecnici: ogni sezione contiene spiegazioni, opzioni selezionabili ed esempi pratici.
 - Le sezioni sono marcate come **`[OBBLIGATORIO]`**, **`[CONSIGLIATO]`** o **`[FACOLTATIVO]`**.
 - Su qualsiasi aspetto tecnico o su cui hai dubbi puoi scrivere semplicemente **`proponi tu`**: l'AI ti sottoporrà opzioni sensate con una raccomandazione chiara.
+- **Mockup facoltativi:** se hai wireframe, schizzi o immagini di pagine/funzioni, inseriscili nella cartella `mockup/` e descrivili in [`mockup/mockup.md`](./mockup/mockup.md). L'AI li userà come indicazione generale di layout e potrà ottimizzarli.
 
 ### Passo 2 — L'AI ti intervista e compila tutte le specifiche
 Avvia il tuo agente AI con un prompt simile a:
@@ -36,6 +37,7 @@ Una volta approvate le specifiche, puoi passare i documenti compilati allo stess
 |---|---|---|
 | `README.md` | Già pronto | Questa guida introduttiva al workflow. |
 | `request.md` | **Utente** | Input iniziale in linguaggio naturale: idea, utenti, funzionalità, vincoli, priorità. |
+| `mockup/mockup.md` | **Utente** *(facoltativo)* | Indice e descrizione di eventuali immagini/wireframe inseriti nella cartella `mockup/` (usati dall'AI come guida generale di layout, ottimizzabili). |
 | `start.knowledge.md` | Già pronto | Playbook operativo per l'AI: regole obbligatorie, intervista, ordine di compilazione, cross-check e regole di sviluppo. |
 | `functional-spec.md` | **AI** | Specifica funzionale formale: glossario, ruoli, user stories con criteri di accettazione, flussi, regole di business, edge case. |
 | `database-schema.md` | **AI** | Modello dati completo: motore DB, diagramma ER, entità, relazioni, indici, multi-tenancy, file storage, migrazioni, seed. |
