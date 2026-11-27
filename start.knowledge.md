@@ -47,6 +47,12 @@ Principi non negoziabili:
   **sistema di migrazioni idempotente** (anche scrivibile/modificabile a mano)
   con **nuova migrazione + script `up` e `down` retrocompatibili** per ogni
   modifica allo schema.
+- **Versionamento continuo e Changelog:** ogni applicazione sviluppata deve
+  mantenere una **versione esplicita aggiornata ad ogni modifica** (default
+  SemVer `MAJOR.MINOR.PATCH`). Il supporto al changelog è configurabile secondo
+  la scelta dell'utente — inclusa l'opzione di un file aggiornato ad ogni
+  modifica strutturato con **versione, data, titolo ed elenco puntato delle
+  modifiche**, lasciando all'utente libertà su come usarlo o esporlo.
 
 ---
 
@@ -201,10 +207,11 @@ Prima di accettare passivamente i requisiti, verifica attivamente se esistono
 > *Proposta raccomandata:* `[alternativa coerente]`
 > *Confermi di passare alla proposta raccomandata, preferisci un compromesso intermedio, o vuoi mantenere la tua scelta iniziale?*
 
-### 4.2 Verifica Guidata di Sicurezza e Database in Intervista
+### 4.2 Verifica Guidata di Sicurezza, Database, Versionamento e Changelog in Intervista
 Durante l'intervista, assicurati sempre di confermare esplicitamente con l'utente:
 1. **Sicurezza:** verifica la coerenza tra il **Preset di sicurezza (`A / B / C / D`)** e i check di `request.md` Sezione 12 rispetto al tipo di dati, utenti esposti e normative. Se l'utente non ha scelto un preset, proponine uno motivato con l'elenco sintetico delle protezioni attive.
 2. **Database e Migrazioni:** guida l'utente verso uno strumento di migrazione compatibile con lo stack che garantisca **script `up` e `down` (anche scritti/modificati a mano), idempotenti e retrocompatibili**, confermando lo standard di **chiavi primarie intere** e **colonne `created_at`/`updated_at` automatiche a livello DB**.
+3. **Versionamento e Changelog:** conferma lo schema di versionamento aggiornato ad ogni modifica (default SemVer) e chiedi/conferma come gestire il changelog (es. file dedicato `CHANGELOG.md` o `changelog.json` aggiornato ad ogni modifica con *versione, data, titolo e testo puntato*, con opzione se mostrarlo o meno nell'app).
 
 ---
 
@@ -285,6 +292,11 @@ Un set di specifiche è pronto per l'approvazione **solo** quando supera
 - [ ] **Scope ↔ Implementation Plan:** ogni funzionalità `MVP` in
       `functional-spec.md` è assegnata a una milestone di
       `implementation-plan.md`, e ogni scelta architetturale rilevante ha un ADR.
+- [ ] **Versionamento & Changelog:** la strategia di versionamento aggiornato
+      ad ogni modifica e il supporto changelog (incluso formato con versione,
+      data, titolo ed elenco puntato se su file) sono definiti in
+      `coding-standards.md` e coerenti con `api-spec.md`,
+      `architecture-frontend.md`, `infrastructure.md` e `implementation-plan.md`.
 
 ---
 
@@ -327,10 +339,13 @@ Quando le specifiche sono marcate `APPROVATO` e l'utente richiede lo sviluppo:
    - Genera subito `.env.example`, configurazione locale riproducibile (es.
      `docker-compose.yml`), script di migrazione/seed, linter/typecheck, suite di
      test funzionante e pipeline CI di base.
-5. **Qualità e sicurezza by default:**
+5. **Qualità, sicurezza e versionamento by default:**
    - Applica tutti i guardrail in `coding-standards.md` e tutte le contromisure
      in `security.md` (validazione input, controlli autorizzazione/IDOR, nessun
      segreto hardcoded, gestione errori centralizzata, test negativi di accesso).
+   - **Ad ogni modifica/milestone**, aggiorna la **versione dell'applicazione**
+     e, se previsto dalla strategia scelta, aggiungi/aggiorna la voce nel file
+     changelog (con *versione, data, titolo ed elenco puntato delle modifiche*).
    - Al completamento di ogni milestone, aggiorna lo stato delle checklist in
      `implementation-plan.md` e riporta all'utente cosa è stato realizzato e
      verificato.

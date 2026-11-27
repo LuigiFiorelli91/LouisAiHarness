@@ -99,8 +99,9 @@
 
 ---
 
-## 8. Controllo Versione (Git) e Code Review
+## 8. Controllo Versione (Git), Versionamento App e Changelog
 
+### 8.1 Git e Code Review
 - **Strategia di branching:** `[es. Trunk-based (main sempre rilasciabile + branch brevi feat/*, fix/*, chore/*) | GitHub Flow]`
 - **Convenzioni commit:** `[es. Conventional Commits: feat(scope): ..., fix(scope): ..., refactor(...): ..., test(...): ..., docs(...): ..., chore(...): ...]`
 - **Cosa NON committare mai (`.gitignore`):** `.env`, `.env.local`, chiavi private (`*.pem`, `*.key`), build output, cache locali, database locali (`*.sqlite`), log.
@@ -108,8 +109,49 @@
   - [ ] Rispetta le specifiche (`functional-spec`, `api-spec`, `database-schema`, `security`).
   - [ ] Nessun segreto hardcoded o PII nei log.
   - [ ] Input validati e controlli di autorizzazione/ownership presenti.
+  - [ ] **Versione applicazione aggiornata** e **changelog aggiornato** (secondo Sezione 8.2).
   - [ ] Test aggiunti/aggiornati e tutti verdi.
   - [ ] Lint, format, typecheck e build verdi.
+
+### 8.2 Versionamento dell'Applicazione (Obbligatorio ad ogni modifica)
+- **Schema di versionamento:** `[es. Semantic Versioning MAJOR.MINOR.PATCH — es. 0.1.0 -> 0.1.1 (fix) / 0.2.0 (nuova feature) / 1.0.0 (prima release o breaking change)]`
+- **File sorgente unico della versione (SSOT):** `[es. VERSION | package.json | pyproject.toml — sincronizzato tra tutti i moduli/app del repository]`
+- **Regola di aggiornamento:** la versione DEVE essere incrementata **ad ogni modifica/task completato o rilascio** dell'applicazione sviluppata.
+- **Esposizione della versione:** `[es. GET /health/live, CLI --version, footer/pagina Info in UI, tag release/immagine Docker]`
+
+### 8.3 Strategia di Supporto al Changelog
+- **Modalità scelta dall'utente:** `[File dedicato aggiornato ad ogni modifica (uso libero da parte dell'utente) | File dedicato + visualizzazione in UI/API | Generato da Git/Release | Gestito su DB/Backoffice | Nessun changelog]`
+- **Percorso e formato file (se su file):** `[es. CHANGELOG.md | changelog.json | changelog.yaml | Non applicabile]`
+- **Esposizione nell'app:** `[es. Nessuna (solo file gestito dall'utente) | Pagina/Modale "Novità" + GET /api/v1/changelog | Comando CLI --changelog]`
+- **Campi obbligatori di ogni voce del Changelog:**
+  1. **Versione** (allineata 1:1 alla versione corrente dell'app)
+  2. **Data** (`YYYY-MM-DD`)
+  3. **Titolo** (sintesi breve del rilascio/modifica)
+  4. **Elenco puntato delle modifiche** (lista dettagliata e leggibile delle variazioni fatte)
+
+> **Formato standard di riferimento — Markdown (`CHANGELOG.md`):**
+> ```markdown
+> ## [0.2.0] - 2026-11-27 — Gestione prenotazioni e notifiche email
+> - Aggiunta creazione e cancellazione prenotazioni con vincolo 24 ore.
+> - Integrato invio email automatico di conferma prenotazione.
+> - Corretta validazione del fuso orario sul calendario.
+> ```
+>
+> **Formato standard di riferimento — Strutturato (`changelog.json`, ideale se l'utente vorrà poi leggerlo o mostrarlo nell'app):**
+> ```json
+> [
+>   {
+>     "version": "0.2.0",
+>     "date": "2026-11-27",
+>     "title": "Gestione prenotazioni e notifiche email",
+>     "changes": [
+>       "Aggiunta creazione e cancellazione prenotazioni con vincolo 24 ore.",
+>       "Integrato invio email automatico di conferma prenotazione.",
+>       "Corretta validazione del fuso orario sul calendario."
+>     ]
+>   }
+> ]
+> ```
 
 ---
 
@@ -124,7 +166,8 @@ queste regole:
 4. **Coerenza contrattuale rigorosa:** ogni modifica a schema DB, endpoint API o env var deve restare sincronizzata con migrazioni, DTO/tipi, test e `.env.example`.
 5. **Sicurezza by default:** ogni nuovo endpoint o query DB deve includere validazione input, controllo permessi/ruolo e filtro ownership/tenant dove richiesto dal Preset di sicurezza e dalla matrice in `security.md`.
 6. **Integrità schema DB e migrazioni:** ogni tabella DEVE avere chiave primaria intera (`BIGINT`/`INTEGER` identity) e colonne `created_at`/`updated_at` gestite automaticamente dal DB. È vietato modificare migrazioni già rilasciate: ogni modifica allo schema richiede una **nuova** migrazione idempotente (scrivibile/modificabile a mano) con script **`up` e `down` retrocompatibili**, verificata con il ciclo `up -> down -> up`.
-7. **Verifica reale prima di dichiarare completato:** eseguire sempre i comandi della Sezione 10 e verificare l'output effettivo prima di marcare un task come completato.
+7. **Versionamento e Changelog continui:** ad ogni modifica dell'applicazione, incrementa la **versione** nel file sorgente unico (Sezione 8.2) e, se il changelog su file è attivo, aggiungi in testa la relativa voce completa di **versione, data, titolo ed elenco puntato delle modifiche** (Sezione 8.3).
+8. **Verifica reale prima di dichiarare completato:** eseguire sempre i comandi della Sezione 10 e verificare l'output effettivo prima di marcare un task come completato.
 
 ---
 
@@ -159,7 +202,7 @@ Un task, una feature o una milestone si considera **DONE** solo quando:
 1. Tutti i criteri di accettazione associati (`FR-XXX` / `BR-XXX`) sono soddisfatti.
 2. Il codice rispetta convenzioni, guardrail e architettura definita.
 3. Tutti i controlli automatici (`lint`, `format:check`, `typecheck`, `test`, `build`) passano con successo.
-4. Le eventuali migrazioni DB, variabili `.env.example` e documentazione operativa sono aggiornate.
+4. Le eventuali migrazioni DB, variabili `.env.example`, **versione dell'applicazione**, **changelog** (se abilitato) e documentazione operativa sono aggiornati.
 5. Nessuna regressione introdotta su feature o test esistenti.
 
 ---

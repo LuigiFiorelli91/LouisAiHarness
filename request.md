@@ -250,6 +250,29 @@ Hai già deciso o hai vincoli obbligatori su uno di questi punti? (Se no, scrivi
   - [ ] Italiano
   - [ ] Proponi tu
 
+### 10.1 Versionamento e Changelog `[CONSIGLIATO]`
+
+> *Nota:* per ogni applicazione sviluppata verrà sempre mantenuta una
+> **versione aggiornata ad ogni modifica** (di default Semantic Versioning
+> `MAJOR.MINOR.PATCH`, es. `0.1.0` → `0.1.1` → `0.2.0`). Qui puoi scegliere
+> come gestire lo storico delle modifiche (changelog) e se mostrarlo agli utenti.
+
+- **Come vuoi supportare il changelog?**
+  - [ ] **File dedicato aggiornato ad ogni modifica** *(Raccomandato)* — l'AI crea e aggiorna ad ogni modifica un file (es. `CHANGELOG.md` o `changelog.json`) contenente per ogni voce: **versione**, **data**, **titolo** ed **elenco puntato delle modifiche**. Deciderai poi tu cosa farne e se/come mostrarlo.
+  - [ ] **File dedicato + visualizzazione integrata nell'app** — come sopra, ma l'app mostra già il changelog agli utenti (es. sezione "Novità / What's New", pagina Info o endpoint/comando dedicato).
+  - [ ] **Generato automaticamente dalla cronologia Git / Release** (es. da Conventional Commits, mantenendo versione, data, titolo e lista puntata).
+  - [ ] **Gestito da backoffice / database** (note di rilascio pubblicabili dagli amministratori).
+  - [ ] **Nessun changelog** (mantenendo comunque la versione aggiornata ad ogni modifica).
+  - [ ] **Proponi tu**
+- **Se scegli il file dedicato, quale formato preferisci?**
+  - [ ] Markdown (`CHANGELOG.md`, ideale per lettura umana e facile da convertire)
+  - [ ] Strutturato (`changelog.json` o `changelog.yaml`, ideale se prevedi di leggerlo e mostrarlo in UI/API)
+  - [ ] Proponi tu
+- **Mostrare il numero di versione corrente nell'app?** (es. nel footer, pagina Info, risposta `/health` o `--version` in CLI):
+  - [ ] Sì (indica dove, se hai preferenze): [...]
+  - [ ] Solo su endpoint tecnico / CLI / interno
+  - [ ] Proponi tu
+
 ---
 
 ## 11. Requisiti non funzionali (Scala, Qualità, Lingue) `[CONSIGLIATO]`

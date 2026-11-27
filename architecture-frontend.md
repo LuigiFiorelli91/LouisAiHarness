@@ -118,6 +118,7 @@ Ogni vista o widget che carica dati DEVE implementare in modo coerente:
 - **Theming / Dark Mode:** `[es. CSS variables con supporto Light / Dark / System senza flash (FOUC)]`
 - **Componenti riusabili core:** `[es. Button, Input, Select, Modal/Dialog, Drawer, Toast, DataTable con sort/filter/pagination, EmptyState, ErrorState, FormField]`
 - **Coerenza visiva e layout:** `[Sidebar/Topbar responsive, comportamento su mobile (drawer/bottom nav)]`
+- **Versione app e Changelog in UI:** `[Indicare se/dove mostrare la versione corrente (es. footer / pagina Info) e l'eventuale vista "Novità / Changelog" collegata al file/API changelog — oppure "Non applicabile — gestiti solo come file/endpoint"]`
 
 ---
 

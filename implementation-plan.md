@@ -81,11 +81,11 @@ autenticazione, hosting, monorepo vs polyrepo, librerie chiave, compromessi).
   solo comando, linting/typecheck/test runner funzionanti, pipeline CI attiva.
 - **Requisiti coperti:** Setup infrastrutturale (`infrastructure.md`, `coding-standards.md`)
 - **Task:**
-  - [ ] Inizializzare struttura directory, package manager e versioni runtime pinnate
+  - [ ] Inizializzare struttura directory, package manager, versioni runtime pinnate, **versione iniziale app** (es. `0.1.0`) e **file changelog** (se selezionato, con voce iniziale strutturata)
   - [ ] Configurare linter, formatter, typechecker e pre-commit hook
   - [ ] Creare `.env.example` completo e validazione env allo startup (fail-fast)
   - [ ] Configurare `docker-compose.yml` (DB, eventuali servizi locali/mail catcher) e `Dockerfile`
-  - [ ] Implementare endpoint `/health/live` e `/health/ready` + logging strutturato
+  - [ ] Implementare endpoint `/health/live` e `/health/ready` (con esposizione versione corrente) + logging strutturato
   - [ ] Configurare pipeline CI base (lint, typecheck, test, build)
 - **Criteri di verifica (Gate M0):**
   - `[es. docker compose up -d && <cmd:lint> && <cmd:typecheck> && <cmd:test> && <cmd:build> passano con exit code 0]`
@@ -163,6 +163,7 @@ Prima di dichiarare il progetto completato, l'AI sviluppatrice DEVE verificare:
 - [ ] Nessun segreto, credenziale o chiave reale è committato nel repository.
 - [ ] I test di autorizzazione (inclusi casi negativi 401/403 e prevenzione IDOR) e tutti i controlli del **Preset di sicurezza** scelto in `security.md` passano.
 - [ ] Ogni tabella del DB usa **chiavi primarie intere** e colonne **`created_at`/`updated_at` automatiche a livello DB**; tutte le migrazioni hanno script **`up` e `down` idempotenti e retrocompatibili** e superano il test `up -> down -> up`.
+- [ ] La **versione dell'applicazione** è aggiornata coerentemente alle modifiche effettuate e la strategia **changelog** scelta (incluso il file con *versione, data, titolo ed elenco puntato* se attivo) è popolata e allineata.
 - [ ] Nessuna divergenza non documentata rispetto ai file di specifica.
 
 ---

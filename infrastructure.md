@@ -138,9 +138,9 @@ flowchart LR
 7. **Build Artefatti / Immagine Docker** (verifica build produzione)
 
 ### 7.2 Stage della pipeline CD (su merge in `main` / tag release)
-1. Build e push immagine immutabile taggata con `<git-sha>` (e versione SemVer su release)
-2. Deploy su `staging` → esecuzione migrazioni DB → smoke test (`/health/ready` + check E2E critico)
-3. Approvazione (automatica o manuale) → Deploy su `production` → migrazioni DB → smoke test post-deploy
+1. Legge la **versione corrente dell'applicazione** (vedi `coding-standards.md`), costruisce e pubblica l'immagine/artefatto immutabile taggato con `v<version>` e `<git-sha>`
+2. Deploy su `staging` → esecuzione migrazioni DB → smoke test (`/health/ready` con verifica versione attesa + check E2E critico)
+3. Approvazione (automatica o manuale) → Deploy su `production` → migrazioni DB → smoke test post-deploy (verifica versione esposta)
 
 ---
 

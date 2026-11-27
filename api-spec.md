@@ -155,8 +155,9 @@
 
 | Metodo | Path | Auth | Scopo | Risposta attesa |
 |---|---|---|---|---|
-| `GET` | `/health/live` | Pubblico (interno) | Liveness probe (processo attivo) | `200 {"status":"ok"}` |
-| `GET` | `/health/ready` | Pubblico (interno) | Readiness probe (DB/cache raggiungibili) | `200 {"status":"ready","checks":{...}}` o `503` |
+| `GET` | `/health/live` | Pubblico (interno) | Liveness probe + versione app corrente | `200 {"status":"ok","version":"0.1.0"}` |
+| `GET` | `/health/ready` | Pubblico (interno) | Readiness probe (DB/cache raggiungibili) | `200 {"status":"ready","version":"0.1.0","checks":{...}}` o `503` |
+| `GET` | `/api/v1/changelog` | `[Pubblico / Autenticato / Non applicabile]` | Espone il changelog strutturato (solo se scelto dall'utente) | `200 {"data":[{"version":"...","date":"...","title":"...","changes":[...]}]}` |
 | `GET` | `/metrics` | Solo rete interna / token | Metriche Prometheus/OpenTelemetry (se applicabile) | `[...]` |
 
 ---
