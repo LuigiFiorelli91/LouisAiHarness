@@ -16,7 +16,7 @@ Apri [`request.md`](./request.md) e descrivi ciò che vuoi realizzare.
 ### Passo 2 — L'AI ti intervista e compila tutte le specifiche
 Avvia il tuo agente AI con un prompt simile a:
 
-> *"Leggi `start.knowledge.md` e `request.md`, poi segui rigorosamente il flusso indicato."*
+> *"Leggi `start.md` e `request.md`, poi segui rigorosamente il flusso indicato."*
 
 L'AI:
 1. Verifica che `request.md` contenga le informazioni minime necessarie.
@@ -27,7 +27,7 @@ L'AI:
 ### Passo 3 — Sviluppo dell'applicazione
 Una volta approvate le specifiche, puoi passare i documenti compilati allo stesso agente AI (o a un agente dedicato allo sviluppo) con un prompt simile a:
 
-> *"Le specifiche sono approvate. Segui `start.knowledge.md` (sezione Sviluppo) e `implementation-plan.md` per implementare il progetto milestone per milestone, verificando ogni fase prima di passare alla successiva."*
+> *"Le specifiche sono approvate. Segui `start.md` (sezione Sviluppo) e `implementation-plan.md` per implementare il progetto milestone per milestone, verificando ogni fase prima di passare alla successiva."*
 
 ---
 
@@ -38,7 +38,7 @@ Una volta approvate le specifiche, puoi passare i documenti compilati allo stess
 | `README.md` | Già pronto | Questa guida introduttiva al workflow. |
 | `request.md` | **Utente** | Input iniziale in linguaggio naturale: idea, utenti, funzionalità, vincoli, priorità. |
 | `mockup/mockup.md` | **Utente** *(facoltativo)* | Indice e descrizione di eventuali immagini/wireframe inseriti nella cartella `mockup/` (usati dall'AI come guida generale di layout, ottimizzabili). |
-| `start.knowledge.md` | Già pronto | Playbook operativo per l'AI: regole obbligatorie, intervista, ordine di compilazione, cross-check e regole di sviluppo. |
+| `start.md` | Già pronto | Playbook operativo per l'AI: regole obbligatorie, intervista, ordine di compilazione, cross-check e regole di sviluppo. |
 | `functional-spec.md` | **AI** | Specifica funzionale formale: glossario, ruoli, user stories con criteri di accettazione, flussi, regole di business, edge case. |
 | `database-schema.md` | **AI** | Modello dati completo: motore DB, diagramma ER, entità, relazioni, indici, multi-tenancy, file storage, migrazioni, seed. |
 | `api-spec.md` | **AI** | Contratti di interfaccia: REST/GraphQL/gRPC/WebSocket/CLI, convenzioni, catalogo endpoint/comandi, payload, errori, webhook. |

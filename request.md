@@ -12,7 +12,7 @@
 > - **Scelte guidate e coerenza:** nei riquadri `> Consiglio:` trovi indicazioni pratiche per evitare scelte incoerenti o troppo costose. Se durante l'intervista l'AI rileva una possibile incoerenza tra le tue risposte, ti spiegherà **perché** e **cosa comporta** proponendoti un'alternativa — **la decisione finale resta sempre tua**.
 > - Gli esempi nei riquadri `> Esempio:` servono solo come guida: puoi lasciarli o rimuoverli.
 >
-> **Nota per l'AI:** questo file è la fonte di verità iniziale (vedi `start.knowledge.md`). Prima di procedere, verifica che tutte le sezioni `[OBBLIGATORIO]` siano compilate con contenuto reale. Per le sezioni marcate `proponi tu` o incomplete, formula proposte sensate con pro/contro durante la fase di intervista. Se rilevi scelte incoerenti o rischiose, segnala chiaramente motivazioni e conseguenze e chiedi conferma prima di applicarle.
+> **Nota per l'AI:** questo file è la fonte di verità iniziale (vedi `start.md`). Prima di procedere, verifica che tutte le sezioni `[OBBLIGATORIO]` siano compilate con contenuto reale. Per le sezioni marcate `proponi tu` o incomplete, formula proposte sensate con pro/contro durante la fase di intervista. Se rilevi scelte incoerenti o rischiose, segnala chiaramente motivazioni e conseguenze e chiedi conferma prima di applicarle.
 
 ---
 
@@ -376,7 +376,7 @@ Scrivi qui qualsiasi altro dettaglio, dubbio o idea che non rientra nelle sezion
 
 ## Checklist di controllo prima di avviare l'AI
 
-Prima di chiedere all'AI di leggere `start.knowledge.md` e progettare il sistema, controlla rapidamente:
+Prima di chiedere all'AI di leggere `start.md` e progettare il sistema, controlla rapidamente:
 - [ ] Ho compilato tutte le sezioni marcate **`[OBBLIGATORIO]`** (Sezioni 1, 2, 3, 4, 5, 6).
 - [ ] Ho indicato quali funzionalità sono **MVP** (essenziali subito) e quali possono aspettare.
 - [ ] Dove non avevo una preferenza tecnica ho scritto **`proponi tu`**.

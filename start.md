@@ -1,4 +1,4 @@
-# START.KNOWLEDGE — Playbook Operativo per l'AI
+# START — Playbook Operativo per l'AI
 
 > **Ruolo del file:** questo documento è il **punto di ingresso obbligatorio**
 > per qualsiasi agente AI che opera in questo repository. Definisce le regole
@@ -115,7 +115,7 @@ Principi non negoziabili:
 ```text
 [FASE 1 — SPECIFICA E PROGETTAZIONE]
 
-1. Leggi start.knowledge.md e valida request.md
+1. Leggi start.md e valida request.md
         │
         ├── Assente / sezioni [OBBLIGATORIO] vuote ──► STOP: guida l'utente a compilare request.md
         │
