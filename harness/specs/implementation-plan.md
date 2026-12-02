@@ -16,8 +16,12 @@
 >
 > **Istruzioni per l'AI (Fase 2 — Sviluppo):** segui le milestone in ordine
 > stretto. Per ogni milestone, completa tutti i task, esegui i **Comandi di
-> Verifica** indicati e aggiorna le caselle `- [x]` solo dopo che tutti i check
-> passano.
+> Verifica** e la **Verifica Runtime Reale** indicati, aggiorna le caselle
+> `- [x]` insieme a `harness/state/features.json` e `harness/state/progress.md` solo dopo
+> che tutti i check passano. Per il Profilo `FULL` (e sulle milestone critiche
+> in `STANDARD`), supera anche il **Review Gate indipendente**
+> (`harness/protocols/review-protocol.md`) prima di procedere.
+> Per il Profilo `LITE`, condensa la roadmap in 1–3 milestone snelle.
 
 ---
 
@@ -89,7 +93,8 @@ autenticazione, hosting, monorepo vs polyrepo, librerie chiave, compromessi).
   - [ ] Configurare pipeline CI base (lint, typecheck, test, build)
 - **Criteri di verifica (Gate M0):**
   - `[es. docker compose up -d && <cmd:lint> && <cmd:typecheck> && <cmd:test> && <cmd:build> passano con exit code 0]`
-  - `[es. GET /health/ready risponde 200 OK]`
+  - `[Verifica Runtime Reale: app avviata realmente e GET /health/ready risponde 200 OK con versione iniziale]`
+  - `[Validatore Harness: python harness/scripts/validate_harness.py --mode all passa con exit code 0]`
 
 ### Milestone 1 — Modello Dati, Migrazioni, Seed e Sicurezza Base (Auth & RBAC)
 - **Obiettivo:** schema DB completo migrato, seed idempotente, autenticazione,
@@ -117,6 +122,8 @@ autenticazione, hosting, monorepo vs polyrepo, librerie chiave, compromessi).
   - [ ] Scrivere unit test per regole di business e integration test per ogni endpoint
 - **Criteri di verifica (Gate M2):**
   - `[es. Tutti i test unit/integration verdi; OpenAPI/contratti coerenti con api-spec.md]`
+  - `[Verifica Runtime Reale: chiamate reali agli endpoint/comandi core su ambiente avviato]`
+  - `[Review Gate (se Profilo FULL o richiesto): harness/protocols/review-protocol.md -> PASS]`
 
 ### Milestone 3 — Interfaccia Client Core (MVP Frontend / CLI)
 > *(Se solo API/backend senza UI, marcare `Non applicabile — solo backend`.)*
@@ -129,6 +136,8 @@ autenticazione, hosting, monorepo vs polyrepo, librerie chiave, compromessi).
   - [ ] Scrivere test componenti e test E2E sui flussi critici principali
 - **Criteri di verifica (Gate M3):**
   - `[es. Build frontend ok, test component/E2E verdi, nessun errore console/a11y critico, Checklist Design QA di design-spec.md Sezione 9 superata]`
+  - `[Verifica Runtime Reale UI: app avviata nel browser/Playwright su Mobile 375px e Desktop 1280px+ con zero errori console e zero chiamate 4xx/5xx inattese]`
+  - `[Review Gate (se Profilo FULL o richiesto): harness/protocols/review-protocol.md -> PASS]`
 
 ### Milestone 4 — Integrazioni Esterne, Job Asincroni, File e Notifiche
 - **Obiettivo:** completare integrazioni terze (email, pagamenti, storage,
@@ -157,14 +166,15 @@ autenticazione, hosting, monorepo vs polyrepo, librerie chiave, compromessi).
 ## 5. Checklist di Accettazione Finale (End-to-End)
 
 Prima di dichiarare il progetto completato, l'AI sviluppatrice DEVE verificare:
-- [ ] Ogni requisito `MVP` (`FR-XXX`) in `functional-spec.md` soddisfa tutti i suoi criteri Given/When/Then.
-- [ ] Tutti i comandi standard in `coding-standards.md` (`lint`, `typecheck`, `test`, `build`) passano senza errori.
-- [ ] L'applicazione si avvia da zero in locale seguendo le istruzioni del `README` senza interventi manuali non documentati.
+- [ ] Ogni requisito `MVP` (`FR-XXX`) in `functional-spec.md` soddisfa tutti i suoi criteri Given/When/Then ed è marcato `verified` con evidenze reali in `harness/state/features.json`.
+- [ ] Tutti i comandi standard in `coding-standards.md` (`lint`, `typecheck`, `test`, `build`) e `python harness/scripts/validate_harness.py --mode all` passano senza errori e senza test gaming.
+- [ ] L'applicazione si avvia da zero in locale seguendo le istruzioni del `README` senza interventi manuali non documentati e supera la **verifica runtime reale** (API/UI/CLI).
 - [ ] Nessun segreto, credenziale o chiave reale è committato nel repository.
 - [ ] I test di autorizzazione (inclusi casi negativi 401/403 e prevenzione IDOR) e tutti i controlli del **Preset di sicurezza** scelto in `security.md` passano.
 - [ ] Ogni tabella del DB usa **chiavi primarie intere** e colonne **`created_at`/`updated_at` automatiche a livello DB**; tutte le migrazioni hanno script **`up` e `down` idempotenti e retrocompatibili** e superano il test `up -> down -> up`.
 - [ ] La **versione dell'applicazione** è aggiornata coerentemente alle modifiche effettuate e la strategia **changelog** scelta (incluso il file con *versione, data, titolo ed elenco puntato* se attivo) è popolata e allineata.
-- [ ] Nessuna divergenza non documentata rispetto ai file di specifica.
+- [ ] Il **Review Report indipendente** (`harness/protocols/review-protocol.md`) riporta verdetto `PASS` (obbligatorio in `STANDARD` / `FULL`).
+- [ ] `harness/state/progress.md` e `harness/state/lessons-learned.md` sono aggiornati e non esiste nessuna divergenza non documentata rispetto a `harness/specs/`.
 
 ---
 

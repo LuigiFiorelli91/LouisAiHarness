@@ -12,7 +12,12 @@
 > - **Scelte guidate e coerenza:** nei riquadri `> Consiglio:` trovi indicazioni pratiche per evitare scelte incoerenti o troppo costose. Se durante l'intervista l'AI rileva una possibile incoerenza tra le tue risposte, ti spiegherà **perché** e **cosa comporta** proponendoti un'alternativa — **la decisione finale resta sempre tua**.
 > - Gli esempi nei riquadri `> Esempio:` servono solo come guida: puoi lasciarli o rimuoverli.
 >
-> **Nota per l'AI:** questo file è la fonte di verità iniziale (vedi `start.md`). Prima di procedere, verifica che tutte le sezioni `[OBBLIGATORIO]` siano compilate con contenuto reale. Per le sezioni marcate `proponi tu` o incomplete, formula proposte sensate con pro/contro durante la fase di intervista. Se rilevi scelte incoerenti o rischiose, segnala chiaramente motivazioni e conseguenze e chiedi conferma prima di applicarle.
+> **Suggerimento rapido:** non serve compilarlo perfettamente al primo colpo!
+> Scrivi anche solo una bozza (oppure lascialo vuoto) e poi avvia l'assistente
+> guidato: *"Leggi `harness/check-request.md` e aiutami a completare
+> `harness/request.md`."* Quando il check è verde, lancia `harness/start.md`.
+>
+> **Nota per l'AI:** questo file è la fonte di verità iniziale (vedi `harness/check-request.md` e `harness/start.md`). Prima di procedere, verifica con `python harness/scripts/validate_harness.py --mode request` che tutte le sezioni `[OBBLIGATORIO]` siano compilate con contenuto reale. Per le sezioni marcate `proponi tu` o incomplete, formula proposte sensate con pro/contro durante la fase di intervista. Se rilevi scelte incoerenti o rischiose, segnala chiaramente motivazioni e conseguenze e chiedi conferma prima di applicarle.
 
 ---
 
@@ -22,9 +27,16 @@
 - **Riassunto in una frase (elevator pitch):** [...]
 - **Tipo di iniziativa:**
   - [ ] Nuovo progetto da zero (greenfield)
-  - [ ] Evoluzione / riscrittura di un sistema esistente (specificare sotto)
+  - [ ] Evoluzione / riscrittura di un sistema esistente *(attiva la Fase 0 — Discovery Brownfield in `harness/start.md`; specifica eventuali dettagli sotto)*
   - [ ] Prototipo / Proof of Concept (PoC)
   - [ ] Prodotto destinato alla produzione (MVP → evoluzione continua)
+- **Profilo Harness desiderato** *(livello di profondità delle specifiche e dei gate di verifica)*:
+  - [ ] **LITE** — PoC, script, CLI o micro-tool locale (compila solo `functional-spec`, `coding-standards` e `implementation-plan`, 1–3 milestone)
+  - [ ] **STANDARD** *(Raccomandato per MVP, Web App, Mobile, API, SaaS)* — set completo dei documenti applicabili, Preset Sicurezza B, review pre-rilascio
+  - [ ] **FULL** — Progetti Enterprise, dati sensibili o mission-critical (specifiche complete, Preset Sicurezza C, Review indipendente obbligatoria su ogni milestone)
+  - [ ] **Proponi tu** in base al progetto descritto
+
+> *Consiglio:* scegli **LITE** per piccoli strumenti interni o esperimenti rapidi; **STANDARD** nella maggior parte dei prodotti reali; **FULL** quando tratti dati sanitari/finanziari, multi-tenancy complesso o requisiti di compliance severi.
 
 > *Esempio:* Nome: `BookFlow` — *"Una web app per piccoli studi medici che permette ai pazienti di prenotare visite online e allo staff di gestire calendario, promemoria e referti."* — Prodotto destinato alla produzione.
 
@@ -169,7 +181,7 @@ Esistono già fogli Excel, vecchi database o sistemi da cui importare dati inizi
   - [ ] Light + Dark mode selezionabile dall'utente
   - [ ] Proponi tu
 - **Identità visiva e mockup già esistenti?** (logo, colori brand, font, Figma):
-  - Se hai immagini, schizzi o wireframe di pagine/funzioni, puoi inserirli nella cartella **`mockup/`** e descriverli in **`mockup/mockup.md`** *(facoltativo)*. I mockup non verranno presi alla lettera (possono essere anche in bianco e nero o solo indicativi per il layout): l'AI li userà come guida generale e potrà ottimizzarli.
+  - Se hai immagini, schizzi o wireframe di pagine/funzioni, puoi inserirli nella cartella **`harness/mockup/`** e descriverli in **`harness/mockup/mockup.md`** *(facoltativo)*. I mockup non verranno presi alla lettera (possono essere anche in bianco e nero o solo indicativi per il layout): l'AI li userà come guida generale e potrà ottimizzarli.
   - Note o link aggiuntivi: [...]
 - **Notifiche verso gli utenti:**
   - [ ] Email transazionali (conferme, reset password, avvisi)
@@ -361,7 +373,7 @@ Seleziona l'opzione più vicina al tuo scenario (o scrivi `proponi tu`):
   *(Indica cosa ti piace e cosa NON ti piace di questi esempi)*
   - [...]
 - **Documenti, schizzi o file allegati nel repository:**
-  *(Ricorda: eventuali immagini/file mockup di pagine o funzioni vanno inseriti nella cartella `mockup/` ed elencati in `mockup/mockup.md`.)*
+  *(Ricorda: eventuali immagini/file mockup di pagine o funzioni vanno inseriti nella cartella `harness/mockup/` ed elencati in `harness/mockup/mockup.md`.)*
   - [...]
 
 ---
@@ -376,8 +388,10 @@ Scrivi qui qualsiasi altro dettaglio, dubbio o idea che non rientra nelle sezion
 
 ## Checklist di controllo prima di avviare l'AI
 
-Prima di chiedere all'AI di leggere `start.md` e progettare il sistema, controlla rapidamente:
+Prima di lanciare `harness/start.md` (oppure lascia che ci pensi `harness/check-request.md` insieme a te!):
 - [ ] Ho compilato tutte le sezioni marcate **`[OBBLIGATORIO]`** (Sezioni 1, 2, 3, 4, 5, 6).
+- [ ] Ho scelto il **Profilo Harness** (`LITE` / `STANDARD` / `FULL` o `Proponi tu`).
 - [ ] Ho indicato quali funzionalità sono **MVP** (essenziali subito) e quali possono aspettare.
 - [ ] Dove non avevo una preferenza tecnica ho scritto **`proponi tu`**.
 - [ ] Ho elencato eventuali vincoli non negoziabili (budget, stack obbligatorio, normative, piattaforme).
+- [ ] *(Facoltativo ma consigliato)* Ho eseguito `harness/check-request.md` o `python harness/scripts/validate_harness.py --mode request --strict-warnings` con esito verde.

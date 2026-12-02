@@ -202,7 +202,23 @@ backend/
 
 ---
 
-## 14. Strategia di Test Backend
+## 14. Architettura AI / LLM, Prompt Versioning ed Evals *(se applicabile)*
+
+> Se l'applicazione non integra funzionalità AI/LLM, scrivere `Non applicabile — nessuna funzionalità AI/LLM prevista`. Per sicurezza LLM/RAG e protezione PII, vedi `security.md` Sezione 7.3.
+
+- **Provider, modelli e strategia di fallback:** `[es. Modello primario + modello fallback economico/veloce in caso di 429/5xx o timeout, dietro interfaccia Adapter]`
+- **Prompt Management & Versioning:** `[I prompt di sistema e i template sono file versionati in codice (es. src/prompts/<nome>.v1.md) con changelog, MAI stringhe sparse nei controller]`
+- **Output strutturato e validazione:** `[JSON Schema / Structured Outputs validati con Zod/Pydantic + retry controllato con messaggio di riparazione in caso di schema mismatch]`
+- **Streaming, Timeout e Controllo Costi/Token:** `[es. SSE streaming per UX chat; max_tokens esplicito; budget giornaliero/mensile per tenant/utente; caching semantico o esatto dove sicuro]`
+- **Dataset di Evals e Test di Regressione Qualità:**
+  - `[Golden dataset versionato in tests/evals/ con casi tipici, edge case e tentativi di prompt injection]`
+  - `[Metriche target: es. accuracy/groundedness >= 90%, formato JSON valido 100%, latenza p95 < Xs, costo medio/richiesta < $Y]`
+  - `[Esecuzione evals in CI su modifiche ai prompt/modelli, con mock deterministico negli unit test ordinari]`
+- **Tracing e Osservabilità LLM:** `[Log di model, promptVersion, latencyMs, inputTokens, outputTokens, estimatedCost, outcome — senza loggare PII in chiaro]`
+
+---
+
+## 15. Strategia di Test Backend
 
 > Convenzioni generali e comandi in `coding-standards.md`.
 
@@ -213,6 +229,6 @@ backend/
 
 ---
 
-## 15. Questioni Aperte
+## 16. Questioni Aperte
 
 - [ ] [...]

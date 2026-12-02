@@ -1,0 +1,79 @@
+{
+  "schemaVersion": "1.0",
+  "project": "TaskTrack CLI",
+  "profile": "LITE",
+  "updatedAt": "2026-12-03",
+  "rules": {
+    "immutability": "Non eliminare o indebolire mai un requisito o un criterio di accettazione esistente. In caso di cambio requisito, aggiorna prima harness/specs/functional-spec.md con approvazione utente.",
+    "verification": "Un requisito puo passare allo stato 'verified' SOLO dopo esecuzione reale dei test automatici e/o della verifica runtime indicata in verificationEvidence."
+  },
+  "features": [
+    {
+      "id": "FR-001",
+      "title": "Creazione di un nuovo task da terminale",
+      "priority": "MVP",
+      "milestone": "M1",
+      "status": "verified",
+      "businessRules": [
+        "BR-001"
+      ],
+      "acceptanceCriteria": [
+        "tasktrack add salva il task con status todo, ID intero progressivo ed exit code 0",
+        "Titolo vuoto o >140 caratteri fallisce con errore su stderr ed exit code 2"
+      ],
+      "verificationEvidence": {
+        "tests": [
+          "tests/test_add_command.py::test_add_creates_task_with_integer_id",
+          "tests/test_add_command.py::test_add_rejects_empty_or_long_title"
+        ],
+        "runtimeCheck": "tasktrack add 'Scrivere test' --priority high -> exit 0",
+        "lastVerifiedCommit": "a1b2c3d",
+        "lastVerifiedAt": "2026-12-03",
+        "reviewerStatus": "pending"
+      }
+    },
+    {
+      "id": "FR-002",
+      "title": "Elenco e filtraggio task in formato testo e JSON",
+      "priority": "MVP",
+      "milestone": "M1",
+      "status": "verified",
+      "businessRules": [],
+      "acceptanceCriteria": [
+        "tasktrack list --status todo mostra solo i task todo ordinati per priorita",
+        "tasktrack list --json stampa esclusivamente un array JSON valido su stdout"
+      ],
+      "verificationEvidence": {
+        "tests": [
+          "tests/test_list_command.py::test_list_filters_by_status_and_priority",
+          "tests/test_list_command.py::test_list_json_output_is_strict_json"
+        ],
+        "runtimeCheck": "tasktrack list --status todo --json | python -m json.tool -> exit 0",
+        "lastVerifiedCommit": "a1b2c3d",
+        "lastVerifiedAt": "2026-12-03",
+        "reviewerStatus": "pending"
+      }
+    },
+    {
+      "id": "FR-003",
+      "title": "Completamento e riapertura task",
+      "priority": "MVP",
+      "milestone": "M1",
+      "status": "in_progress",
+      "businessRules": [
+        "BR-002"
+      ],
+      "acceptanceCriteria": [
+        "tasktrack done 1 imposta status=done, aggiorna updated_at via trigger DB ed esce con 0",
+        "tasktrack done 999 su ID inesistente restituisce errore su stderr ed exit code 3"
+      ],
+      "verificationEvidence": {
+        "tests": [],
+        "runtimeCheck": "",
+        "lastVerifiedCommit": "",
+        "lastVerifiedAt": "",
+        "reviewerStatus": "pending"
+      }
+    }
+  ]
+}

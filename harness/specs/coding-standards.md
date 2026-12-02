@@ -83,6 +83,10 @@
 - **Type Checker:** `[es. tsc --noEmit con strict: true, noUncheckedIndexedAccess: true | mypy --strict / pyright]`
 - **File di configurazione:** `[es. eslint.config.mjs, tsconfig.json, pyproject.toml]`
 - **Zero-warning policy in CI:** `[Lint, format check e typecheck sono bloccanti in CI — build fallisce su qualsiasi errore]`
+- **Architectural Fitness Functions (Guardrail Meccanici):**
+  - `[es. Regole lint/import boundaries per impedire dipendenze circolari e import diretti negli internals di altri moduli]`
+  - `[es. Verifica automatica su migrazioni DB: PK intere, colonne created_at/updated_at e coppia up/down]`
+  - `[Validatore automatico harness: python harness/scripts/validate_harness.py --mode all]`
 
 ---
 
@@ -167,7 +171,10 @@ queste regole:
 5. **Sicurezza by default:** ogni nuovo endpoint o query DB deve includere validazione input, controllo permessi/ruolo e filtro ownership/tenant dove richiesto dal Preset di sicurezza e dalla matrice in `security.md`.
 6. **Integrità schema DB e migrazioni:** ogni tabella DEVE avere chiave primaria intera (`BIGINT`/`INTEGER` identity) e colonne `created_at`/`updated_at` gestite automaticamente dal DB. È vietato modificare migrazioni già rilasciate: ogni modifica allo schema richiede una **nuova** migrazione idempotente (scrivibile/modificabile a mano) con script **`up` e `down` retrocompatibili**, verificata con il ciclo `up -> down -> up`.
 7. **Versionamento e Changelog continui:** ad ogni modifica dell'applicazione, incrementa la **versione** nel file sorgente unico (Sezione 8.2) e, se il changelog su file è attivo, aggiungi in testa la relativa voce completa di **versione, data, titolo ed elenco puntato delle modifiche** (Sezione 8.3).
-8. **Verifica reale prima di dichiarare completato:** eseguire sempre i comandi della Sezione 10 e verificare l'output effettivo prima di marcare un task come completato.
+8. **Verifica reale prima di dichiarare completato:** eseguire sempre i comandi della Sezione 10 (incluso `validate_harness.py` e smoke test runtime reale) e verificare l'output effettivo prima di marcare un task come completato.
+9. **Divieto assoluto di Test Gaming / Reward Hacking:** vietato saltare test (`.skip`, `xit`, `@pytest.mark.skip`), commentare assertion, abbassare soglie di coverage/lint o sostituire comportamenti reali con mock fittizi per forzare un passaggio verde.
+10. **Circuit Breaker Anti-Loop e Confini di Autonomia:** se lo stesso errore fallisce per **3 tentativi consecutivi**, fermati, produci una diagnosi strutturata e scala all'utente invece di tentare patch casuali. Rispetta rigorosamente la matrice di autonomia in `harness/start.md` (Sezione 9.4).
+11. **Handoff e Memoria Multi-Sessione:** aggiorna sempre `harness/state/progress.md`, `harness/state/features.json` (passando a `verified` solo su evidenza reale) e `harness/state/lessons-learned.md` (in caso di errori non ovvi o correzioni) prima di chiudere una sessione o milestone.
 
 ---
 
@@ -193,6 +200,7 @@ queste regole:
 | Verifica ciclo migrazioni | `[es. pnpm db:migrate:verify]` | Esegue `up -> down -> up` + riesecuzione idempotente su DB test |
 | Seed DB | `[es. pnpm db:seed]` | Idempotente |
 | Security / Audit dipendenze | `[es. pnpm audit --audit-level=high]` | Controllo vulnerabilità note |
+| Validazione meccanica Harness | `python harness/scripts/validate_harness.py --mode all` | Verifica segnaposto, tracciabilità `FR`/`ADR`, `features.json` e `.env` |
 
 ---
 
@@ -201,9 +209,9 @@ queste regole:
 Un task, una feature o una milestone si considera **DONE** solo quando:
 1. Tutti i criteri di accettazione associati (`FR-XXX` / `BR-XXX`) sono soddisfatti.
 2. Il codice rispetta convenzioni, guardrail e architettura definita.
-3. Tutti i controlli automatici (`lint`, `format:check`, `typecheck`, `test`, `build`) passano con successo.
-4. Le eventuali migrazioni DB, variabili `.env.example`, **versione dell'applicazione**, **changelog** (se abilitato) e documentazione operativa sono aggiornati.
-5. Nessuna regressione introdotta su feature o test esistenti.
+3. Tutti i controlli automatici (`lint`, `format:check`, `typecheck`, `test`, `build`, `validate_harness.py`) **e la verifica runtime reale** passano con successo senza test gaming.
+4. Le eventuali migrazioni DB, variabili `.env.example`, **versione dell'applicazione**, **changelog** (se abilitato), `harness/state/features.json`, `harness/state/progress.md` e documentazione operativa sono aggiornati.
+5. Nessuna regressione introdotta su feature o test esistenti (e Review indipendente `PASS` se richiesta dal Profilo Harness).
 
 ---
 

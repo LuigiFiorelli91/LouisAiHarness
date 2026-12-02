@@ -129,7 +129,7 @@ flowchart LR
 - **File di workflow:** `[es. .github/workflows/ci.yml, .github/workflows/deploy.yml]`
 
 ### 7.1 Stage della pipeline CI (su ogni Push / Pull Request)
-1. **Checkout & Cache dipendenze** (install deterministico da lockfile: `--frozen-lockfile`)
+1. **Checkout, Validazione Harness & Cache dipendenze** (`python harness/scripts/validate_harness.py --mode all` + install deterministico da lockfile: `--frozen-lockfile`)
 2. **Lint & Format check** (fail su errori)
 3. **Typecheck / Compilazione** (fail su errori)
 4. **Verifica Migrazioni DB (`up -> down -> up`):** su DB effimero in CI verifica che tutte le migrazioni siano idempotenti, retrocompatibili e reversibili tramite `up` e `down`

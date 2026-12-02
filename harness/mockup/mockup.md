@@ -1,7 +1,7 @@
 # MOCKUP — Indice dei Mockup e Wireframe (Input Utente Facoltativo)
 
 > **Istruzioni per l'utente:**
-> Questa cartella (`mockup/`) è **facoltativa**. Se hai schizzi, wireframe,
+> Questa cartella (`harness/mockup/`) è **facoltativa**. Se hai schizzi, wireframe,
 > screenshot o file (immagini `.png`, `.jpg`, `.webp`, `.svg`, `.pdf`, ecc.)
 > che mostrano come immagini specifiche pagine o funzionalità dell'applicazione:
 > 1. Copia i file direttamente in questa cartella (`mockup/`).
