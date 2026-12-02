@@ -51,3 +51,9 @@ Una volta approvate le specifiche, puoi passare i documenti compilati allo stess
 | `implementation-plan.md` | **AI** | Piano operativo: registro decisioni architetturali (ADR), rischi/assunzioni, roadmap a milestone verificabili per lo sviluppo. |
 
 > **Nota:** nessun file va eliminato se una componente non è prevista (ad esempio un'API pura senza interfaccia grafica). L'AI marcherà il documento relativo come `Non applicabile — [motivo]` mantenendo la struttura sempre coerente.
+
+---
+
+## Licenza
+
+Questo progetto è distribuito con licenza **MIT** — vedi il file [`LICENSE`](./LICENSE) per i dettagli. Puoi riutilizzare, modificare e distribuire liberamente il codice e i template, mantenendo l'avviso di copyright e citando la fonte originale.
