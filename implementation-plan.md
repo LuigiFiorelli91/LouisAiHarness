@@ -122,13 +122,13 @@ autenticazione, hosting, monorepo vs polyrepo, librerie chiave, compromessi).
 > *(Se solo API/backend senza UI, marcare `Non applicabile — solo backend`.)*
 - **Obiettivo:** shell applicativa, design system base, autenticazione client,
   schermate core con gestione completa di stati loading/empty/error/form.
-- **Requisiti coperti:** `[FR-...]` (`architecture-frontend.md`)
+- **Requisiti coperti:** `[FR-...]` (`design-spec.md`, `architecture-frontend.md`)
 - **Task:**
   - [ ] [...]
   - [ ] [...]
   - [ ] Scrivere test componenti e test E2E sui flussi critici principali
 - **Criteri di verifica (Gate M3):**
-  - `[es. Build frontend ok, test component/E2E verdi, nessun errore console/a11y critico]`
+  - `[es. Build frontend ok, test component/E2E verdi, nessun errore console/a11y critico, Checklist Design QA di design-spec.md Sezione 9 superata]`
 
 ### Milestone 4 — Integrazioni Esterne, Job Asincroni, File e Notifiche
 - **Obiettivo:** completare integrazioni terze (email, pagamenti, storage,

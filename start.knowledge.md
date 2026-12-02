@@ -91,14 +91,15 @@ Principi non negoziabili:
      i punti bloccanti di architettura, dominio, sicurezza e infrastruttura con
      l'utente (vedi Sezione 4).
 5. **Compilazione completa e ordinata:**
-   - Compila **tutti i 9 file di specifica** elencati nella Sezione 5 seguendo
+   - Compila **tutti i 10 file di specifica** elencati nella Sezione 5 seguendo
      l'ordine di dipendenza indicato.
    - Sostituisci ogni segnaposto `[...]` e aggiorna lo stato nell'intestazione
      di ogni file (`BOZZA` durante la redazione → `APPROVATO` dopo la conferma
      dell'utente).
    - **Non eliminare mai un file** se non applicabile al tipo di progetto:
      imposta lo stato a `NON APPLICABILE` e scrivi una motivazione chiara in
-     cima al documento (es. `architecture-frontend.md` per un'API pura o CLI).
+     cima al documento (es. `design-spec.md` e `architecture-frontend.md` per
+     un'API pura o CLI).
 6. **Coerenza incrociata obbligatoria:**
    - Prima di presentare il lavoro finito, esegui integralmente la **Checklist
      di Coerenza Incrociata** (Sezione 7) e correggi ogni disallineamento.
@@ -131,16 +132,17 @@ Principi non negoziabili:
    - Conferma stack, architettura, modello dati chiave, sicurezza e hosting
         │
         ▼
-4. Compilazione dei 9 template in ordine di dipendenza:
+4. Compilazione dei 10 template in ordine di dipendenza:
    a. functional-spec.md        (cosa fa l'app, glossario, user stories, flussi, regole)
    b. database-schema.md        (modello dati, ER, entità, relazioni, indici, migrazioni)
    c. api-spec.md               (contratti endpoint/eventi/CLI, payload, errori)
    d. security.md               (auth, matrice permessi, protezione dati, OWASP, compliance)
    e. architecture-backend.md   (stack server, librerie, moduli, layer, integrazioni, test)
-   f. architecture-frontend.md  (stack client, schermate, stati UI, stato, a11y, i18n, test)
-   g. infrastructure.md         (topologia, Docker locale, .env, cloud/IaC, CI/CD, osservabilità)
-   h. coding-standards.md       (convenzioni, lint, test, Git, guardrail AI, comandi standard)
-   i. implementation-plan.md    (ADR, assunzioni/rischi, milestone verificabili per lo sviluppo)
+   f. design-spec.md            (identità visiva, design tokens, layout, componenti UI, UX, a11y visiva)
+   g. architecture-frontend.md  (stack client, schermate, stati UI, stato, i18n, performance, test client)
+   h. infrastructure.md         (topologia, Docker locale, .env, cloud/IaC, CI/CD, osservabilità)
+   i. coding-standards.md       (convenzioni, lint, test, Git, guardrail AI, comandi standard)
+   j. implementation-plan.md    (ADR, assunzioni/rischi, milestone verificabili per lo sviluppo)
         │
         ▼
 5. Audit di coerenza incrociata (Sezione 7) + rimozione di ogni segnaposto [...]
@@ -238,10 +240,11 @@ Durante l'intervista, assicurati sempre di confermare esplicitamente con l'utent
 | 3 | `api-spec.md` | Protocolli, convenzioni, formati risposta/errore, catalogo endpoint/operazioni/comandi CLI, eventi real-time, webhook, contratti esterni | `functional-spec.md`, `database-schema.md` |
 | 4 | `security.md` | Threat model, classificazione dati, autenticazione, matrice permessi RBAC/ABAC, crittografia, OWASP Top 10 + API + AI, segreti, audit, compliance | `functional-spec.md`, `database-schema.md`, `api-spec.md` |
 | 5 | `architecture-backend.md` | Stack server/core, librerie chiave, stile architetturale, directory, layer, validazione, persistenza, cache, code/job, resilienza, test backend | `database-schema.md`, `api-spec.md`, `security.md` |
-| 6 | `architecture-frontend.md` | Stack client (Web/Mobile/Desktop), librerie chiave, directory, mappa schermate e stati UI, routing, state, design system, form, a11y, i18n, test client | `functional-spec.md`, `api-spec.md`, `security.md` |
-| 7 | `infrastructure.md` | Topologia infra, ambienti, Docker locale, tabella completa `.env`, cloud/hosting/IaC, networking/TLS, CI/CD, deploy/rollback, backup/DR, osservabilità, costi | `database-schema.md`, `architecture-backend.md`, `architecture-frontend.md`, `security.md` |
-| 8 | `coding-standards.md` | Convenzioni codice, naming, struttura, error handling, linting/typecheck, strategia test, Git, guardrail AI, tabella comandi standard, Definition of Done | `architecture-backend.md`, `architecture-frontend.md`, `infrastructure.md` |
-| 9 | `implementation-plan.md` | Registro ADR, assunzioni/rischi, ordine di scaffolding, roadmap a milestone incrementali e verificabili, checklist di consegna finale | Tutti i precedenti |
+| 6 | `design-spec.md` | Identità visiva, principi di design, design tokens (colori, tipografia, spacing, radius, ombre, z-index), theming, layout/griglia, catalogo componenti e stati, pattern UX, motion, UX writing, accessibilità visiva, mappatura mockup | `request.md`, `functional-spec.md`, `mockup/mockup.md` |
+| 7 | `architecture-frontend.md` | Stack client (Web/Mobile/Desktop), librerie chiave, directory, mappa schermate e stati UI, routing, state, integrazione design system, form, a11y tecnica, i18n, test client | `functional-spec.md`, `design-spec.md`, `api-spec.md`, `security.md` |
+| 8 | `infrastructure.md` | Topologia infra, ambienti, Docker locale, tabella completa `.env`, cloud/hosting/IaC, networking/TLS, CI/CD, deploy/rollback, backup/DR, osservabilità, costi | `database-schema.md`, `architecture-backend.md`, `architecture-frontend.md`, `security.md` |
+| 9 | `coding-standards.md` | Convenzioni codice, naming, struttura, error handling, linting/typecheck, strategia test, Git, guardrail AI, tabella comandi standard, Definition of Done | `architecture-backend.md`, `architecture-frontend.md`, `infrastructure.md` |
+| 10 | `implementation-plan.md` | Registro ADR, assunzioni/rischi, ordine di scaffolding, roadmap a milestone incrementali e verificabili, checklist di consegna finale | Tutti i precedenti |
 
 ---
 
@@ -249,16 +252,16 @@ Durante l'intervista, assicurati sempre di confermare esplicitamente con l'utent
 
 Usa questa matrice per adattare correttamente i template al tipo di progetto:
 
-| Tipo di applicazione | `database-schema.md` | `api-spec.md` | `architecture-backend.md` | `architecture-frontend.md` | `infrastructure.md` |
-|---|---|---|---|---|---|
-| **Web App Full-Stack / SaaS** | Completo | REST / GraphQL / RPC + eventuali WS | Completo | Completo (Web) | Completo |
-| **App Mobile + Backend** | Completo | REST / GraphQL + Push/Sync | Completo | Completo (Mobile iOS/Android) | Completo + Store release |
-| **App Desktop con Backend** | Completo | API / IPC | Completo | Completo (Desktop + OS) | Completo + Packaging/Updater |
-| **App Desktop Locale (offline)** | SQLite / file locale | IPC interno o `Non applicabile` | Logica core/locale o `Non applicabile` | Completo (Desktop) | Build/packaging/release (no cloud server) |
-| **Solo API / Microservizio** | Completo (o `Non applicabile` se stateless) | Completo | Completo | `Non applicabile — solo API` | Completo |
-| **CLI / Tool da terminale** | Config/stato locale o `Non applicabile` | Catalogo comandi, flag, exit code, output | Architettura comandi/core | `Non applicabile — interfaccia CLI` | Packaging/distribuzione/CI |
-| **Bot (Telegram/Slack/ecc.)** | Completo (stato sessioni/utenti) | Comandi bot + webhook provider | Completo | `Non applicabile` (o mini-app/admin UI se prevista) | Completo |
-| **Static Site / Frontend-only** | `Non applicabile` (o headless CMS) | API esterne consumate o `Non applicabile` | `Non applicabile` | Completo (SSG/SPA) | Hosting statico/CDN + CI/CD |
+| Tipo di applicazione | `database-schema.md` | `api-spec.md` | `architecture-backend.md` | `design-spec.md` | `architecture-frontend.md` | `infrastructure.md` |
+|---|---|---|---|---|---|---|
+| **Web App Full-Stack / SaaS** | Completo | REST / GraphQL / RPC + eventuali WS | Completo | Completo (Web) | Completo (Web) | Completo |
+| **App Mobile + Backend** | Completo | REST / GraphQL + Push/Sync | Completo | Completo (Mobile iOS/Android) | Completo (Mobile iOS/Android) | Completo + Store release |
+| **App Desktop con Backend** | Completo | API / IPC | Completo | Completo (Desktop) | Completo (Desktop + OS) | Completo + Packaging/Updater |
+| **App Desktop Locale (offline)** | SQLite / file locale | IPC interno o `Non applicabile` | Logica core/locale o `Non applicabile` | Completo (Desktop) | Completo (Desktop) | Build/packaging/release (no cloud server) |
+| **Solo API / Microservizio** | Completo (o `Non applicabile` se stateless) | Completo | Completo | `Non applicabile — solo API` | `Non applicabile — solo API` | Completo |
+| **CLI / Tool da terminale** | Config/stato locale o `Non applicabile` | Catalogo comandi, flag, exit code, output | Architettura comandi/core | `Non applicabile — interfaccia CLI` | `Non applicabile — interfaccia CLI` | Packaging/distribuzione/CI |
+| **Bot (Telegram/Slack/ecc.)** | Completo (stato sessioni/utenti) | Comandi bot + webhook provider | Completo | `Non applicabile` (o mini-app/admin UI se prevista) | `Non applicabile` (o mini-app/admin UI se prevista) | Completo |
+| **Static Site / Frontend-only** | `Non applicabile` (o headless CMS) | API esterne consumate o `Non applicabile` | `Non applicabile` | Completo (Web) | Completo (SSG/SPA) | Hosting statico/CDN + CI/CD |
 
 Regola per sezioni o file non applicabili:
 - Scrivi sempre `Non applicabile — [motivo sintetico e concreto]` (mai lasciare
@@ -273,7 +276,7 @@ Un set di specifiche è pronto per l'approvazione **solo** quando supera
 
 ### 7.1 Completezza formale
 - [ ] Nessun segnaposto `[...]`, `[da compilare]` o `TODO` residuo in nessuno
-      dei 9 file di specifica.
+      dei 10 file di specifica.
 - [ ] Ogni sezione non applicabile è marcata esplicitamente `Non applicabile — [motivo]`.
 - [ ] Tutte le librerie chiave (ORM, validazione, UI, auth, test, logging, ecc.)
       sono nominate esplicitamente con versioni/range coerenti.
@@ -290,6 +293,12 @@ Un set di specifiche è pronto per l'approvazione **solo** quando supera
 - [ ] **API ↔ DB ↔ Frontend:** i nomi dei campi, i tipi, la paginazione e i
       codici di errore in `api-spec.md` combaciano con `database-schema.md`,
       `architecture-backend.md` e `architecture-frontend.md`.
+- [ ] **Design ↔ Frontend ↔ Mockup ↔ Funzionalità:** i token, il tema, i
+      componenti, i layout, il microcopy e i requisiti di accessibilità in
+      `design-spec.md` coincidono con `architecture-frontend.md`, usano la
+      terminologia di `functional-spec.md` e tracciano eventuali mockup in
+      `mockup/mockup.md` (oppure entrambi i documenti sono marcati
+      `NON APPLICABILE` se non è prevista interfaccia grafica).
 - [ ] **API ↔ Security:** il **Preset di sicurezza** e i check di `security.md`
       sono coerenti con `request.md`; ogni endpoint in `api-spec.md` ha una
       regola chiara nella matrice ruoli/permessi di `security.md` e rispetta lo
@@ -336,7 +345,7 @@ Quando le specifiche sono marcate `APPROVATO` e l'utente richiede lo sviluppo:
    2. `coding-standards.md` (convenzioni, guardrail AI, comandi standard)
    3. `infrastructure.md` (setup locale, `.env.example`, Docker, CI)
    4. `database-schema.md`, `api-spec.md`, `security.md`
-   5. `architecture-backend.md`, `architecture-frontend.md`, `functional-spec.md`
+   5. `architecture-backend.md`, `design-spec.md`, `architecture-frontend.md`, `functional-spec.md`
    6. `mockup/mockup.md` e relativi file nella cartella `mockup/` (se presenti — usarli come guida generale di layout/funzioni, applicando comunque design system, responsive, accessibilità e ottimizzazioni UI/UX)
 2. **Sviluppo incrementale e verificabile:**
    - Procedi **una milestone alla volta** seguendo `implementation-plan.md`.

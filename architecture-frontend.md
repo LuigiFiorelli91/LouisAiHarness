@@ -2,7 +2,7 @@
 
 - **Stato:** `[DA COMPILARE | BOZZA | APPROVATO | NON APPLICABILE]`
 - **Ultimo aggiornamento:** `[YYYY-MM-DD]`
-- **Dipendenze:** `functional-spec.md`, `api-spec.md`, `security.md`
+- **Dipendenze:** `functional-spec.md`, `design-spec.md`, `api-spec.md`, `security.md`
 
 > **Scopo:** definire stack, librerie, architettura, mappa delle schermate,
 > stati UI, gestione dati, design system, accessibilità, sicurezza e test del
@@ -116,13 +116,15 @@ Ogni vista o widget che carica dati DEVE implementare in modo coerente:
 
 ---
 
-## 6. Design System, Stile e UX
+## 6. Integrazione Design System, Stile e UX
+
+> Identità visiva, design token, palette, tipografia, temi, layout responsive, catalogo componenti, pattern UX, motion e microcopy hanno come **SSOT** `design-spec.md`. Qui documenta come vengono integrati tecnicamente nel client.
 
 - **Approccio CSS e libreria componenti:** [...]
-- **Design Tokens:** `[Palette colori primaria/semantica (success/warning/danger/info), scala tipografica, spacing, border-radius, elevazioni]`
-- **Theming / Dark Mode:** `[es. CSS variables con supporto Light / Dark / System senza flash (FOUC)]`
-- **Componenti riusabili core:** `[es. Button, Input, Select, Modal/Dialog, Drawer, Toast, DataTable con sort/filter/pagination, EmptyState, ErrorState, FormField]`
-- **Coerenza visiva e layout:** `[Sidebar/Topbar responsive, comportamento su mobile (drawer/bottom nav)]`
+- **Implementazione Design Tokens nel codice:** `[es. CSS variables in src/styles/tokens.css collegate al tema Tailwind/UI Kit, mappate 1:1 con design-spec.md Sezione 2]`
+- **Theming / Dark Mode (meccanismo tecnico):** `[es. data-theme / classe .dark su <html> con script inline anti-FOUC e persistenza localStorage]`
+- **Componenti riusabili core (implementazione):** `[es. Wrapper tipizzati su Radix/shadcn/ui in src/components/ conformi al catalogo in design-spec.md Sezione 4]`
+- **Coerenza visiva e layout (implementazione shell):** `[Componenti AppShell/AuthLayout, drawer/bottom nav responsive coerenti con design-spec.md Sezione 3]`
 - **Versione app e Changelog in UI:** `[Indicare se/dove mostrare la versione corrente (es. footer / pagina Info) e l'eventuale vista "Novità / Changelog" collegata al file/API changelog — oppure "Non applicabile — gestiti solo come file/endpoint"]`
 
 ---
@@ -168,6 +170,8 @@ Ogni vista o widget che carica dati DEVE implementare in modo coerente:
 ---
 
 ## 11. Accessibilità (a11y)
+
+> Requisiti visivi di contrasto, dimensioni touch target e `prefers-reduced-motion` in `design-spec.md` Sezione 8.
 
 - **Standard target:** `[es. WCAG 2.1 AA]`
 - **Requisiti operativi minimi:**

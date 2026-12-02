@@ -25,9 +25,9 @@
 >   vincolo rigido pixel-perfect: i mockup sono spesso in bianco e nero o
 >   puramente indicativi per la disposizione degli elementi. Ottimizza
 >   liberamente estetica, gerarchia visiva, usabilità, responsive design e
->   accessibilità secondo `architecture-frontend.md`; se proponi cambiamenti
->   strutturali importanti rispetto a un mockup, segnalali all'utente con una
->   breve motivazione.
+>   accessibilità secondo `design-spec.md` e `architecture-frontend.md`; se
+>   proponi cambiamenti strutturali importanti rispetto a un mockup, segnalali
+>   all'utente con una breve motivazione.
 > - Se non sono presenti file utente reali (solo segnaposto), ignora questa
 >   cartella senza bloccare il flusso.
 

@@ -43,7 +43,8 @@ Una volta approvate le specifiche, puoi passare i documenti compilati allo stess
 | `database-schema.md` | **AI** | Modello dati completo: motore DB, diagramma ER, entità, relazioni, indici, multi-tenancy, file storage, migrazioni, seed. |
 | `api-spec.md` | **AI** | Contratti di interfaccia: REST/GraphQL/gRPC/WebSocket/CLI, convenzioni, catalogo endpoint/comandi, payload, errori, webhook. |
 | `architecture-backend.md` | **AI** | Architettura lato server/core: stack, librerie chiave, moduli, layer, persistenza, cache, code/job, integrazioni, test. |
-| `architecture-frontend.md` | **AI** | Architettura lato client (Web/Mobile/Desktop): stack, librerie chiave, mappa schermate, stati UI, routing, stato, design system, a11y, i18n. |
+| `design-spec.md` | **AI** | Specifica di design, UI/UX e Design System: identità visiva, design token, temi, layout responsive, catalogo componenti e stati, pattern UX, motion, microcopy, a11y visiva. |
+| `architecture-frontend.md` | **AI** | Architettura lato client (Web/Mobile/Desktop): stack, librerie chiave, mappa schermate, stati UI, routing, stato, integrazione design system, a11y tecnica, i18n. |
 | `security.md` | **AI** | Sicurezza e compliance: threat model, autenticazione, matrice autorizzazioni, protezione dati, OWASP, segreti, audit, normative. |
 | `infrastructure.md` | **AI** | Infrastruttura e DevOps: topologia, setup locale Docker, variabili `.env`, hosting/Cloud/IaC, CI/CD, deploy, backup/DR, osservabilità. |
 | `coding-standards.md` | **AI** | Standard di codice: convenzioni, linting, typecheck, test, Git workflow, guardrail per l'AI, comandi standard, Definition of Done. |
