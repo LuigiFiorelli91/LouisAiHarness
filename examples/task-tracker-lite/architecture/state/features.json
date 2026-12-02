@@ -4,7 +4,7 @@
   "profile": "LITE",
   "updatedAt": "2026-12-03",
   "rules": {
-    "immutability": "Non eliminare o indebolire mai un requisito o un criterio di accettazione esistente. In caso di cambio requisito, aggiorna prima harness/specs/functional-spec.md con approvazione utente.",
+    "immutability": "Non eliminare o indebolire mai un requisito o un criterio di accettazione esistente. In caso di cambio requisito, aggiorna prima architecture/functional-spec.md con approvazione utente.",
     "verification": "Un requisito puo passare allo stato 'verified' SOLO dopo esecuzione reale dei test automatici e/o della verifica runtime indicata in verificationEvidence."
   },
   "features": [

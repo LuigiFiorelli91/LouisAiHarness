@@ -9,8 +9,8 @@ Agisci come Verificatore Indipendente (Reviewer / Adversarial QA) seguendo rigor
 - Milestone / CR da verificare: [indica es. M1 / CR-001]
 - Modalità: SOLA LETTURA sul codice applicativo e sui test (NON modificare il codice: documenta i finding).
 
-1. Leggi `harness/protocols/review-protocol.md`, `harness/state/progress.md`, `harness/state/features.json` e la milestone corrispondente in `harness/specs/implementation-plan.md`.
-2. Carica le specifiche impattate in `harness/specs/` (inclusi `coding-standards.md` e `security.md`).
+1. Leggi `harness/protocols/review-protocol.md`, `architecture/state/progress.md`, `architecture/state/features.json` e la milestone corrispondente in `architecture/implementation-plan.md`.
+2. Carica le specifiche impattate in `architecture/` (inclusi `coding-standards.md` e `security.md`).
 3. Ispeziona `git diff` e i file rilevanti cercando attivamente:
    - scostamenti dalle specifiche (`FR-XXX`, `BR-XXX`, contratti API/CLI, schema DB, design tokens/stati UI);
    - falle di sicurezza, auth, RBAC, IDOR/BOLA, mass assignment, segreti hardcoded;

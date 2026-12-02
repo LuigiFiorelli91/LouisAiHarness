@@ -15,7 +15,7 @@
 > **Suggerimento rapido:** non serve compilarlo perfettamente al primo colpo!
 > Scrivi anche solo una bozza (oppure lascialo vuoto) e poi avvia l'assistente
 > guidato: *"Leggi `harness/check-request.md` e aiutami a completare
-> `harness/request.md`."* Quando il check è verde, lancia `harness/start.md`.
+> `architecture/request.md`."* Quando il check è verde, lancia `harness/start.md`.
 >
 > **Nota per l'AI:** questo file è la fonte di verità iniziale (vedi `harness/check-request.md` e `harness/start.md`). Prima di procedere, verifica con `python harness/scripts/validate_harness.py --mode request` che tutte le sezioni `[OBBLIGATORIO]` siano compilate con contenuto reale. Per le sezioni marcate `proponi tu` o incomplete, formula proposte sensate con pro/contro durante la fase di intervista. Se rilevi scelte incoerenti o rischiose, segnala chiaramente motivazioni e conseguenze e chiedi conferma prima di applicarle.
 
@@ -181,7 +181,7 @@ Esistono già fogli Excel, vecchi database o sistemi da cui importare dati inizi
   - [ ] Light + Dark mode selezionabile dall'utente
   - [ ] Proponi tu
 - **Identità visiva e mockup già esistenti?** (logo, colori brand, font, Figma):
-  - Se hai immagini, schizzi o wireframe di pagine/funzioni, puoi inserirli nella cartella **`harness/mockup/`** e descriverli in **`harness/mockup/mockup.md`** *(facoltativo)*. I mockup non verranno presi alla lettera (possono essere anche in bianco e nero o solo indicativi per il layout): l'AI li userà come guida generale e potrà ottimizzarli.
+  - Se hai immagini, schizzi o wireframe di pagine/funzioni, puoi inserirli nella cartella **`architecture/mockup/`** e descriverli in **`architecture/mockup/mockup.md`** *(facoltativo)*. I mockup non verranno presi alla lettera (possono essere anche in bianco e nero o solo indicativi per il layout): l'AI li userà come guida generale e potrà ottimizzarli. Se non inserisci mockup e l'app ha una UI, anche l'AI può proporne lì dentro prima dello sviluppo.
   - Note o link aggiuntivi: [...]
 - **Notifiche verso gli utenti:**
   - [ ] Email transazionali (conferme, reset password, avvisi)
@@ -373,7 +373,7 @@ Seleziona l'opzione più vicina al tuo scenario (o scrivi `proponi tu`):
   *(Indica cosa ti piace e cosa NON ti piace di questi esempi)*
   - [...]
 - **Documenti, schizzi o file allegati nel repository:**
-  *(Ricorda: eventuali immagini/file mockup di pagine o funzioni vanno inseriti nella cartella `harness/mockup/` ed elencati in `harness/mockup/mockup.md`.)*
+  *(Ricorda: eventuali immagini/file mockup di pagine o funzioni vanno inseriti nella cartella `architecture/mockup/` ed elencati in `architecture/mockup/mockup.md`.)*
   - [...]
 
 ---

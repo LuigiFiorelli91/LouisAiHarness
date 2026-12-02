@@ -28,7 +28,7 @@
 - **Prossimo passo esatto da eseguire (Next Action):**
   - Implementare `FR-003` (`tasktrack done <id>` e `--reopen`) con gestione `BR-002` (exit code `3` su ID inesistente) e test sul trigger automatico `updated_at`.
 - **File chiave da leggere per il prossimo passo (Context Map):**
-  - `harness/specs/functional-spec.md` (`FR-003`, `BR-002`), `harness/specs/api-spec.md`, `harness/specs/database-schema.md`.
+  - `architecture/functional-spec.md` (`FR-003`, `BR-002`), `architecture/api-spec.md`, `architecture/database-schema.md`.
 - **Blocchi o decisioni in attesa dell'utente:**
   - Nessuno.
 

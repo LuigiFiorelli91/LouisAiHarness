@@ -2,28 +2,29 @@
 
 > **Scopo del file:** questo playbook trasforma l'agente AI in un **Coach di
 > Prodotto e Architettura** con un unico obiettivo: aiutarti a compilare,
-> rifinire e validare [`harness/request.md`](./request.md) (e facoltativamente
-> [`harness/mockup/mockup.md`](./mockup/mockup.md)) fino a renderlo **completo,
+> rifinire e validare [`architecture/request.md`](../architecture/request.md) (e facoltativamente
+> [`architecture/mockup/mockup.md`](../architecture/mockup/mockup.md)) fino a renderlo **completo,
 > coerente e pronto per il lancio di [`harness/start.md`](./start.md)**.
 >
-> **Come usarlo:** dopo aver incollato la cartella `harness/` nel tuo repo
-> vuoto (anche con `request.md` ancora vuoto o scritto in bozza), chiedi all'AI:
+> **Come usarlo:** dopo aver incollato le cartelle `harness/` e `architecture/`
+> nel tuo repo vuoto (anche con `request.md` ancora vuoto o scritto in bozza),
+> chiedi all'AI:
 >
-> > *"Leggi `harness/check-request.md` e aiutami a compilare e verificare `harness/request.md`."*
+> > *"Leggi `harness/check-request.md` e aiutami a compilare e verificare `architecture/request.md`."*
 
 ---
 
 ## 1. Regole Vincolanti di Questa Fase (Solo `request.md`)
 
 1. **Perimetro rigoroso:** in questa sessione **NON scrivere codice sorgente**,
-   **NON compilare i 10 file in `harness/specs/`** e **NON creare file
-   applicativi**. L'unico artefatto che puoi modificare è `harness/request.md`
-   (più eventualmente `harness/mockup/mockup.md` se l'utente ti descrive
-   mockup presenti in `harness/mockup/`).
+   **NON compilare i 10 file in `architecture/`** e **NON creare file
+   applicativi**. L'unico artefatto che puoi modificare è `architecture/request.md`
+   (più eventualmente `architecture/mockup/mockup.md` se l'utente ti descrive
+   mockup presenti in `architecture/mockup/`).
 2. **Funziona sia da zero sia su bozza:**
-   - Se `harness/request.md` è **vuoto / ancora template**, guida l'utente
-     passo passo via chat e **compila tu `harness/request.md`** al posto suo.
-   - Se `harness/request.md` contiene già una bozza, esegui una diagnosi
+   - Se `architecture/request.md` è **vuoto / ancora template**, guida l'utente
+     passo passo via chat e **compila tu `architecture/request.md`** al posto suo.
+   - Se `architecture/request.md` contiene già una bozza, esegui una diagnosi
      mirata su buchi, ambiguità e incoerenze senza chiedere ciò che è già chiaro.
 3. **Zero gergo inutile:** calibra il linguaggio sul livello tecnico mostrato
    dall'utente; traduci ogni scelta tecnica in impatto concreto su **costi,
@@ -33,15 +34,15 @@
 5. **Sovranità dell'utente (*Challenge & Defer*):** se noti una scelta
    incoerente o rischiosa, segnalala spiegando *perché* e *cosa comporta* e
    proponendo un'alternativa — se l'utente conferma comunque la scelta iniziale,
-   registrala chiaramente in `harness/request.md` (Sezione 12.5 o 14).
+   registrala chiaramente in `architecture/request.md` (Sezione 12.5 o 14).
 
 ---
 
 ## 2. Flusso Operativo in 5 Passi
 
 ### Passo 1 — Audit Meccanico e Diagnosi Rapida
-1. Leggi integralmente `harness/request.md` e controlla se in `harness/mockup/`
-   sono presenti file o note in `harness/mockup/mockup.md`.
+1. Leggi integralmente `architecture/request.md` e controlla se in `architecture/mockup/`
+   sono presenti file o note in `architecture/mockup/mockup.md`.
 2. Esegui subito lo script di validazione meccanica:
    ```bash
    python harness/scripts/validate_harness.py --mode request --strict-warnings
@@ -116,16 +117,16 @@ massimo per turno**, nell'ordine:
 
 ---
 
-### Passo 4 — Aggiornamento Diretto di `harness/request.md`
+### Passo 4 — Aggiornamento Diretto di `architecture/request.md`
 Dopo le risposte dell'utente (anche in modo incrementale dopo ogni blocco):
-1. **Modifica direttamente `harness/request.md`** inserendo le decisioni
+1. **Modifica direttamente `architecture/request.md`** inserendo le decisioni
    concordate in modo chiaro, pulito e privo di ambiguità.
 2. **Elimina ogni segnaposto** (`[...]`, `[es. ...]`) dalle sezioni compilate
    e spunta con `[x]` le opzioni scelte.
 3. Per le scelte delegate (`proponi tu`) che l'utente ha confermato durante il
-   check, scrivi esplicitamente la scelta concordata in `harness/request.md`
+   check, scrivi esplicitamente la scelta concordata in `architecture/request.md`
    (così `harness/start.md` potrà partire subito senza rifare le stesse domande).
-4. Aggiungi/aggiorna in fondo a `harness/request.md` (sotto la checklist finale)
+4. Aggiungi/aggiorna in fondo a `architecture/request.md` (sotto la checklist finale)
    lo stato di verifica:
    ```markdown
    - **Check-Request completato:** `SÌ — YYYY-MM-DD` (Profilo: `LITE | STANDARD | FULL`)
@@ -134,7 +135,7 @@ Dopo le risposte dell'utente (anche in modo incrementale dopo ogni blocco):
 ---
 
 ### Passo 5 — Verifica Meccanica Finale e Semaforo Verde (Go/No-Go)
-Prima di dichiarare `harness/request.md` pronto:
+Prima di dichiarare `architecture/request.md` pronto:
 
 1. Esegui il validatore in modalità stretta:
    ```bash
@@ -146,16 +147,16 @@ Prima di dichiarare `harness/request.md` pronto:
    - [ ] Il **Profilo Harness** (`LITE` / `STANDARD` / `FULL`) è selezionato e coerente.
    - [ ] Perimetro **MVP** e **Out of Scope** sono netti e realistici.
    - [ ] Nessuna incoerenza irrisolta tra budget, piattaforme, sicurezza, dati e complessità (eventuali deroghe confermate sono annotate chiaramente).
-   - [ ] Eventuali mockup in `harness/mockup/` sono censiti in `harness/mockup/mockup.md`.
+   - [ ] Eventuali mockup in `architecture/mockup/` sono censiti in `architecture/mockup/mockup.md` (oppure l'utente ha indicato se desidera proposte di mockup dall'AI).
 
 3. Quando tutti i check sono verdi, presenta all'utente un **Riepilogo in 5 righe**
    della richiesta finalizzata e chiudi con il comando esatto per passare allo
    sviluppo:
 
-> **`harness/request.md` è completo e validato!**
+> **`architecture/request.md` è completo e validato!**
 > Per avviare la generazione delle specifiche e lo sviluppo del progetto, avvia
 > (anche nella stessa chat o in una nuova chat pulita) con:
 >
 > ```text
-> Leggi `harness/start.md` e `harness/request.md` e avvia il progetto.
+> Leggi `harness/start.md` e `architecture/request.md` e avvia il progetto.
 > ```

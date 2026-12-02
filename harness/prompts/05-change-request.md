@@ -1,16 +1,13 @@
-# Prompt — Fase 3: Nuova Change Request (Feature o Modifica Post-MVP)
+# Prompt — Fase 3: Ulteriori Sviluppi / Change Request (con Triage Autonomo)
 
 ```text
-Agisci come Maintainer in modalità Fase 3 (Change Request).
+Agisci come Maintainer seguendo `harness/start.md` (Sezione 10) e `harness/protocols/change-request.md`.
 
-Richiesta di modifica:
-[Descrivi qui la nuova funzionalità o modifica desiderata]
+Richiesta di modifica / nuova funzionalità:
+[Descrivi qui cosa vuoi aggiungere o cambiare]
 
-1. Leggi `harness/start.md` (Sezione 10.1), `harness/state/progress.md`, `harness/state/lessons-learned.md` e `harness/protocols/change-request.md`.
-2. Compila una bozza di Change Request (`CR-XXX` in `harness/changes/`) con:
-   - criteri di accettazione verificabili (Given/When/Then) e perimetro Out of Scope;
-   - Impact Analysis esatta su quali file di `harness/specs/` sono impattati;
-   - eventuali rischi, implicazioni su sicurezza/DB (migrazioni retrocompatibili) o alternative.
-3. Chiedimi conferma sul piano e sull'impatto PRIMA di modificare il codice.
-4. Dopo la mia approvazione: aggiorna solo i file SSOT impattati in `harness/specs/` e `harness/state/features.json`, implementa con test completi, esegui tutti i check + `python harness/scripts/validate_harness.py --mode all --require-approved`, aggiorna versione, changelog e `harness/state/progress.md`.
+1. Leggi `architecture/state/progress.md`, `architecture/state/lessons-learned.md`, `architecture/changes/HISTORY.md` e `harness/protocols/change-request.md`.
+2. Esegui il Triage Autonomo (`SMALL` vs `COMPLEX` — `harness/start.md` Sezione 10.0):
+   - Se è `SMALL` (singolo modulo, nessun cambio DB/API breaking/sicurezza/dipendenze/infra): procedi direttamente con implementazione, test, verifica runtime, aggiornamento di eventuali dettagli in `architecture/`, bump versione, changelog, `architecture/state/progress.md` e aggiungi una riga in `architecture/changes/HISTORY.md`.
+   - Se è `COMPLEX`: crea PRIMA il piano persistito in `architecture/changes/CR-XXX-<slug>.md` (con criteri Given/When/Then, Out of Scope, Impact Analysis su `architecture/` e task), chiedimi conferma prima di scrivere codice; dopo il mio OK aggiorna solo i file SSOT impattati + `architecture/state/features.json`, implementa e verifica tutto (`validate_harness.py --mode all --require-approved`), marca il piano `COMPLETATA` (senza eliminarlo) e registra la voce in `architecture/changes/HISTORY.md`.
 ```

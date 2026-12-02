@@ -1,78 +1,109 @@
-# CHANGE REQUEST & BUGFIX — Template Operativi (Fase 3 — Evoluzione)
+# CHANGE REQUEST & BUGFIX — Triage Autonomo e Template Piani (Fase 3)
 
-> **Scopo:** gestire l'evoluzione del software **dopo la v1** (nuove feature,
-> modifiche ai requisiti, refactoring rilevanti e bugfix) in modo rapido ma
-> disciplinato, mantenendo sincronizzate specifiche, codice, test, versione e
-> changelog — senza dover rifare l'intera Fase 1.
->
-> **Uso pratico:** copia la sezione pertinente in un nuovo file dedicato dentro
-> `harness/changes/` (es. `harness/changes/CR-001-export-pdf.md` o
-> `harness/changes/BUG-001-timezone-slot.md`).
+> **Scopo:** governare **tutti gli ulteriori sviluppi** dopo lo scaffolding
+> iniziale, distinguendo automaticamente modifiche piccole (eseguite
+> direttamente) da modifiche complesse (che richiedono prima un piano persistito
+> in `architecture/changes/`), mantenendo sempre lo storico completo in
+> [`architecture/changes/HISTORY.md`](../../architecture/changes/HISTORY.md).
 
 ---
 
-## 1. Template Change Request (`CR-XXX`) — Nuova Feature o Modifica Requisiti
+## 0. Regola di Triage Autonomo (`SMALL` vs `COMPLEX`)
 
-### Intestazione
+Prima di scrivere codice su qualsiasi richiesta di evoluzione o fix:
+
+- **Track `SMALL` (Esecuzione Diretta)** — solo se sono vere **tutte** le condizioni:
+  - singolo modulo / ≤ 3–4 file sorgente;
+  - **nessuna** modifica a schema DB / migrazioni;
+  - **nessuna** modifica breaking a contratti API/CLI, sicurezza/RBAC, dipendenze o `.env`/infra;
+  - requisito chiaro senza decisioni architetturali.
+  - **Azioni:** esegui direttamente (se bugfix: regression test `RED -> GREEN`), aggiorna eventuali dettagli in `architecture/`, verifica test/lint/build, bump versione + changelog + `architecture/state/progress.md` e aggiungi 1 riga in **`architecture/changes/HISTORY.md`**.
+
+- **Track `COMPLEX` (Piano Persistito Obbligatorio)** — se è vera **anche una sola** condizione:
+  - multi-modulo (es. Backend + Frontend) o > 4 file / nuovo flusso utente;
+  - modifica DB / migrazioni `up`/`down`;
+  - nuovi endpoint/comandi o cambi contratti API/CLI;
+  - impatto su sicurezza, auth, RBAC, multi-tenancy o dati sensibili;
+  - nuove dipendenze esterne, job asincroni, nuove env var o cambi infra/CI;
+  - refactoring trasversale o ambiguità/scelte architetturali (ADR).
+  - **Azioni:** crea prima il piano in **`architecture/changes/CR-XXX-<slug>.md`** (o **`architecture/changes/BUG-XXX-<slug>.md`**), ottieni conferma utente, aggiorna i file impattati in `architecture/` e `architecture/state/features.json`, esegui e verifica il piano, marcalo `COMPLETATA` (senza eliminarlo) e registra la voce con link in **`architecture/changes/HISTORY.md`**.
+
+---
+
+## 1. Template Piano Change Request (`architecture/changes/CR-XXX-<slug>.md`)
+
+```markdown
+# CR-XXX — [Titolo breve della modifica]
+
 - **ID:** `CR-XXX`
-- **Titolo:** `[Titolo breve della modifica]`
-- **Stato:** `[PROPOSTA | APPROVATA | IN_CORSO | COMPLETATA]`
-- **Data:** `[YYYY-MM-DD]`
-- **Tipo bump versione previsto:** `[MINOR (nuova feature retrocompatibile) | MAJOR (breaking change) | PATCH]`
+- **Track:** `COMPLEX` *(motivo: es. nuova migrazione DB + nuovo endpoint + nuova vista UI)*
+- **Stato:** `PROPOSTA` | `APPROVATA` | `IN_CORSO` | `COMPLETATA`
+- **Data creazione:** `YYYY-MM-DD`
+- **Data completamento:** `—`
+- **Tipo bump versione previsto:** `MINOR` | `MAJOR` | `PATCH`
 
-### 1.1 Richiesta e Valore
-- **Cosa cambia / cosa si aggiunge:** `[Descrizione chiara in linguaggio semplice]`
-- **Fuori perimetro (cosa NON cambia):** `[Evita scope creep]`
+---
+
+## 1. Richiesta e Valore
+- **Cosa cambia / cosa si aggiunge:** [...]
+- **Fuori perimetro (cosa NON cambia):** [...]
 - **Criteri di accettazione (Given / When / Then):**
   - **Dato** `[...]` **Quando** `[...]` **Allora** `[...]`.
   - **Dato** `[caso limite/errore]` **Quando** `[...]` **Allora** `[...]`.
 
-### 1.2 Analisi di Impatto sui Documenti SSOT (`harness/specs/`)
-*(Seleziona solo i file realmente impattati e aggiorna SOLO quelli prima di scrivere codice.)*
+## 2. Impact Analysis (`architecture/`)
+*(Spunta solo i file realmente impattati e aggiornali prima di implementare.)*
 
-- [ ] `harness/specs/functional-spec.md` — nuovi `FR-XXX` / `BR-XXX` / stati
-- [ ] `harness/specs/database-schema.md` — nuove tabelle/colonne/indici + nuova migrazione `up`/`down` retrocompatibile
-- [ ] `harness/specs/api-spec.md` — nuovi endpoint/eventi/comandi o campi payload
-- [ ] `harness/specs/security.md` — nuovi ruoli/permessi, dati sensibili, superfici di attacco
-- [ ] `harness/specs/architecture-backend.md` — nuovi moduli, job, librerie, integrazioni
-- [ ] `harness/specs/design-spec.md` — nuovi token, componenti o pattern UX
-- [ ] `harness/specs/architecture-frontend.md` — nuove rotte, schermate, stati UI
-- [ ] `harness/specs/infrastructure.md` — nuove env var (`.env.example`), servizi, CI/CD
-- [ ] `harness/specs/coding-standards.md` — nuovi comandi o convenzioni
-- [ ] `harness/specs/implementation-plan.md` — nuovo ADR (se scelta architetturale)
+- [ ] `architecture/functional-spec.md` — nuovi `FR-XXX` / `BR-XXX` / stati
+- [ ] `architecture/database-schema.md` — tabelle/colonne/indici + nuova migrazione `up`/`down` retrocompatibile
+- [ ] `architecture/api-spec.md` — nuovi endpoint/eventi/comandi o campi payload
+- [ ] `architecture/security.md` — nuovi ruoli/permessi, dati sensibili, superfici di attacco
+- [ ] `architecture/architecture-backend.md` — nuovi moduli, job, librerie, integrazioni
+- [ ] `architecture/design-spec.md` — nuovi token, componenti o pattern UX
+- [ ] `architecture/architecture-frontend.md` — nuove rotte, schermate, stati UI
+- [ ] `architecture/infrastructure.md` — nuove env var (`.env.example`), servizi, CI/CD
+- [ ] `architecture/coding-standards.md` — nuovi comandi o convenzioni
+- [ ] `architecture/implementation-plan.md` — nuovo ADR (se scelta architetturale)
 
-### 1.3 Mini-Piano di Implementazione e Verifica
-- [ ] Aggiornare i file SSOT spuntati sopra + aggiungere i nuovi `FR-XXX` in `harness/state/features.json`.
-- [ ] Implementare le modifiche (rispettando `harness/specs/coding-standards.md` e migrazioni `up`/`down` se tocca il DB).
+## 3. Piano di Implementazione e Verifica
+- [ ] Aggiornare i file SSOT spuntati sopra + aggiungere i nuovi `FR-XXX` in `architecture/state/features.json`.
+- [ ] Implementare i task ordinati (rispettando `architecture/coding-standards.md` e migrazioni `up`/`down` se tocca il DB).
 - [ ] Scrivere/aggiornare unit, integration, security (401/403/IDOR) ed E2E test.
-- [ ] Verificare runtime + tutti i comandi standard (`lint`, `typecheck`, `test`, `build`) + `python harness/scripts/validate_harness.py --mode all --require-approved`.
-- [ ] Incrementare la **versione** dell'app, aggiornare il **changelog** (se attivo) e `harness/state/progress.md`.
+- [ ] Eseguire verifica runtime reale + comandi standard (`lint`, `typecheck`, `test`, `build`) + `python harness/scripts/validate_harness.py --mode all --require-approved`.
+- [ ] Incrementare la **versione** app, aggiornare `CHANGELOG`, `architecture/state/progress.md`, marcare questo piano `COMPLETATA` e registrare la voce in `architecture/changes/HISTORY.md`.
+```
 
 ---
 
-## 2. Template Bugfix Strutturato (`BUG-XXX`)
+## 2. Template Bugfix Strutturato (`architecture/changes/BUG-XXX-<slug>.md`)
 
-### Intestazione
+*(Per bug `SMALL` localizzati esegui comunque il flusso Regression Test First `RED -> GREEN` senza creare un file separato, registrando la voce in `architecture/changes/HISTORY.md`; per bug `COMPLEX` salva prima questo piano in `architecture/changes/BUG-XXX-<slug>.md`.)*
+
+```markdown
+# BUG-XXX — [Sintomo breve del bug]
+
 - **ID:** `BUG-XXX`
-- **Titolo:** `[Sintomo breve del bug]`
-- **Severità:** `[CRITICAL | HIGH | MEDIUM | LOW]`
-- **Stato:** `[APERTO | RIPRODOTTO | RISOLTO | VERIFICATO]`
-- **Data:** `[YYYY-MM-DD]`
+- **Track:** `COMPLEX`
+- **Severità:** `CRITICAL` | `HIGH` | `MEDIUM` | `LOW`
+- **Stato:** `APERTO` | `RIPRODOTTO` | `RISOLTO` | `VERIFICATO`
+- **Data:** `YYYY-MM-DD`
 
-### 2.1 Riproduzione (Obbligatoria Prima del Fix)
-- **Comportamento atteso** *(riferimento spec `FR-XXX` / `BR-XXX`)*: `[...]`
-- **Comportamento osservato:** `[...]`
-- **Passi di riproduzione / input:** `[...]`
-- **Test di regressione che fallisce (RED):** `[Percorso file test e comando eseguito che dimostra il bug prima del fix]`
+---
 
-### 2.2 Analisi Causa Radice (Root Cause)
-- **Causa tecnica:** `[Perché accade davvero — non limitarsi al sintomo]`
-- **File coinvolti:** `[...]`
-- **Le specifiche avevano un'ambiguità o un buco?** `[No | Sì — indicare quale file in harness/specs/ va chiarito]`
+## 1. Riproduzione (Obbligatoria Prima del Fix)
+- **Comportamento atteso** *(riferimento `FR-XXX` / `BR-XXX`)*: [...]
+- **Comportamento osservato:** [...]
+- **Passi di riproduzione / input:** [...]
+- **Test di regressione che fallisce (RED):** `[file test e comando eseguito]`
 
-### 2.3 Fix e Verifica (GREEN)
-- [ ] Fix minimale e mirato implementato (senza refactoring non correlati).
-- [ ] Il test di regressione ora passa (`GREEN`) insieme all'intera suite esistente.
-- [ ] Controlli qualità verdi (`lint`, `typecheck`, `test`, `build`) + `validate_harness.py`.
-- [ ] Incremento versione `PATCH` + voce changelog (se attivo) + aggiornamento `harness/state/progress.md`.
-- [ ] Se il bug è derivato da una trappola tecnica o assunzione errata, aggiunta una voce in `harness/state/lessons-learned.md`.
+## 2. Analisi Causa Radice (Root Cause)
+- **Causa tecnica:** [...]
+- **File coinvolti:** [...]
+- **Buco o ambiguità in `architecture/`?** `No` | `Sì — [file da aggiornare]`
+
+## 3. Piano di Fix e Verifica (GREEN)
+- [ ] Fix minimale e mirato implementato (più eventuale migrazione/aggiornamento spec).
+- [ ] Test di regressione + intera suite verdi (`GREEN`).
+- [ ] Controlli qualità verdi (`lint`, `typecheck`, `test`, `build`, runtime) + `validate_harness.py --mode all --require-approved`.
+- [ ] Bump versione `PATCH` + `CHANGELOG` + `architecture/state/progress.md` + `architecture/state/lessons-learned.md` (se trappola ricorrente) + voce in `architecture/changes/HISTORY.md`.
+```

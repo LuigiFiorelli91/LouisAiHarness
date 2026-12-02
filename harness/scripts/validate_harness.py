@@ -4,12 +4,13 @@ Deterministic Mechanical Validator for LouisAiHarness.
 
 Zero external dependencies (Python 3.8+ standard library only).
 Verifies:
-  - request  : harness/request.md mandatory sections [OBBLIGATORIO]
-  - specs    : 10 SSOT spec files in harness/specs/ (existence, status headers,
-               placeholders, FR-XXX / ADR-XXX cross-file traceability)
-  - features : harness/state/features.json schema, verification evidence rules,
-               FR-XXX MVP coverage, harness/state/progress.md & lessons-learned.md
-  - env      : synchronization between harness/specs/infrastructure.md (.env table)
+  - request  : architecture/request.md mandatory sections [OBBLIGATORIO]
+  - specs    : 10 SSOT spec files in architecture/ (existence, status headers,
+               placeholders, FR-XXX / ADR-XXX cross-file traceability,
+               architecture/changes/HISTORY.md)
+  - features : architecture/state/features.json schema, verification evidence rules,
+               FR-XXX MVP coverage, architecture/state/progress.md & lessons-learned.md
+  - env      : synchronization between architecture/infrastructure.md (.env table)
                and .env.example (when present)
 
 Exit codes:
@@ -201,7 +202,7 @@ def strip_optional_subsections(body: str) -> str:
 def validate_request(req_path: Path, root: Path, report: ValidationReport) -> None:
     r_rel = rel_path(req_path, root)
     if not req_path.exists():
-        report.add_error("request", r_rel, "File mancante: compila harness/request.md (o lancia harness/check-request.md) prima di avviare start.md.")
+        report.add_error("request", r_rel, "File mancante: compila architecture/request.md (o lancia harness/check-request.md) prima di avviare start.md.")
         return
 
     content = read_text(req_path)
@@ -457,6 +458,18 @@ def validate_specs(
                         )
 
     report.stats["specStatuses"] = statuses
+
+    # Verify persistent change history file exists in architecture/changes/HISTORY.md
+    history_path = specs_dir / "changes" / "HISTORY.md"
+    if not history_path.exists():
+        report.add_warning(
+            "specs",
+            rel_path(history_path, root),
+            "Registro storico modifiche `architecture/changes/HISTORY.md` mancante.",
+        )
+    else:
+        report.stats["changeHistoryPresent"] = True
+
     return mvp_frs, statuses
 
 
@@ -591,7 +604,7 @@ def validate_features_and_state(
             report.add_error(
                 "traceability",
                 f_rel,
-                f"Requisito MVP `{fr_id}` (da functional-spec.md) mancante in harness/state/features.json.",
+                f"Requisito MVP `{fr_id}` (da functional-spec.md) mancante in architecture/state/features.json.",
             )
 
     report.stats["featuresTracked"] = len(seen_ids)
@@ -709,24 +722,19 @@ def main(argv: Optional[List[str]] = None) -> int:
         help="Directory radice del progetto da validare (default: directory corrente).",
     )
     parser.add_argument(
-        "--harness-dir",
+        "--specs-dir",
         default=None,
-        help="Percorso directory principale dell'harness (default: <root>/harness).",
+        help="Percorso directory architettura/specifiche (default: <root>/architecture).",
     )
     parser.add_argument(
         "--request-file",
         default=None,
-        help="Percorso file request.md (default: <harness-dir>/request.md).",
-    )
-    parser.add_argument(
-        "--specs-dir",
-        default=None,
-        help="Percorso directory specifiche (default: <harness-dir>/specs).",
+        help="Percorso file request.md (default: <specs-dir>/request.md).",
     )
     parser.add_argument(
         "--state-dir",
         default=None,
-        help="Percorso directory stato harness (default: <harness-dir>/state).",
+        help="Percorso directory stato progetto (default: <specs-dir>/state).",
     )
     parser.add_argument(
         "--mode",
@@ -752,10 +760,9 @@ def main(argv: Optional[List[str]] = None) -> int:
 
     args = parser.parse_args(argv)
     root = Path(args.root).resolve()
-    harness_dir = Path(args.harness_dir).resolve() if args.harness_dir else root / "harness"
-    request_file = Path(args.request_file).resolve() if args.request_file else harness_dir / "request.md"
-    specs_dir = Path(args.specs_dir).resolve() if args.specs_dir else harness_dir / "specs"
-    state_dir = Path(args.state_dir).resolve() if args.state_dir else harness_dir / "state"
+    specs_dir = Path(args.specs_dir).resolve() if args.specs_dir else root / "architecture"
+    request_file = Path(args.request_file).resolve() if args.request_file else specs_dir / "request.md"
+    state_dir = Path(args.state_dir).resolve() if args.state_dir else specs_dir / "state"
 
     report = ValidationReport(root=root.as_posix(), mode=args.mode)
 

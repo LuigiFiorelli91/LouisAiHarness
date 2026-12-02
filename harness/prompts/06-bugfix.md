@@ -1,14 +1,16 @@
-# Prompt — Fase 3: Bugfix Strutturato (Regression Test First)
+# Prompt — Fase 3: Bugfix Strutturato (Triage Autonomo + Regression Test First)
 
 ```text
-Agisci come Maintainer/Debugger in modalità Fase 3 (Bugfix Strutturato).
+Agisci come Maintainer/Debugger seguendo `harness/start.md` (Sezione 10) e `harness/protocols/change-request.md`.
 
 Descrizione del bug:
 [Descrivi sintomo, passi di riproduzione, log/errore osservato]
 
-1. Leggi `harness/start.md` (Sezione 10.2), `harness/state/progress.md`, `harness/state/lessons-learned.md` e la Sezione 2 di `harness/protocols/change-request.md`.
-2. PRIMA di scrivere il fix: individua la specifica pertinente in `harness/specs/`, identifica la causa radice e scrivi un test di regressione automatico che riproduce il bug e fallisce (RED).
-3. Applica il fix minimale e mirato (senza refactoring non richiesti) fino a portare a verde (GREEN) sia il nuovo test sia l'intera suite esistente.
-4. Esegui tutti i comandi di verifica (`lint`, `format:check`, `typecheck`, `test`, `build`) e `python harness/scripts/validate_harness.py --mode all --require-approved`.
-5. Incrementa la versione `PATCH`, aggiorna il changelog (se attivo), `harness/state/progress.md` e — se la causa era una trappola tecnica ricorrente — aggiungi una voce in `harness/state/lessons-learned.md`. Se emerge un buco nelle specifiche, proponi l'aggiornamento del file SSOT relativo in `harness/specs/`.
+1. Leggi `architecture/state/progress.md`, `architecture/state/lessons-learned.md`, `architecture/changes/HISTORY.md` e `harness/protocols/change-request.md`.
+2. Esegui il Triage Autonomo (`SMALL` vs `COMPLEX`):
+   - Se è `COMPLEX` (tocca DB/migrazioni, più moduli, contratti API o sicurezza): salva PRIMA il piano di fix in `architecture/changes/BUG-XXX-<slug>.md` e chiedimi conferma.
+   - Se è `SMALL` (localizzato): procedi direttamente.
+3. PRIMA di scrivere il fix: individua la causa radice e scrivi un test di regressione automatico che riproduce il bug e fallisce (RED).
+4. Applica il fix minimale fino a portare a verde (GREEN) il nuovo test e tutta la suite + `python harness/scripts/validate_harness.py --mode all --require-approved`.
+5. Incrementa la versione `PATCH`, aggiorna changelog, `architecture/state/progress.md`, `architecture/changes/HISTORY.md` (con link al piano se `COMPLEX`) e `architecture/state/lessons-learned.md` se utile.
 ```

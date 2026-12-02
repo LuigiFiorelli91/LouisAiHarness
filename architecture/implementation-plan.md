@@ -17,7 +17,7 @@
 > **Istruzioni per l'AI (Fase 2 — Sviluppo):** segui le milestone in ordine
 > stretto. Per ogni milestone, completa tutti i task, esegui i **Comandi di
 > Verifica** e la **Verifica Runtime Reale** indicati, aggiorna le caselle
-> `- [x]` insieme a `harness/state/features.json` e `harness/state/progress.md` solo dopo
+> `- [x]` insieme a `architecture/state/features.json` e `architecture/state/progress.md` solo dopo
 > che tutti i check passano. Per il Profilo `FULL` (e sulle milestone critiche
 > in `STANDARD`), supera anche il **Review Gate indipendente**
 > (`harness/protocols/review-protocol.md`) prima di procedere.
@@ -166,7 +166,7 @@ autenticazione, hosting, monorepo vs polyrepo, librerie chiave, compromessi).
 ## 5. Checklist di Accettazione Finale (End-to-End)
 
 Prima di dichiarare il progetto completato, l'AI sviluppatrice DEVE verificare:
-- [ ] Ogni requisito `MVP` (`FR-XXX`) in `functional-spec.md` soddisfa tutti i suoi criteri Given/When/Then ed è marcato `verified` con evidenze reali in `harness/state/features.json`.
+- [ ] Ogni requisito `MVP` (`FR-XXX`) in `functional-spec.md` soddisfa tutti i suoi criteri Given/When/Then ed è marcato `verified` con evidenze reali in `architecture/state/features.json`.
 - [ ] Tutti i comandi standard in `coding-standards.md` (`lint`, `typecheck`, `test`, `build`) e `python harness/scripts/validate_harness.py --mode all` passano senza errori e senza test gaming.
 - [ ] L'applicazione si avvia da zero in locale seguendo le istruzioni del `README` senza interventi manuali non documentati e supera la **verifica runtime reale** (API/UI/CLI).
 - [ ] Nessun segreto, credenziale o chiave reale è committato nel repository.
@@ -174,7 +174,7 @@ Prima di dichiarare il progetto completato, l'AI sviluppatrice DEVE verificare:
 - [ ] Ogni tabella del DB usa **chiavi primarie intere** e colonne **`created_at`/`updated_at` automatiche a livello DB**; tutte le migrazioni hanno script **`up` e `down` idempotenti e retrocompatibili** e superano il test `up -> down -> up`.
 - [ ] La **versione dell'applicazione** è aggiornata coerentemente alle modifiche effettuate e la strategia **changelog** scelta (incluso il file con *versione, data, titolo ed elenco puntato* se attivo) è popolata e allineata.
 - [ ] Il **Review Report indipendente** (`harness/protocols/review-protocol.md`) riporta verdetto `PASS` (obbligatorio in `STANDARD` / `FULL`).
-- [ ] `harness/state/progress.md` e `harness/state/lessons-learned.md` sono aggiornati e non esiste nessuna divergenza non documentata rispetto a `harness/specs/`.
+- [ ] `architecture/state/progress.md` e `architecture/state/lessons-learned.md` sono aggiornati e non esiste nessuna divergenza non documentata rispetto a `architecture/`.
 
 ---
 

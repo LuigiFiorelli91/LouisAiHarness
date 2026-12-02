@@ -24,10 +24,13 @@
 >   a11y visiva). `architecture-frontend.md` definisce *come è implementato il
 >   client nel codice* (framework, routing, state management, data fetching,
 >   test) e fa riferimento a questo documento senza duplicarne i token.
-> - **Mockup in `mockup/`:** se l'utente ha fornito wireframe o schizzi in
+> - **Mockup in `architecture/mockup/`:** se l'utente ha fornito wireframe o schizzi in
 >   `mockup/mockup.md`, usali come **indicazione generale** di layout e
 >   funzionalità (non pixel-perfect) e traccia nella Sezione 3.3 le
->   ottimizzazioni visive/UX introdotte.
+>   ottimizzazioni visive/UX introdotte. Se l'utente **non ha fornito mockup**
+>   (o mancano schermate chiave), puoi generare proposte di mockup direttamente
+>   in `architecture/mockup/` (`ai-<schermata>.*`), registrarle in
+>   `mockup/mockup.md` come `Proposta AI` e mapparle qui nella Sezione 3.3.
 > - Marca `Non applicabile — [motivo]` le sezioni non pertinenti (es. Data
 >   Visualization se non ci sono grafici, Dark Mode se l'utente ha scelto solo
 >   Light Mode).
@@ -146,8 +149,8 @@
   - `[es. Tabelle complesse convertite in card list o con scroll orizzontale e colonna primaria sticky]`
 - **Gerarchia e profondità navigazione:** `[Max 2 livelli nella sidebar; breadcrumb obbligatorio dal 2° livello di dettaglio in poi]`
 
-### 3.3 Mappatura e Ottimizzazione dei Mockup (`mockup/`)
-*(Se `mockup/` non contiene file reali, scrivere `Non applicabile — nessun mockup fornito dall'utente`.)*
+### 3.3 Mappatura e Ottimizzazione dei Mockup (`architecture/mockup/`)
+*(Se `architecture/mockup/` non contiene né mockup utente né proposte AI, scrivere `Non applicabile — nessun mockup previsto`.)*
 
 | File mockup (`mockup/`) | Schermata / Rotta (`architecture-frontend.md`) | Elementi funzionali mantenuti | Ottimizzazioni visive / UX applicate |
 |---|---|---|---|

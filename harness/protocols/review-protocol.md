@@ -33,10 +33,10 @@
 
 ## 2. Input da Caricare (Context Map del Reviewer)
 
-1. `harness/state/progress.md` e `harness/state/features.json` (solo requisiti della milestone in esame).
-2. Sezione della milestone corrente in `harness/specs/implementation-plan.md`.
-3. `harness/specs/coding-standards.md` (guardrail AI + comandi standard).
-4. Specifiche impattate in `harness/specs/` (`functional-spec.md`, `database-schema.md`, `api-spec.md`, `security.md`, `design-spec.md`, `architecture-frontend.md`).
+1. `architecture/state/progress.md` e `architecture/state/features.json` (solo requisiti della milestone in esame).
+2. Sezione della milestone corrente in `architecture/implementation-plan.md`.
+3. `architecture/coding-standards.md` (guardrail AI + comandi standard).
+4. Specifiche impattate in `architecture/` (`functional-spec.md`, `database-schema.md`, `api-spec.md`, `security.md`, `design-spec.md`, `architecture-frontend.md`).
 5. `git diff` / file aggiunti o modificati nella milestone.
 
 ---
@@ -51,17 +51,17 @@
 
 ### 3.2 Fedeltà alle Specifiche (Spec Compliance)
 - [ ] Tutti i criteri Given/When/Then dei requisiti `FR-XXX` e le regole `BR-XXX` della milestone sono coperti da implementazione **e** test reali.
-- [ ] Contratti API/CLI (`harness/specs/api-spec.md`): path/comandi, status/exit code, payload/errori e validazione input combaciano 1:1.
-- [ ] Database (`harness/specs/database-schema.md`): PK intere, `created_at`/`updated_at` automatici DB, migrazioni nuove `up`/`down` idempotenti e retrocompatibili (`up -> down -> up` verificato).
+- [ ] Contratti API/CLI (`architecture/api-spec.md`): path/comandi, status/exit code, payload/errori e validazione input combaciano 1:1.
+- [ ] Database (`architecture/database-schema.md`): PK intere, `created_at`/`updated_at` automatici DB, migrazioni nuove `up`/`down` idempotenti e retrocompatibili (`up -> down -> up` verificato).
 
 ### 3.3 Sicurezza e Integrità (Adversarial Check)
-- [ ] Nessun segreto, chiave o URL hardcoded; `.env.example` allineato a `harness/specs/infrastructure.md`.
+- [ ] Nessun segreto, chiave o URL hardcoded; `.env.example` allineato a `architecture/infrastructure.md`.
 - [ ] Controlli auth e RBAC default-deny presenti su ogni endpoint/azione protetta.
 - [ ] **Test negativi verificati:** assenza token (`401`), ruolo errato (`403`), accesso risorsa altro utente/tenant (**IDOR / BOLA**).
 - [ ] Protezione Mass Assignment e nessun leak di campi sensibili in risposte o log.
 
 ### 3.4 UI / UX / Design System *(se applicabile)*
-- [ ] Token di `harness/specs/design-spec.md` usati senza colori/spacing raw sparsi.
+- [ ] Token di `architecture/design-spec.md` usati senza colori/spacing raw sparsi.
 - [ ] Stati UI obbligatori presenti: `loading`, `empty`, `error`, `hover`, `focus-visible`, `disabled`.
 - [ ] **Verifica Runtime Reale:** app avviata realmente, zero errori console browser, zero chiamate HTTP inattese `4xx/5xx`, layout verificato su Mobile (`375px`) e Desktop (`1280px+`), navigazione tastiera ok.
 
@@ -92,11 +92,11 @@
 
 1. **[BLOCKER | MAJOR | MINOR] `[Titolo breve]`**
    - **Dove:** `percorso/file.ext#L10-L25`
-   - **Specifica violata:** `es. harness/specs/security.md Sezione 4.1 / FR-003`
+   - **Specifica violata:** `es. architecture/security.md Sezione 4.1 / FR-003`
    - **Evidenza:** descrizione oggettiva del problema o output del test
    - **Azione richiesta:** cosa correggere per ottenere `PASS`
 
 ## Prossimo Passo
-- Se `PASS`: aggiornare `harness/state/features.json` (`reviewerStatus: "approved"`) e `harness/state/progress.md`, poi passare alla milestone successiva.
-- Se `CHANGES REQUESTED`: l'Implementer risolve tutti i `BLOCKER` e `MAJOR`, aggiorna `harness/state/lessons-learned.md` se emerge un pattern ricorrente, e richiede nuova verifica.
+- Se `PASS`: aggiornare `architecture/state/features.json` (`reviewerStatus: "approved"`) e `architecture/state/progress.md`, poi passare alla milestone successiva.
+- Se `CHANGES REQUESTED`: l'Implementer risolve tutti i `BLOCKER` e `MAJOR`, aggiorna `architecture/state/lessons-learned.md` se emerge un pattern ricorrente, e richiede nuova verifica.
 ```

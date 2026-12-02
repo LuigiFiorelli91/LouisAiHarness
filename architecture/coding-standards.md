@@ -174,7 +174,7 @@ queste regole:
 8. **Verifica reale prima di dichiarare completato:** eseguire sempre i comandi della Sezione 10 (incluso `validate_harness.py` e smoke test runtime reale) e verificare l'output effettivo prima di marcare un task come completato.
 9. **Divieto assoluto di Test Gaming / Reward Hacking:** vietato saltare test (`.skip`, `xit`, `@pytest.mark.skip`), commentare assertion, abbassare soglie di coverage/lint o sostituire comportamenti reali con mock fittizi per forzare un passaggio verde.
 10. **Circuit Breaker Anti-Loop e Confini di Autonomia:** se lo stesso errore fallisce per **3 tentativi consecutivi**, fermati, produci una diagnosi strutturata e scala all'utente invece di tentare patch casuali. Rispetta rigorosamente la matrice di autonomia in `harness/start.md` (Sezione 9.4).
-11. **Handoff e Memoria Multi-Sessione:** aggiorna sempre `harness/state/progress.md`, `harness/state/features.json` (passando a `verified` solo su evidenza reale) e `harness/state/lessons-learned.md` (in caso di errori non ovvi o correzioni) prima di chiudere una sessione o milestone.
+11. **Handoff e Memoria Multi-Sessione:** aggiorna sempre `architecture/state/progress.md`, `architecture/state/features.json` (passando a `verified` solo su evidenza reale) e `architecture/state/lessons-learned.md` (in caso di errori non ovvi o correzioni) prima di chiudere una sessione o milestone.
 
 ---
 
@@ -210,7 +210,7 @@ Un task, una feature o una milestone si considera **DONE** solo quando:
 1. Tutti i criteri di accettazione associati (`FR-XXX` / `BR-XXX`) sono soddisfatti.
 2. Il codice rispetta convenzioni, guardrail e architettura definita.
 3. Tutti i controlli automatici (`lint`, `format:check`, `typecheck`, `test`, `build`, `validate_harness.py`) **e la verifica runtime reale** passano con successo senza test gaming.
-4. Le eventuali migrazioni DB, variabili `.env.example`, **versione dell'applicazione**, **changelog** (se abilitato), `harness/state/features.json`, `harness/state/progress.md` e documentazione operativa sono aggiornati.
+4. Le eventuali migrazioni DB, variabili `.env.example`, **versione dell'applicazione**, **changelog** (se abilitato), `architecture/state/features.json`, `architecture/state/progress.md` e documentazione operativa sono aggiornati.
 5. Nessuna regressione introdotta su feature o test esistenti (e Review indipendente `PASS` se richiesta dal Profilo Harness).
 
 ---

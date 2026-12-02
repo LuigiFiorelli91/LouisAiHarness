@@ -41,4 +41,4 @@
   - [x] Implementare `tasktrack list` con filtri e `--json` (`FR-002`) + test unit/integration.
   - [ ] Implementare `tasktrack done` / `--reopen` (`FR-003`, `BR-002`) + verifica aggiornamento trigger `updated_at`.
   - [ ] Eseguire verifica runtime end-to-end da terminale e Review finale (`harness/protocols/review-protocol.md`).
-- **Gate M1:** tutti i comandi standard verdi, `FR-001`/`FR-002`/`FR-003` marcati `verified` in `harness/state/features.json` con evidenze reali, `validate_harness.py` verde.
+- **Gate M1:** tutti i comandi standard verdi, `FR-001`/`FR-002`/`FR-003` marcati `verified` in `architecture/state/features.json` con evidenze reali, `validate_harness.py` verde.
