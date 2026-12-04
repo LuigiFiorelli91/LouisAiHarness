@@ -252,6 +252,23 @@ Seleziona eventuali servizi esterni o capacità speciali richieste:
 - **Note o vincoli sul deploy (es. OS server target, percorso di installazione, servizi da riavviare come `nginx` / `systemd`):**
   [...]
 
+### 9.2 Gestione delle configurazioni applicative `[CONSIGLIATO]`
+
+> *Scegli come vuoi strutturare e distribuire le configurazioni dell'applicazione (parametri di connessione, porte, chiavi, opzioni ambiente), seleziona uno dei preset sotto, proponi una tua soluzione oppure scegli **"Proponi tu"**.*
+
+- **Come vuoi gestire le configurazioni?**
+  - [ ] **Cartella `config/` nel progetto BE con file template (non distruttivo all'installazione)**
+    - *Come funziona:* le configurazioni risiedono in una cartella dedicata `config/` dentro il progetto Backend (es. `config/config.json`, `config/config.yaml` o file equivalente), accompagnate da un file **template** versionato nel repository (es. `config/config.template.*`).
+    - *Comportamento all'installazione:* il sistema verifica se il file di configurazione reale esiste già: **se non esiste**, copia quello del template come nuova configurazione; **se esiste già**, lo **lascia inalterato** (senza mai sovrascriverlo).
+  - [ ] **Variabili d'ambiente con file `.env` + `.env.example` (12-Factor App)** — standard per Docker, PaaS e CI/CD: configurazioni iniettate via ambiente con `.env.example` versionato e validazione fail-fast allo startup.
+  - [ ] **Configurazioni gerarchiche multi-ambiente con override locale** — file base versionato (`default`) + override per ambiente (`development`, `test`, `production`) + override `local` escluso da Git (es. `appsettings.json`, `application.yml`, `node-config`).
+  - [ ] **Secret Manager / Configurazione centralizzata cloud** — parametri e segreti gestiti esternamente (es. AWS Secrets Manager / Parameter Store, HashiCorp Vault, Doppler, Azure Key Vault, GCP Secret Manager), raccomandato per scenari Enterprise / Preset Sicurezza C.
+  - [ ] **Ibrida: bootstrap minimo da file/`config/` + impostazioni dinamiche su Database** — credenziali DB e bootstrap in file locale/env, mentre parametri operativi e feature flag sono gestibili a runtime da backoffice/admin.
+  - [ ] **Altro / personalizzato (proponi il tuo schema):** [...]
+  - [ ] **Proponi tu** *(l'AI proporrà la modalità di gestione configurazioni più coerente con stack, deploy e preset di sicurezza)*
+- **Formato preferito e note sulle configurazioni (es. JSON, YAML, TOML, `.env`, nomi file o vincoli specifici):**
+  [...]
+
 ---
 
 ## 10. Vincoli tecnici e preferenze `[FACOLTATIVO]`

@@ -239,6 +239,7 @@ Assicurati che siano confermati (in `request.md` o in intervista):
 3. **Database & Migrazioni** (PK intere, `created_at`/`updated_at` automatici DB, migrazioni `up`/`down` idempotenti e retrocompatibili, se presente DB).
 4. **Versionamento e Changelog** (default SemVer + strategia changelog scelta).
 5. **Sistema di Deploy e Rilascio** (`request.md` Sezione 9.1 — scelta esplicita dell'utente oppure proposta AI con ADR dedicato).
+6. **Gestione Configurazioni Applicative** (`request.md` Sezione 9.2 — preset scelto dall'utente, schema custom oppure proposta AI con ADR dedicato).
 
 ---
 
@@ -314,7 +315,7 @@ Regola: scrivi sempre `Non applicabile — [motivo sintetico e concreto]` (mai l
 - [ ] **API ↔ DB ↔ Frontend:** nomi campi, tipi, paginazione ed errori coerenti ovunque.
 - [ ] **Design ↔ Frontend ↔ Mockup ↔ Funzionalità:** token, tema, componenti, layout, microcopy, a11y e mockup coerenti (o entrambi `NON APPLICABILE`).
 - [ ] **API ↔ Security:** Preset sicurezza, matrice RBAC/ABAC e meccanismo auth coerenti.
-- [ ] **Configurazione ↔ Infra ↔ Security:** ogni env var/segreto censito in `infrastructure.md` Sezione 4 e classificato in `security.md`.
+- [ ] **Configurazione ↔ Infra ↔ Security:** strategia di configurazione scelta in `request.md` (Sezione 9.2) coerente con `infrastructure.md` (Sezione 4, incluso eventuale file template in `config/` nel BE con regola non distruttiva all'installazione) e ogni parametro/segreto classificato in `security.md`.
 - [ ] **Stack ↔ Coding Standards ↔ CI/CD:** linter, typechecker, test runner e comandi standard identici ovunque.
 - [ ] **Scope ↔ Implementation Plan ↔ Features Tracker:** ogni `FR-XXX` MVP assegnato a una milestone e tracciato in `architecture/state/features.json`; ogni scelta chiave ha un ADR.
 - [ ] **Versionamento & Changelog:** strategia versione e changelog coerente tra tutti i file.

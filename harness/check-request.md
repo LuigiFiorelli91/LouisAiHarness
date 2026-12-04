@@ -57,7 +57,7 @@
 | 4. Funzionalità MVP, Flussi & Regole Business | `...` | ... |
 | 5. Tipo App & Piattaforme | `...` | ... |
 | 6. Dati, File & Importazioni | `...` | ... |
-| 7–12. UX, Integrazioni, Infra/Deploy/Budget, Stack, Versioning, Sicurezza | `...` | ... |
+| 7–12. UX, Integrazioni, Infra/Deploy/Config/Budget, Stack, Versioning, Sicurezza | `...` | ... |
 
 ---
 
@@ -79,7 +79,11 @@ Oltre ai segnaposto mancanti, verifica attivamente questi **7 segnali critici**:
    definita). Verifica la scelta del **Sistema di deploy** (Sezione 9.1): se
    l'utente ha scelto `Proponi tu` o un server condiviso/VPS, proponi o
    conferma una delle opzioni previste (es. pacchetto `dist/` auto-installante
-   non invasivo su server condivisi, oppure Docker/PaaS).
+   non invasivo su server condivisi, oppure Docker/PaaS). Verifica anche la
+   scelta di **Gestione configurazioni** (Sezione 9.2: cartella `config/` nel BE
+   con template non distruttivo, `.env`, multi-ambiente, Secret Manager, ibrida,
+   custom o `Proponi tu`) assicurandoti che sia coerente con deploy e Preset
+   Sicurezza.
 5. **Coerenza Dati ↔ Preset di Sicurezza (`A / B / C / D`):** se ci sono dati
    personali, login pubblico o pagamenti, raccomanda almeno `Preset B` (o `C`
    per dati sanitari/finanziari/multi-tenant critico) e verifica i check della
@@ -105,12 +109,14 @@ massimo per turno**, nell'ordine:
 2. **Blocco 2 — Utenti, Funzionalità, Flussi e Dati:** ruoli, login/multi-tenant,
    tabella funzionalità con priorità (`MVP`/`Importante`/`Futuro`), 2–3 flussi
    utente chiave, entità dati e file gestiti.
-3. **Blocco 3 — Piattaforma, Stack, Deploy, Budget, Sicurezza e Changelog:** tipo app,
+3. **Blocco 3 — Piattaforma, Stack, Deploy, Configurazioni, Budget, Sicurezza e Changelog:** tipo app,
    preferenze stack/hosting/budget, **sistema di deploy e rilascio** (Sezione 9.1:
    `proponi tu` o scelta tra pacchetto `dist/` auto-installante, Docker+CI/CD, PaaS,
-   solo locale), Preset sicurezza, migrazioni DB e strategia changelog (se
-   `proponi tu`, proponi subito uno stack e un deploy coerenti e chiedi conferma
-   in blocco).
+   solo locale), **gestione configurazioni** (Sezione 9.2: `proponi tu`, cartella
+   `config/` nel BE con template non distruttivo, `.env`, multi-ambiente, Secret
+   Manager, ibrida o custom), Preset sicurezza, migrazioni DB e strategia changelog (se
+   `proponi tu`, proponi subito uno stack, un deploy e una gestione configurazioni
+   coerenti e chiedi conferma in blocco).
 
 **Formato obbligatorio di ogni domanda:**
 > **D1 — `[Titolo breve]`**

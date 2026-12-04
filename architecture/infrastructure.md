@@ -78,11 +78,18 @@ flowchart LR
 
 ---
 
-## 4. Catalogo Completo Variabili d'Ambiente (`.env.example` SSOT)
+## 4. Gestione Configurazioni e Catalogo Variabili d'Ambiente (SSOT)
 
-> Ogni variabile d'ambiente dell'intero progetto deve essere censita qui.
-> L'AI sviluppatrice genererà `.env.example` e lo schema di validazione
-> fail-fast esattamente da questa tabella.
+### 4.1 Strategia di Gestione Configurazioni (da `request.md` Sezione 9.2)
+- **Modalità scelta:** `[es. Cartella config/ nel BE con file template non distruttivo | File .env + .env.example (12-Factor) | Gerarchica multi-ambiente | Secret Manager cloud | Ibrida file + DB | Custom]`
+- **Percorso e formato file configurazione:** `[es. backend/config/config.json (escluso da Git) + backend/config/config.template.json (versionato) | .env + .env.example]`
+- **Regola di inizializzazione / installazione:** `[es. All'installazione verifica se il file di configurazione reale esiste già: se NON esiste copia il file template; se ESISTE già lo lascia completamente inalterato]`
+- **Validazione allo startup:** `[Schema fail-fast all'avvio del BE su tutti i parametri obbligatori; nessun segreto reale committato nel repository]`
+
+### 4.2 Catalogo Completo Parametri / Variabili d'Ambiente (`.env.example` / Template SSOT)
+
+> Ogni parametro di configurazione o variabile d'ambiente dell'intero progetto deve essere censito qui.
+> L'AI sviluppatrice genererà il file template di configurazione (es. `backend/config/config.template.*` o `.env.example`) e lo schema di validazione fail-fast esattamente da questa tabella.
 
 | Variabile | Componente (`BE` / `FE` / `INFRA`) | Obbligatoria | Segreto? | Default / Esempio locale | Descrizione |
 |---|---|---|---|---|---|

@@ -87,7 +87,7 @@ autenticazione, hosting, monorepo vs polyrepo, librerie chiave, compromessi).
 - **Task:**
   - [ ] Inizializzare struttura directory, package manager, versioni runtime pinnate, **versione iniziale app** (es. `0.1.0`) e **file changelog** (se selezionato, con voce iniziale strutturata)
   - [ ] Configurare linter, formatter, typechecker e pre-commit hook
-  - [ ] Creare `.env.example` completo e validazione env allo startup (fail-fast)
+  - [ ] Configurare il sistema di configurazioni scelto in `request.md` Sezione 9.2 (es. cartella `config/` nel BE con file template + logica copy-if-missing non distruttiva, oppure `.env.example`) e validazione fail-fast allo startup
   - [ ] Configurare `docker-compose.yml` (DB, eventuali servizi locali/mail catcher) e `Dockerfile`
   - [ ] Implementare endpoint `/health/live` e `/health/ready` (con esposizione versione corrente) + logging strutturato
   - [ ] Configurare pipeline CI base (lint, typecheck, test, build)
