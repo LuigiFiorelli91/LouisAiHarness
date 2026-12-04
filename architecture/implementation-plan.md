@@ -156,7 +156,7 @@ autenticazione, hosting, monorepo vs polyrepo, librerie chiave, compromessi).
 - **Task:**
   - [ ] Verificare security headers, CORS, rate limit, secret scan e dependency audit (SCA)
   - [ ] Verificare metriche, log strutturati (nessuna PII/segreto nei log) e alert
-  - [ ] Completare configurazione IaC / deploy pipeline e procedura di rollback
+  - [ ] Completare configurazione IaC / deploy pipeline, script di build/deploy (es. script di build in root + `dist/` installer non invasivo se scelto in `request.md` 9.1) e procedura di rollback
   - [ ] Aggiornare `README` operativo di progetto (setup, comandi, deploy, troubleshooting)
 - **Criteri di verifica (Gate M5 — Prontezza Rilascio):**
   - `[...]`

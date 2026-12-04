@@ -235,6 +235,23 @@ Seleziona eventuali servizi esterni o capacità speciali richieste:
   - [ ] Gestita da una sola persona o piccolo team (preferire semplicità operativa)
   - [ ] Team DevOps / IT dedicato
 
+### 9.1 Sistema di deploy e rilascio `[CONSIGLIATO]`
+
+> *Scegli come vuoi costruire e distribuire l'applicazione sugli ambienti di test e produzione, oppure seleziona **"Proponi tu"** per far scegliere all'AI la soluzione più adatta al tuo hosting e al tuo team.*
+
+- **Come vuoi gestire build e deploy?**
+  - [ ] **Pacchetto `dist/` auto-installante (Script di build in root + Archivio + Installer non invasivo)**
+    - *Come funziona:* nella root del progetto viene creato uno **script di build** (lanciato senza parametri esegue la build di **produzione**; con un parametro esegue la build di **test**). Lo script pulisce `dist/` nella root, compila tutto il **BE** e tutto il **FE**, copia tutti i file in `dist/`, crea un **archivio compresso** con tutto il contenuto cancellando i file sciolti e copia in `dist/` uno **script di installazione completo**.
+    - *Cosa fa l'installer:* scompatta l'archivio, copia eventuali file utili, **crea le configurazioni di sistema/app solo se non esistono** (se esistono già le **lascia inalterate**), esegue eventuali **migration** e riavvia eventuali servizi utili (es. `nginx`).
+    - *Sicurezza multi-app:* lo script di installazione **non modifica mai file di sistema condivisi** (es. configurazioni `nginx`, unit `systemd`); eventuali interventi di sistema si fanno a mano o con script separati dedicati da lanciare sempre manualmente e consapevolmente (perché sullo stesso server possono convivere più applicativi).
+  - [ ] **Container Docker + Pipeline CI/CD** (immagini multi-stage, registry e deploy automatizzato via Compose / orchestratore / PaaS)
+  - [ ] **Deploy gestito PaaS / Git-push** (es. Vercel, Railway, Render, Fly.io)
+  - [ ] **Solo locale / Nessun deploy remoto** (esecuzione locale, CLI o pacchetto manuale)
+  - [ ] **Altro / personalizzato:** [...]
+  - [ ] **Proponi tu** *(l'AI proporrà il sistema di deploy più adatto a infrastruttura, budget e team)*
+- **Note o vincoli sul deploy (es. OS server target, percorso di installazione, servizi da riavviare come `nginx` / `systemd`):**
+  [...]
+
 ---
 
 ## 10. Vincoli tecnici e preferenze `[FACOLTATIVO]`

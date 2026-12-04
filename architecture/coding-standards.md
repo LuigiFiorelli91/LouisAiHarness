@@ -188,6 +188,7 @@ queste regole:
 | Installazione dipendenze | `[es. pnpm install --frozen-lockfile]` | Deterministico da lockfile |
 | Avvio ambiente locale | `[es. pnpm dev]` | Avvia app in modalità sviluppo |
 | Build di produzione | `[es. pnpm build]` | Verifica compilazione/bundle completo |
+| Build & Packaging deploy (`dist/`) | `[es. ./build.sh [--env test] | Non applicabile]` | Se previsto in `infrastructure.md` Sezione 8.1: default `production`, opzionale `test`, genera archivio + installer in `dist/` |
 | Lint | `[es. pnpm lint]` | Exit code != 0 su errori |
 | Controllo formattazione | `[es. pnpm format:check]` | `format` per applicare fix |
 | Typecheck | `[es. pnpm typecheck]` | Analisi statica tipi |

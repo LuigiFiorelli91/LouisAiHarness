@@ -146,7 +146,19 @@ flowchart LR
 
 ## 8. Strategia di Deploy, Migrazioni e Rollback
 
-- **Strategia di rilascio:** `[es. Rolling update | Blue-Green | Atomic deploy PaaS]`
+### 8.1 Sistema di Deploy e Packaging (da `request.md` Sezione 9.1)
+- **Modalità scelta:** `[es. Pacchetto dist/ auto-installante (script build in root + archivio + installer non invasivo) | Container Docker + CI/CD | PaaS Git-push | Solo locale]`
+- **Script di build in root (se pacchetto `dist/`):**
+  - Comando default (produzione): `[es. ./build.sh | .\build.ps1]`
+  - Comando ambiente `test`: `[es. ./build.sh --env test | .\build.ps1 -Env test]`
+  - Flusso obbligatorio: pulizia `dist/` in root → build completa BE + FE → copia artefatti in `dist/` → creazione archivio compresso ed eliminazione dei file sciolti → copia dello script di installazione completo dentro `dist/`.
+- **Script di installazione in `dist/` (se pacchetto `dist/`):**
+  - Comando: `[es. ./install.sh | .\install.ps1]`
+  - Azioni: scompatta l'archivio, copia i file utili nella directory target, **crea le configurazioni di sistema/app solo se non esistono** (lasciando **inalterate** quelle già presenti), esegue le eventuali migrazioni DB e riavvia/ricarica i servizi applicativi/proxy utili (`[es. servizio app, nginx]`).
+  - **Confine rigoroso sui file di sistema:** l'installer **non modifica mai file di sistema condivisi** (es. configurazioni `nginx`, unit `systemd`, firewall) per garantire la convivenza di più applicativi sullo stesso server. Eventuali configurazioni o modifiche ai file di sistema vanno eseguite **a mano** oppure tramite **script dedicati separati** (`[es. infra/system-setup/ | Non applicabile]`) lanciati sempre manualmente e consapevolmente dall'operatore.
+
+### 8.2 Rilascio, Migrazioni DB e Rollback
+- **Strategia di rilascio:** `[es. Rolling update | Blue-Green | Atomic deploy PaaS | Pacchetto dist/ su VPS]`
 - **Migrazioni DB in sicurezza:** `[Migrazioni idempotenti e retrocompatibili (pattern expand-and-contract) con script up/down espliciti (vedi database-schema.md); backup snapshot automatico pre-migrazione in produzione]`
 - **Procedura di Rollback:**
   - Applicazione: `[Ri-deploy istantaneo del tag immagine precedente <prev-git-sha>, garantito compatibile grazie alle migrazioni retrocompatibili]`

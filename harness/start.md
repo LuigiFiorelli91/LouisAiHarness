@@ -238,6 +238,7 @@ Assicurati che siano confermati (in `request.md` o in intervista):
 2. **Preset di Sicurezza (`A / B / C / D`)** e check di sicurezza pertinenti.
 3. **Database & Migrazioni** (PK intere, `created_at`/`updated_at` automatici DB, migrazioni `up`/`down` idempotenti e retrocompatibili, se presente DB).
 4. **Versionamento e Changelog** (default SemVer + strategia changelog scelta).
+5. **Sistema di Deploy e Rilascio** (`request.md` Sezione 9.1 — scelta esplicita dell'utente oppure proposta AI con ADR dedicato).
 
 ---
 
@@ -317,6 +318,7 @@ Regola: scrivi sempre `Non applicabile — [motivo sintetico e concreto]` (mai l
 - [ ] **Stack ↔ Coding Standards ↔ CI/CD:** linter, typechecker, test runner e comandi standard identici ovunque.
 - [ ] **Scope ↔ Implementation Plan ↔ Features Tracker:** ogni `FR-XXX` MVP assegnato a una milestone e tracciato in `architecture/state/features.json`; ogni scelta chiave ha un ADR.
 - [ ] **Versionamento & Changelog:** strategia versione e changelog coerente tra tutti i file.
+- [ ] **Sistema di Deploy & Packaging:** strategia di build/rilascio coerente tra `request.md` (Sezione 9.1), `infrastructure.md` (Sezione 8), `coding-standards.md` (Sezione 10) e `implementation-plan.md` (M0/M5), rispettando l'eventuale separazione netta tra installer e file di sistema condivisi.
 
 ---
 
@@ -367,6 +369,7 @@ Presenta all'utente un **Riepilogo Esecutivo** conciso con:
    - Backend/API: avvia realmente il servizio e verifica `/health/live`, `/health/ready`, flussi API principali e ciclo migrazioni `up -> down -> up`.
    - Frontend/UI: avvia realmente l'app (es. Playwright/browser) su Mobile (`375px`) e Desktop (`1280px+`) verificando zero errori console e zero `4xx/5xx` inattesi.
    - CLI: esegui realmente i comandi compilati verificando `stdout`, `stderr` ed exit code.
+   - Build & Deploy Packaging (se previsto in `infrastructure.md` Sezione 8): verifica realmente lo script di build in root (modalità `test` e default `production`), il contenuto di `dist/` (archivio compresso + installer, senza file sciolti residui), e — in ambiente isolato/dry-run — che l'installer non sovrascriva configurazioni esistenti né modifichi file di sistema condivisi (es. `nginx`).
 5. **Adversarial QA Gate:** secondo il Profilo (`FULL`: ogni milestone; `STANDARD`: milestone critiche + pre-rilascio), esegui la verifica indipendente seguendo [`harness/protocols/review-protocol.md`](./protocols/review-protocol.md) e [`harness/prompts/04-milestone-review.md`](./prompts/04-milestone-review.md).
 
 ### 9.4 Confini di Autonomia (Autonomy Boundaries / Human-in-the-Loop)

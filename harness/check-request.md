@@ -57,7 +57,7 @@
 | 4. Funzionalità MVP, Flussi & Regole Business | `...` | ... |
 | 5. Tipo App & Piattaforme | `...` | ... |
 | 6. Dati, File & Importazioni | `...` | ... |
-| 7–12. UX, Integrazioni, Infra/Budget, Stack, Versioning, Sicurezza | `...` | ... |
+| 7–12. UX, Integrazioni, Infra/Deploy/Budget, Stack, Versioning, Sicurezza | `...` | ... |
 
 ---
 
@@ -73,9 +73,13 @@ Oltre ai segnaposto mancanti, verifica attivamente questi **7 segnali critici**:
    profilo in Sezione 1 sia proporzionato al progetto (es. segnala se `LITE` è
    usato su un SaaS multi-tenant con dati sensibili, oppure se `FULL` è usato su
    un micro-tool locale).
-4. **Coerenza Budget ↔ Infrastruttura ↔ Disponibilità:** segnala conflitti (es.
+4. **Coerenza Budget ↔ Infrastruttura ↔ Deploy ↔ Disponibilità:** segnala conflitti (es.
    budget `0 €/mese` con `Alta disponibilità 24/7` o servizi gestiti costosi;
-   `microservizi`/`Kubernetes` per 1 persona).
+   `microservizi`/`Kubernetes` per 1 persona; deploy senza strategia di rilascio
+   definita). Verifica la scelta del **Sistema di deploy** (Sezione 9.1): se
+   l'utente ha scelto `Proponi tu` o un server condiviso/VPS, proponi o
+   conferma una delle opzioni previste (es. pacchetto `dist/` auto-installante
+   non invasivo su server condivisi, oppure Docker/PaaS).
 5. **Coerenza Dati ↔ Preset di Sicurezza (`A / B / C / D`):** se ci sono dati
    personali, login pubblico o pagamenti, raccomanda almeno `Preset B` (o `C`
    per dati sanitari/finanziari/multi-tenant critico) e verifica i check della
@@ -101,10 +105,12 @@ massimo per turno**, nell'ordine:
 2. **Blocco 2 — Utenti, Funzionalità, Flussi e Dati:** ruoli, login/multi-tenant,
    tabella funzionalità con priorità (`MVP`/`Importante`/`Futuro`), 2–3 flussi
    utente chiave, entità dati e file gestiti.
-3. **Blocco 3 — Piattaforma, Stack, Budget, Sicurezza e Changelog:** tipo app,
-   preferenze stack/hosting/budget (se `proponi tu`, proponi subito uno stack
-   coerente completo e chiedi conferma in blocco), Preset sicurezza, migrazioni
-   DB e strategia changelog.
+3. **Blocco 3 — Piattaforma, Stack, Deploy, Budget, Sicurezza e Changelog:** tipo app,
+   preferenze stack/hosting/budget, **sistema di deploy e rilascio** (Sezione 9.1:
+   `proponi tu` o scelta tra pacchetto `dist/` auto-installante, Docker+CI/CD, PaaS,
+   solo locale), Preset sicurezza, migrazioni DB e strategia changelog (se
+   `proponi tu`, proponi subito uno stack e un deploy coerenti e chiedi conferma
+   in blocco).
 
 **Formato obbligatorio di ogni domanda:**
 > **D1 — `[Titolo breve]`**
