@@ -14,4 +14,5 @@ Copilot, Antigravity, Gemini CLI, Windsurf, ecc.).
 | [`05-change-request.md`](./05-change-request.md) | Nuova funzionalità o modifica post-MVP | Maintainer / Change Manager |
 | [`06-bugfix.md`](./06-bugfix.md) | Risoluzione bug con test di regressione obbligatorio | Debugger / Maintainer |
 | [`07-spec-drift-audit.md`](./07-spec-drift-audit.md) | Riallineamento periodico tra codice reale e `architecture/` | Auditor |
+| [`08-security-audit.md`](./08-security-audit.md) | Audit di sicurezza on-demand (`VELOCE` / `MEDIO` / `COMPLETO`), report vulnerabilità e piano di risoluzione | Security Auditor |
 

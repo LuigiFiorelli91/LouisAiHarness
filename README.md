@@ -36,6 +36,7 @@ Crea un nuovo repository vuoto (oppure aprine uno già esistente) e incollaci de
 mio-nuovo-progetto/
 ├── harness/                  <-- Cartella 1: motore AI 100% STATELESS (aggiornabile in blocco!)
 │   ├── check-request.md      <-- 2) Assistente AI per compilare e validare architecture/request.md
+│   ├── security-audit.md     <-- Audit di sicurezza on-demand (Veloce / Medio / Completo) + remediation
 │   ├── start.md              <-- 3) Avvia progettazione, bootstrap e sviluppo
 │   ├── protocols/            <-- Review indipendente e Triage/Change Request
 │   ├── prompts/              <-- Prompt pronti copia-incolla per ogni fase
@@ -105,6 +106,7 @@ L'harness funziona in modo continuo **sia per lo sviluppo iniziale sia per ogni 
   - **Modifica piccola (`SMALL`):** singolo modulo, nessun cambio DB/API breaking/sicurezza/infra → la **esegue direttamente** (con test, bump versione/changelog e 1 riga nello storico [`architecture/changes/HISTORY.md`](./architecture/changes/HISTORY.md)).
   - **Modifica complessa (`COMPLEX`):** DB/migrazioni, nuovi endpoint/contratti, sicurezza, multi-modulo o nuove feature → **salva prima un piano persistito** in `architecture/changes/CR-XXX-<slug>.md` (o `BUG-XXX-<slug>.md`), chiede conferma, aggiorna i file impattati in `architecture/`, implementa e registra il link nello storico [`architecture/changes/HISTORY.md`](./architecture/changes/HISTORY.md) (senza mai eliminare i piani completati).
 - **Far controllare una milestone a un verificatore indipendente:** apri una **nuova chat pulita** e usa [`harness/prompts/04-milestone-review.md`](./harness/prompts/04-milestone-review.md).
+- **Eseguire un audit di sicurezza completo sul repository in qualsiasi momento:** lancia [`harness/security-audit.md`](./harness/security-audit.md) (scegliendo controllo `VELOCE`, `MEDIO` o `COMPLETO`, oppure usa [`harness/prompts/08-security-audit.md`](./harness/prompts/08-security-audit.md)).
 - **Applicare l'harness a un progetto già esistente (Brownfield):** usa [`harness/prompts/00-brownfield-discovery.md`](./harness/prompts/00-brownfield-discovery.md).
 
 ---

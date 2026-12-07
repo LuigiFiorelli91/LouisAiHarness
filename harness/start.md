@@ -267,6 +267,7 @@ Assicurati che siano confermati (in `request.md` o in intervista):
 |---|---|
 | `architecture/request.md` | Input utente iniziale |
 | `harness/check-request.md` | Assistente AI guidato per compilare e validare `request.md` |
+| `harness/security-audit.md` | Playbook di audit sicurezza on-demand (`VELOCE` / `MEDIO` / `COMPLETO`), report e piano di risoluzione |
 | `harness/start.md` | Questo playbook master (launcher completo) |
 | `architecture/mockup/mockup.md` | Indice wireframe/mockup dell'utente o proposti dall'AI |
 | `architecture/state/progress.md` | Stato vivo multi-sessione e handoff |

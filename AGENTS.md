@@ -15,6 +15,7 @@
      - **Modifica piccola (`SMALL`):** singolo modulo, nessun cambio DB/API breaking/sicurezza/infra → **esegui direttamente** con test, bump versione/changelog e riga in [`architecture/changes/HISTORY.md`](./architecture/changes/HISTORY.md).
      - **Modifica complessa (`COMPLEX`):** DB/migrazioni, nuovi contratti API/CLI, sicurezza, multi-modulo o nuove feature → **crea prima il piano persistito** in `architecture/changes/CR-XXX-<slug>.md` (o `BUG-XXX-<slug>.md`) secondo [`harness/protocols/change-request.md`](./harness/protocols/change-request.md), attendi conferma, aggiorna `architecture/`, esegui e registra in [`architecture/changes/HISTORY.md`](./architecture/changes/HISTORY.md).
    - **Review / Adversarial QA indipendente:** segui [`harness/protocols/review-protocol.md`](./harness/protocols/review-protocol.md).
+   - **Audit di sicurezza on-demand (`VELOCE` / `MEDIO` / `COMPLETO`):** segui [`harness/security-audit.md`](./harness/security-audit.md).
 3. **Verifica meccanica:**
    ```bash
    python harness/scripts/validate_harness.py --mode all
@@ -33,6 +34,7 @@
 |---|---|
 | [`architecture/request.md`](./architecture/request.md) | Input iniziale dell'utente |
 | [`harness/check-request.md`](./harness/check-request.md) | Assistente AI guidato per compilare e validare `request.md` |
+| [`harness/security-audit.md`](./harness/security-audit.md) | Audit di sicurezza on-demand (`VELOCE`/`MEDIO`/`COMPLETO`), report e piano di risoluzione |
 | [`harness/start.md`](./harness/start.md) | Playbook operativo master (SSOT) |
 | [`architecture/`](./architecture/) | I 10 documenti di specifica SSOT |
 | [`architecture/changes/HISTORY.md`](./architecture/changes/HISTORY.md) | Storico cronologico delle modifiche e dei piani `CR-XXX` / `BUG-XXX` |
