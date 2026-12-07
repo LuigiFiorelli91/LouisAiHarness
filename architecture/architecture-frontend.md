@@ -136,7 +136,7 @@ Ogni vista o widget che carica dati DEVE implementare in modo coerente:
 - **Client HTTP:** `[es. wrapper tipizzato su fetch / axios con baseURL da env, interceptor X-Request-Id, gestione 401 e refresh singolo (lock contro race condition)]`
 - **Condivisione tipi/contratti col backend:** `[es. pacchetto condiviso in monorepo | generazione automatica da OpenAPI schema]`
 - **Strategia di caching e Optimistic UI:** `[es. staleTime configurato per risorsa; optimistic update su toggle/azioni rapide con rollback automatico in caso di errore]`
-- **Real-Time (WebSocket / SSE):** `[Non applicabile | Gestione connessione autenticata, backoff di riconnessione, sincronizzazione con cache query]`
+- **Real-Time / Push (WebSocket / SSE / Hub Centrifugo):** `[Non applicabile | Gestione connessione autenticata (es. client centrifuge su hub Centrifugo con JWT da backend compatibile e pattern Push-to-Invalidate), backoff di riconnessione, sincronizzazione con cache query e fallback automatico al polling HTTP]`
 
 ---
 

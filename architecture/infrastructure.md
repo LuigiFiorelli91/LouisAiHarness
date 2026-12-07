@@ -125,7 +125,7 @@ flowchart LR
 - **Networking e Perimetro:**
   - **DNS & TLS:** `[Certificati HTTPS automatici gestiti da Let's Encrypt / Cloudflare / PaaS con rinnovo automatico]`
   - **Reverse Proxy / Load Balancer:** `[es. Caddy / Nginx / Traefik / Cloud ALB]`
-  - **Isolamento servizi interni:** `[Database, Redis e Worker non esposti su internet pubblico, raggiungibili solo su rete privata/VPC]`
+  - **Isolamento servizi interni:** `[Database, Redis, Worker ed eventuale Hub Real-Time self-hosted (es. Centrifugo su 127.0.0.1:8000 con namespace dedicati, solo se scelto in request.md Sezione 7.1 con backend compatibile) non esposti direttamente su internet pubblico, raggiungibili solo su rete privata/loopback o tramite reverse proxy condiviso (es. /realtime/)]`
   - **Firewall / WAF / DDoS:** `[...]`
 
 ---

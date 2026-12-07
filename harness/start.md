@@ -223,7 +223,7 @@ Verifica sempre potenziali conflitti:
 - **Budget vs Infrastruttura** (es. `0 €/mese` + `Alta disponibilità 24/7`).
 - **Dati sensibili vs Preset Sicurezza** (es. dati personali/pagamenti + `Preset A`).
 - **Complessità vs Team/Profilo** (es. microservizi/K8s per 1 persona; `LITE` su SaaS critico).
-- **Piattaforma vs Funzionalità** (es. app locale offline + multi-tenant/push).
+- **Piattaforma vs Funzionalità / Backend vs Notifiche Push:** (es. app locale offline + multi-tenant/push; oppure scelta di **Centrifugo self-hosted** / WebSocket persistenti con un backend o hosting non compatibile, come siti statici frontend-only o serverless privi di backend compatibile / hub raggiungibile).
 - **DB & Migrazioni** (es. assenza di `up`/`down` manuali idempotenti).
 
 Quando rilevi un'incoerenza: esponila con rispetto, spiega *perché* e *cosa
@@ -240,6 +240,7 @@ Assicurati che siano confermati (in `request.md` o in intervista):
 4. **Versionamento e Changelog** (default SemVer + strategia changelog scelta).
 5. **Sistema di Deploy e Rilascio** (`request.md` Sezione 9.1 — scelta esplicita dell'utente oppure proposta AI con ADR dedicato).
 6. **Gestione Configurazioni Applicative** (`request.md` Sezione 9.2 — preset scelto dall'utente, schema custom oppure proposta AI con ADR dedicato).
+7. **Strategia Notifiche Push / Real-Time** *(se richieste in `request.md` Sezione 7 / 7.1)* — metodo confermato e verificato compatibile con backend e infrastruttura (es. **Centrifugo self-hosted multi-app** con Push-to-Invalidate + fallback polling *solo se il backend è compatibile*, WS/SSE nativi, polling HTTP, Web Push/FCM-APNs o servizio gestito).
 
 ---
 
@@ -319,6 +320,7 @@ Regola: scrivi sempre `Non applicabile — [motivo sintetico e concreto]` (mai l
 - [ ] **Stack ↔ Coding Standards ↔ CI/CD:** linter, typechecker, test runner e comandi standard identici ovunque.
 - [ ] **Scope ↔ Implementation Plan ↔ Features Tracker:** ogni `FR-XXX` MVP assegnato a una milestone e tracciato in `architecture/state/features.json`; ogni scelta chiave ha un ADR.
 - [ ] **Versionamento & Changelog:** strategia versione e changelog coerente tra tutti i file.
+- [ ] **Notifiche Push / Real-Time ↔ Backend ↔ Infra ↔ Security:** *(se previste)* strategia scelta in `request.md` (Sezione 7.1) verificata compatibile con il backend e coerente tra `api-spec.md` (Sezione 5.1), `architecture-backend.md`, `architecture-frontend.md`, `security.md` (es. JWT scoped per canale e zero PII sul broker per Centrifugo) e `infrastructure.md`.
 - [ ] **Sistema di Deploy & Packaging:** strategia di build/rilascio coerente tra `request.md` (Sezione 9.1), `infrastructure.md` (Sezione 8), `coding-standards.md` (Sezione 10) e `implementation-plan.md` (M0/M5), rispettando l'eventuale separazione netta tra installer e file di sistema condivisi.
 
 ---

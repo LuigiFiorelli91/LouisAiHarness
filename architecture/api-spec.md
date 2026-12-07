@@ -166,9 +166,10 @@
 
 > Se non previsti, indicare `Non applicabile — [motivo]`.
 
-### 5.1 Canali Real-Time (WebSocket / SSE)
-- **Endpoint connessione e autenticazione:** [...]
-- **Heartbeat / Reconnection policy:** [...]
+### 5.1 Canali Real-Time (WebSocket / SSE / Hub Push)
+- **Strategia / Trasporto scelto (da `request.md` Sezione 7.1):** `[es. Hub Centrifugo self-hosted multi-app (solo con backend compatibile: Push-to-Invalidate + JWT HS256 scoped per canale + fallback polling HTTP) | WebSocket/SSE nativi | Polling HTTP | Servizio gestito | Non applicabile]`
+- **Endpoint connessione e autenticazione:** `[es. /realtime/connection/websocket con endpoint backend GET /api/v1/.../realtime-token per JWT connection/subscription scoped per canale | ...]`
+- **Heartbeat / Reconnection policy & Fallback:** `[es. backoff esponenziale + eventuale POST /heartbeat leggero + fallback automatico a polling HTTP se l'hub è irraggiungibile]`
 
 | Direzione (Client→Server / Server→Client) | Nome Evento | Payload JSON | Autorizzazione canale |
 |---|---|---|---|

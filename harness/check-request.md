@@ -89,8 +89,15 @@ Oltre ai segnaposto mancanti, verifica attivamente questi **7 segnali critici**:
    per dati sanitari/finanziari/multi-tenant critico) e verifica i check della
    Sezione 12.3 (pagamenti via PSP, 2FA admin, audit log, GDPR, upload sicuri,
    privacy verso LLM).
-6. **Coerenza Piattaforma ↔ Funzionalità:** segnala conflitti (es. app locale
-   offline con multi-tenant/notifiche push, o app offline senza strategia sync).
+6. **Coerenza Piattaforma ↔ Funzionalità ↔ Notifiche Push / Real-Time:** segnala
+   conflitti (es. app locale offline con multi-tenant/notifiche push, o app
+   offline senza strategia sync). Se sono previste notifiche push o real-time
+   (Sezione 7 / 7.1), verifica la **compatibilità del backend** con il metodo
+   scelto: in particolare, l'opzione **Centrifugo self-hosted multi-app**
+   (Push-to-Invalidate + fallback polling) è proponibile/utilizzabile **solo se
+   il backend è compatibile** (backend server-side capace di emettere JWT scoped
+   per canale e pubblicare via HTTP/gRPC su un hub Centrifugo raggiungibile,
+   non su app frontend-only/statiche, offline o hosting incompatibili).
 7. **Standard DB, Versionamento e Changelog:** conferma (se pertinente) lo
    standard database del template (chiavi primarie intere, `created_at`/
    `updated_at` automatici a livello DB, migrazioni `up`/`down` idempotenti e
@@ -109,8 +116,11 @@ massimo per turno**, nell'ordine:
 2. **Blocco 2 — Utenti, Funzionalità, Flussi e Dati:** ruoli, login/multi-tenant,
    tabella funzionalità con priorità (`MVP`/`Importante`/`Futuro`), 2–3 flussi
    utente chiave, entità dati e file gestiti.
-3. **Blocco 3 — Piattaforma, Stack, Deploy, Configurazioni, Budget, Sicurezza e Changelog:** tipo app,
-   preferenze stack/hosting/budget, **sistema di deploy e rilascio** (Sezione 9.1:
+3. **Blocco 3 — Piattaforma, Stack, Notifiche/Real-Time, Deploy, Configurazioni, Budget, Sicurezza e Changelog:** tipo app,
+   preferenze stack/hosting/budget, **metodo notifiche push / real-time** se
+   richieste (Sezione 7.1: `proponi tu`, **Centrifugo self-hosted multi-app**
+   *solo con backend compatibile*, WebSocket/SSE nativi, polling HTTP, Web Push
+   VAPID / FCM-APNs o servizio cloud gestito), **sistema di deploy e rilascio** (Sezione 9.1:
    `proponi tu` o scelta tra pacchetto `dist/` auto-installante, Docker+CI/CD, PaaS,
    solo locale), **gestione configurazioni** (Sezione 9.2: `proponi tu`, cartella
    `config/` nel BE con template non distruttivo, `.env`, multi-ambiente, Secret

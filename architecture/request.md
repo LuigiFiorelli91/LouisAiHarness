@@ -194,6 +194,24 @@ Esistono già fogli Excel, vecchi database o sistemi da cui importare dati inizi
   - [ ] No, è sufficiente il normale caricamento delle pagine
   - [ ] Proponi tu
 
+### 7.1 Metodo di gestione notifiche push / real-time `[FACOLTATIVO]`
+
+> *Compila solo se hai selezionato notifiche push/in-app real-time o aggiornamenti in tempo reale sopra, oppure seleziona **"Proponi tu"** per far scegliere all'AI la strategia più adatta al tuo backend, hosting e budget.*
+
+- **Come vuoi gestire l'invio delle notifiche push / aggiornamenti real-time?**
+  - [ ] **Hub Real-Time Push self-hosted con Centrifugo condiviso multi-app (WebSocket/SSE + Push-to-Invalidate + fallback polling HTTP)** *(utilizzabile **solo quando il backend è compatibile**)*
+    - *Come funziona:* singolo binario Go self-hosted su loopback (`127.0.0.1:8000`, leggero ~25–40 MB RAM, zero Docker obbligatorio) condivisibile tra più applicativi sullo stesso server/VPS, isolati tramite **namespace dedicati** e **JWT HS256 scoped per canale** emessi dal backend, esposto via reverse proxy condiviso (es. `/realtime/`).
+    - *Sicurezza e resilienza:* adotta il pattern **Push-to-Invalidate** (il backend pubblica in best-effort solo micro-segnali leggeri senza dati sensibili/PII; il client ricarica lo stato dalle API protette) con **fallback automatico al polling HTTP** se l'hub è disabilitato o irraggiungibile. Se abbinato a deploy `dist/`, l'installer verifica se Centrifugo è già presente sul server (lasciandolo inalterato per non disturbare altri applicativi; se assente lo installa con verifica checksum SHA256, senza mai modificare `/etc/nginx/*` automaticamente).
+    - *Vincolo di compatibilità backend (obbligatorio):* **utilizzabile solo se il backend è compatibile**, ossia è presente un backend server-side in grado di firmare JWT per canale e chiamare l'API HTTP/gRPC di Centrifugo con `api_key` lato server (es. PHP/PHP-FPM, Node.js, Python, Go, Java, .NET su VPS/server o container con hub raggiungibile). **Non applicabile** ad app frontend-only/statiche senza backend, app locali offline o hosting condivisi/serverless che non supportano un backend compatibile o un hub Centrifugo raggiungibile.
+  - [ ] **WebSocket / SSE nativi integrati nel backend applicativo** (es. Socket.IO, FastAPI/Django Channels, Go/Node WS, SSE) — consigliato solo se il backend usa un runtime persistente/asincrono compatibile e non serve un hub condiviso multi-app.
+  - [ ] **Polling HTTP periodico (short/long polling)** — massima compatibilità con qualsiasi backend (inclusi PHP-FPM e serverless) quando latenze di pochi secondi sono accettabili.
+  - [ ] **Web Push API (VAPID / Service Worker) e/o Push Mobile native (FCM / APNs)** — per notifiche di sistema a browser/app chiusa su PWA o app mobile native.
+  - [ ] **Servizio Real-Time / Push gestito cloud (PaaS)** (es. Pusher, Ably, Supabase Realtime, OneSignal, Firebase Cloud Messaging) — zero gestione infrastrutturale sul server.
+  - [ ] **Altro / personalizzato:** [...]
+  - [ ] **Proponi tu** *(l'AI proporrà il metodo più coerente con compatibilità del backend, infrastruttura, budget e latenza richiesta)*
+- **Note o vincoli su notifiche push / real-time (es. eventuale Centrifugo già attivo sul VPS, namespace desiderato, latenza target):**
+  [...]
+
 ---
 
 ## 8. Integrazioni esterne e funzionalità AI `[CONSIGLIATO]`
