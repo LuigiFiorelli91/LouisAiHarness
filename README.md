@@ -2,7 +2,7 @@
 
 **LouisAiHarness** è un **AI Harness generico, auto-contenuto e verificabile**, progettato per trasformare qualsiasi agente AI di coding (Claude Code, Codex, Cursor, Windsurf, GitHub Copilot, Antigravity, Gemini CLI, OpenCode, ecc.) da semplice generatore di codice in un **team ingegneristico disciplinato**.
 
-L'idea è semplicissima: **copi e incolli solo 2 cartelle (`harness/` e `architecture/`)** in un repository vuoto (o già esistente), descrivi la tua idea in `architecture/request.md`, la rifinisci con l'assistente guidato `harness/check-request.md` e lanci `harness/start.md` per progettare, costruire, verificare e far evolvere la tua applicazione in modo ordinato e ripetibile.
+L'idea è semplicissima: **copi e incolli il contenuto della cartella [`template/`](./template/)** (le 2 cartelle `harness/` e `architecture/`) nella root di un repository vuoto (o già esistente), descrivi la tua idea in `architecture/request.md`, la rifinisci con l'assistente guidato `harness/check-request.md` e lanci `harness/start.md` per progettare, costruire, verificare e far evolvere la tua applicazione in modo ordinato e ripetibile.
 
 > **In breve, cosa ti offre:**
 > - **Separazione netta (`harness/` 100% stateless vs `architecture/` stato del progetto):** `harness/` è puro motore AI riusabile — puoi aggiornarlo o sostituirlo in blocco in qualsiasi momento senza toccare nulla del tuo progetto. `architecture/` contiene tutto lo stato e la documentazione applicativa, mentre il codice dell'app nasce pulito nella root.
@@ -29,8 +29,8 @@ L'idea è semplicissima: **copi e incolli solo 2 cartelle (`harness/` e `archite
 
 ## Guida Rapida (Quick Start in 4 Passi)
 
-### Passo 1 — Copia e incolla **solo 2 cartelle (`harness/` e `architecture/`)** nel tuo repository
-Crea un nuovo repository vuoto (oppure aprine uno già esistente) e incollaci dentro le cartelle [`harness/`](./harness/) e [`architecture/`](./architecture/):
+### Passo 1 — Copia e incolla il contenuto di [`template/`](./template/) (`harness/` e `architecture/`) nel tuo repository
+Crea un nuovo repository vuoto (oppure aprine uno già esistente) e incollaci nella root tutto il contenuto della cartella [`template/`](./template/), ovvero le 2 cartelle [`template/harness/`](./template/harness/) e [`template/architecture/`](./template/architecture/):
 
 ```text
 mio-nuovo-progetto/
@@ -67,10 +67,10 @@ mio-nuovo-progetto/
 > Non serve copiare altro nella root: al primo avvio, `harness/start.md` installa automaticamente nella root del tuo progetto `AGENTS.md`, `CLAUDE.md` e `.github/copilot-instructions.md` prendendoli da `harness/templates/`.
 
 ### Passo 2 — Modifica `architecture/request.md` *(anche in bozza)*
-Apri [`architecture/request.md`](./architecture/request.md) e descrivi cosa vuoi costruire:
+Apri [`architecture/request.md`](./template/architecture/request.md) e descrivi cosa vuoi costruire:
 - Compila almeno le sezioni **`[OBBLIGATORIO]`** (1–6) e scegli il **Profilo Harness** (`LITE`, `STANDARD` o `FULL`).
 - Non serve scrivere in linguaggio tecnico: su qualsiasi scelta tecnica o dubbio scrivi semplicemente **`proponi tu`**.
-- Se hai schizzi, wireframe o screenshot (anche in bianco e nero), mettili in [`architecture/mockup/`](./architecture/mockup/mockup.md): l'AI li userà per scrivere architettura e design ottimizzandoli per UX, responsive e accessibilità. Se non ne inserisci, **anche l'AI può proporre mockup lì dentro** prima dello sviluppo.
+- Se hai schizzi, wireframe o screenshot (anche in bianco e nero), mettili in [`architecture/mockup/`](./template/architecture/mockup/mockup.md): l'AI li userà per scrivere architettura e design ottimizzandoli per UX, responsive e accessibilità. Se non ne inserisci, **anche l'AI può proporre mockup lì dentro** prima dello sviluppo.
 - Se preferisci farti intervistare **da zero**, puoi anche saltare la compilazione manuale e passare direttamente al Passo 3.
 
 ### Passo 3 — Lancia `harness/check-request.md` *(Check e compilazione guidata)*
@@ -101,13 +101,13 @@ Cosa succede da qui in poi:
 
 ### E nelle sessioni successive (Ulteriori Sviluppi e Manutenzione)?
 L'harness funziona in modo continuo **sia per lo sviluppo iniziale sia per ogni modifica successiva**:
-- **Riprendere una milestone in corso:** rilancia `Leggi harness/start.md e continua dalla milestone corrente` (o [`03-resume-development.md`](./harness/prompts/03-resume-development.md)).
+- **Riprendere una milestone in corso:** rilancia `Leggi harness/start.md e continua dalla milestone corrente` (o [`03-resume-development.md`](./template/harness/prompts/03-resume-development.md)).
 - **Chiedere nuove feature, modifiche o fix (Triage Autonomo):** l'AI decide **autonomamente** come procedere (`harness/start.md` Sezione 10.0):
-  - **Modifica piccola (`SMALL`):** singolo modulo, nessun cambio DB/API breaking/sicurezza/infra → la **esegue direttamente** (con test, bump versione/changelog e 1 riga nello storico [`architecture/changes/HISTORY.md`](./architecture/changes/HISTORY.md)).
-  - **Modifica complessa (`COMPLEX`):** DB/migrazioni, nuovi endpoint/contratti, sicurezza, multi-modulo o nuove feature → **salva prima un piano persistito** in `architecture/changes/CR-XXX-<slug>.md` (o `BUG-XXX-<slug>.md`), chiede conferma, aggiorna i file impattati in `architecture/`, implementa e registra il link nello storico [`architecture/changes/HISTORY.md`](./architecture/changes/HISTORY.md) (senza mai eliminare i piani completati).
-- **Far controllare una milestone a un verificatore indipendente:** apri una **nuova chat pulita** e usa [`harness/prompts/04-milestone-review.md`](./harness/prompts/04-milestone-review.md).
-- **Eseguire un audit di sicurezza completo sul repository in qualsiasi momento:** lancia [`harness/security-audit.md`](./harness/security-audit.md) (scegliendo controllo `VELOCE`, `MEDIO` o `COMPLETO`, oppure usa [`harness/prompts/08-security-audit.md`](./harness/prompts/08-security-audit.md)).
-- **Applicare l'harness a un progetto già esistente (Brownfield):** usa [`harness/prompts/00-brownfield-discovery.md`](./harness/prompts/00-brownfield-discovery.md).
+  - **Modifica piccola (`SMALL`):** singolo modulo, nessun cambio DB/API breaking/sicurezza/infra → la **esegue direttamente** (con test, bump versione/changelog e 1 riga nello storico [`architecture/changes/HISTORY.md`](./template/architecture/changes/HISTORY.md)).
+  - **Modifica complessa (`COMPLEX`):** DB/migrazioni, nuovi endpoint/contratti, sicurezza, multi-modulo o nuove feature → **salva prima un piano persistito** in `architecture/changes/CR-XXX-<slug>.md` (o `BUG-XXX-<slug>.md`), chiede conferma, aggiorna i file impattati in `architecture/`, implementa e registra il link nello storico [`architecture/changes/HISTORY.md`](./template/architecture/changes/HISTORY.md) (senza mai eliminare i piani completati).
+- **Far controllare una milestone a un verificatore indipendente:** apri una **nuova chat pulita** e usa [`harness/prompts/04-milestone-review.md`](./template/harness/prompts/04-milestone-review.md).
+- **Eseguire un audit di sicurezza completo sul repository in qualsiasi momento:** lancia [`harness/security-audit.md`](./template/harness/security-audit.md) (scegliendo controllo `VELOCE`, `MEDIO` o `COMPLETO`, oppure usa [`harness/prompts/08-security-audit.md`](./template/harness/prompts/08-security-audit.md)).
+- **Applicare l'harness a un progetto già esistente (Brownfield):** usa [`harness/prompts/00-brownfield-discovery.md`](./template/harness/prompts/00-brownfield-discovery.md).
 
 ---
 
@@ -128,7 +128,7 @@ Quando si sviluppa software con agenti AI senza struttura (*vibe coding*), compa
 
 ## Cosa Fa e Come Funziona
 
-L'harness governa l'intero ciclo di vita del software in **4 fasi** coordinate da [`harness/start.md`](./harness/start.md):
+L'harness governa l'intero ciclo di vita del software in **4 fasi** coordinate da [`harness/start.md`](./template/harness/start.md):
 
 ```text
 [PREPARAZIONE]
@@ -190,7 +190,7 @@ Per adattarsi sia a uno script da 300 righe sia a un SaaS enterprise senza buroc
 ## Meccanismi di Qualità, Sicurezza e Guardrail
 
 ### 1. Confini di Autonomia (*Human-in-the-Loop*)
-Definiti in [`harness/start.md`](./harness/start.md) (Sezione 9.4):
+Definiti in [`harness/start.md`](./template/harness/start.md) (Sezione 9.4):
 - **Autonomo:** scrivere codice e test della milestone corrente, eseguire lint/typecheck/test/build/migrazioni locali, aggiornare versione, changelog e `architecture/state/*`.
 - **Conferma preventiva obbligatoria:** aggiungere librerie fuori specifica, cambiare architettura/contratti API/schema DB, modificare migrazioni già rilasciate, comandi distruttivi (`DROP`, `reset --hard`, `push --force`), segreti/DNS/deploy in produzione, refactoring fuori perimetro.
 
@@ -209,7 +209,7 @@ Definiti in [`harness/start.md`](./harness/start.md) (Sezione 9.4):
 
 ## Validazione Meccanica Deterministica
 
-Lo script [`harness/scripts/validate_harness.py`](./harness/scripts/validate_harness.py) utilizza solo la libreria standard Python 3.8+ (**zero dipendenze da installare**) e verifica oggettivamente:
+Lo script [`harness/scripts/validate_harness.py`](./template/harness/scripts/validate_harness.py) utilizza solo la libreria standard Python 3.8+ (**zero dipendenze da installare**) e verifica oggettivamente:
 - completezza delle sezioni `[OBBLIGATORIO]` di `architecture/request.md` (ignorando sottosezioni `[CONSIGLIATO]`/`[FACOLTATIVO]` e checkbox non selezionate);
 - esistenza di tutti i 10 file in `architecture/`, validità dell'intestazione `Stato:` (`BOZZA` / `APPROVATO` / `NON APPLICABILE`) e assenza di segnaposto residui (`[...]`, `[da compilare]`, `[es. ...]`, `[YYYY-MM-DD]`);
 - tracciabilità incrociata: ogni requisito `MVP` (`FR-XXX`) di `functional-spec.md` deve essere assegnato in `implementation-plan.md` e tracciato in `architecture/state/features.json`; ogni `ADR-XXX` citato deve esistere nel registro ADR;
@@ -231,67 +231,69 @@ python harness/scripts/validate_harness.py --mode all --require-approved
 # 4. Output JSON strutturato (ideale per agenti AI e automazioni)
 python harness/scripts/validate_harness.py --mode all --json
 
-# 5. Testa subito il validatore sul Golden Example incluso nel repo
-python harness/scripts/validate_harness.py --root examples/task-tracker-lite --mode all --require-approved --strict-warnings
+# 5. Testa subito il validatore sul Golden Example incluso in questo repo
+python template/harness/scripts/validate_harness.py --root examples/task-tracker-lite --mode all --require-approved --strict-warnings
 ```
 
 ---
 
 ## Anatomia Completa del Repository
 
-### A. File nella root di questo repository generico
+### A. File nella root di questo repository
 
 | Percorso | Ruolo | Va copiato nel nuovo repo? |
 |---|---|---|
-| [`harness/`](./harness/) | **Motore AI 100% stateless** (`check-request.md`, `start.md`, `protocols/`, `prompts/`, `templates/`, `scripts/`) — sostituibile in blocco | **Sì (Cartella 1 di 2)** |
-| [`architecture/`](./architecture/) | **Workspace persistente del progetto**: `request.md`, 10 documenti SSOT, `mockup/`, `changes/` e `state/` | **Sì (Cartella 2 di 2)** |
+| [`template/`](./template/) | **Pacchetto pronto da copiare** nel progetto target: contiene [`harness/`](./template/harness/) (motore AI 100% stateless) e [`architecture/`](./template/architecture/) (workspace persistente del progetto) | **Sì (copia il contenuto di `template/` nella root del nuovo repo)** |
 | [`examples/task-tracker-lite/`](./examples/task-tracker-lite/README.md) | Golden Example compilato (Profilo `LITE`) + fixture di test | No (solo riferimento) |
-| [`AGENTS.md`](./AGENTS.md), [`CLAUDE.md`](./CLAUDE.md), [`.github/copilot-instructions.md`](./.github/copilot-instructions.md) | Entrypoint multi-agente (se usi questo repo come GitHub Template) | Opzionale (`start.md` li copia in automatico da `harness/templates/`) |
-| [`README.md`](./README.md), [`LICENSE`](./LICENSE) | Documentazione del repo generico e licenza MIT | No |
+| [`README.md`](./README.md), [`LICENSE`](./LICENSE) | Documentazione di questo repository e licenza MIT | No |
 
-### B. Motore AI Stateless (`harness/`)
+> Gli entrypoint multi-agente (`AGENTS.md`, `CLAUDE.md`, `.github/copilot-instructions.md`) si trovano in [`template/harness/templates/`](./template/harness/templates/) e vengono copiati automaticamente nella root del tuo nuovo progetto al primo avvio di `harness/start.md`.
+
+### B. Motore AI Stateless (`template/harness/`)
 
 | Percorso | Scopo |
 |---|---|
-| [`harness/check-request.md`](./harness/check-request.md) | Playbook AI interattivo per compilare, rifinire e validare `architecture/request.md` |
-| [`harness/start.md`](./harness/start.md) | Playbook master SSOT (Fasi 0, 1, 2, 3, Context Map, Triage Autonomo, Autonomia, Guardrail) |
-| [`harness/protocols/review-protocol.md`](./harness/protocols/review-protocol.md) | Protocollo QA / Review indipendente in sola lettura (`PASS` / `CHANGES REQUESTED`) |
-| [`harness/protocols/change-request.md`](./harness/protocols/change-request.md) | Regole di triage (`SMALL`/`COMPLEX`) e template piani Fase 3 (`CR-XXX` / `BUG-XXX`) |
-| [`harness/scripts/validate_harness.py`](./harness/scripts/validate_harness.py) | Validatore meccanico deterministico (Python 3 stdlib) |
-| [`harness/templates/`](./harness/templates/) | Entrypoint root pronti (`AGENTS.md`, `CLAUDE.md`, `copilot-instructions.md`) |
+| [`harness/check-request.md`](./template/harness/check-request.md) | Playbook AI interattivo per compilare, rifinire e validare `architecture/request.md` |
+| [`harness/security-audit.md`](./template/harness/security-audit.md) | Audit di sicurezza on-demand (`VELOCE` / `MEDIO` / `COMPLETO`), report e piano di remediation |
+| [`harness/start.md`](./template/harness/start.md) | Playbook master SSOT (Fasi 0, 1, 2, 3, Context Map, Triage Autonomo, Autonomia, Guardrail) |
+| [`harness/protocols/review-protocol.md`](./template/harness/protocols/review-protocol.md) | Protocollo QA / Review indipendente in sola lettura (`PASS` / `CHANGES REQUESTED`) |
+| [`harness/protocols/change-request.md`](./template/harness/protocols/change-request.md) | Regole di triage (`SMALL`/`COMPLEX`) e template piani Fase 3 (`CR-XXX` / `BUG-XXX`) |
+| [`harness/scripts/validate_harness.py`](./template/harness/scripts/validate_harness.py) | Validatore meccanico deterministico (Python 3 stdlib) |
+| [`harness/templates/`](./template/harness/templates/) | Entrypoint root pronti (`AGENTS.md`, `CLAUDE.md`, `copilot-instructions.md`) |
 
-### C. Workspace di Progetto (`architecture/`)
+### C. Workspace di Progetto (`template/architecture/`)
 
 | Ordine | File / Cartella | Responsabilità esclusiva (SSOT) |
 |---|---|---|
-| Input | [`request.md`](./architecture/request.md) | Input iniziale dell'utente (idea, Profilo Harness, MVP, ruoli, dati, sicurezza, changelog) |
-| 1 | [`functional-spec.md`](./architecture/functional-spec.md) | Perimetro MVP/Out of Scope, glossario, ruoli, user stories (`FR-XXX`) con Given/When/Then, flussi, macchine a stati, regole (`BR-XXX`), NFR |
-| 2 | [`database-schema.md`](./architecture/database-schema.md) | DBMS, diagramma ER, entità (PK intere, `created_at`/`updated_at` automatici DB), multi-tenancy, indici, file storage, migrazioni `up`/`down`, seed |
-| 3 | [`api-spec.md`](./architecture/api-spec.md) | Contratti REST/GraphQL/gRPC/WebSocket/CLI/IPC, payload, paginazione, codici errore, health check, webhook, API esterne |
-| 4 | [`security.md`](./architecture/security.md) | Preset A–D, threat model, classificazione dati, auth, matrice permessi RBAC/ABAC, OWASP Top 10, sicurezza upload/AI, segreti, audit, compliance |
-| 5 | [`architecture-backend.md`](./architecture/architecture-backend.md) | Stack server/core, librerie chiave, moduli e confini, layer, errori, transazioni, resilienza, cache, job, AI/LLM & evals (opz.), test backend |
-| 6 | [`design-spec.md`](./architecture/design-spec.md) | Identità visiva, design tokens, light/dark mode, griglia responsive, catalogo componenti e stati, pattern UX, motion, microcopy, a11y visiva |
-| 7 | [`architecture-frontend.md`](./architecture/architecture-frontend.md) | Stack client (Web/Mobile/Desktop), librerie, mappa schermate e stati UI, routing, state management, design system, form, a11y tecnica, i18n, test client |
-| 8 | [`infrastructure.md`](./architecture/infrastructure.md) | Topologia, ambienti, Docker locale, tabella `.env` (SSOT di `.env.example`), container hardening, cloud/IaC, CI/CD, deploy/rollback, backup/DR, osservabilità, costi |
-| 9 | [`coding-standards.md`](./architecture/coding-standards.md) | Convenzioni, naming, error handling, lint/typecheck, fitness functions, strategia test, Git, versione/changelog, guardrail AI, command contract, DoD |
-| 10 | [`implementation-plan.md`](./architecture/implementation-plan.md) | Registro ADR, assunzioni/rischi/deroghe, scaffolding, roadmap a milestone verificabili (con runtime & review gate), checklist di consegna finale |
-| — | [`mockup/mockup.md`](./architecture/mockup/mockup.md) | Indice opzionale di wireframe/mockup dell'utente o proposti dall'AI (`architecture/mockup/`) |
-| — | [`changes/HISTORY.md`](./architecture/changes/HISTORY.md) | Storico cronologico persistente di tutte le modifiche (`SMALL` dirette e `COMPLEX` con link ai piani `CR-XXX-*.md` / `BUG-XXX-*.md` archiviati in `architecture/changes/`) |
-| — | [`state/progress.md`](./architecture/state/progress.md) | Stato vivo multi-sessione, evidenze ultima verifica e handoff (*Next Action*) |
-| — | [`state/features.json`](./architecture/state/features.json) | Registro macchina-leggibile dei requisiti `FR-XXX`/`BR-XXX` e delle evidenze di test |
-| — | [`state/lessons-learned.md`](./architecture/state/lessons-learned.md) | Memoria evolutiva di errori risolti, quirk di librerie e correzioni ricevute |
+| Input | [`request.md`](./template/architecture/request.md) | Input iniziale dell'utente (idea, Profilo Harness, MVP, ruoli, dati, sicurezza, changelog) |
+| 1 | [`functional-spec.md`](./template/architecture/functional-spec.md) | Perimetro MVP/Out of Scope, glossario, ruoli, user stories (`FR-XXX`) con Given/When/Then, flussi, macchine a stati, regole (`BR-XXX`), NFR |
+| 2 | [`database-schema.md`](./template/architecture/database-schema.md) | DBMS, diagramma ER, entità (PK intere, `created_at`/`updated_at` automatici DB), multi-tenancy, indici, file storage, migrazioni `up`/`down`, seed |
+| 3 | [`api-spec.md`](./template/architecture/api-spec.md) | Contratti REST/GraphQL/gRPC/WebSocket/CLI/IPC, payload, paginazione, codici errore, health check, webhook, API esterne |
+| 4 | [`security.md`](./template/architecture/security.md) | Preset A–D, threat model, classificazione dati, auth, matrice permessi RBAC/ABAC, OWASP Top 10, sicurezza upload/AI, segreti, audit, compliance |
+| 5 | [`architecture-backend.md`](./template/architecture/architecture-backend.md) | Stack server/core, librerie chiave, moduli e confini, layer, errori, transazioni, resilienza, cache, job, AI/LLM & evals (opz.), test backend |
+| 6 | [`design-spec.md`](./template/architecture/design-spec.md) | Identità visiva, design tokens, light/dark mode, griglia responsive, catalogo componenti e stati, pattern UX, motion, microcopy, a11y visiva |
+| 7 | [`architecture-frontend.md`](./template/architecture/architecture-frontend.md) | Stack client (Web/Mobile/Desktop), librerie, mappa schermate e stati UI, routing, state management, design system, form, a11y tecnica, i18n, test client |
+| 8 | [`infrastructure.md`](./template/architecture/infrastructure.md) | Topologia, ambienti, Docker locale, tabella `.env` (SSOT di `.env.example`), container hardening, cloud/IaC, CI/CD, deploy/rollback, backup/DR, osservabilità, costi |
+| 9 | [`coding-standards.md`](./template/architecture/coding-standards.md) | Convenzioni, naming, error handling, lint/typecheck, fitness functions, strategia test, Git, versione/changelog, guardrail AI, command contract, DoD |
+| 10 | [`implementation-plan.md`](./template/architecture/implementation-plan.md) | Registro ADR, assunzioni/rischi/deroghe, scaffolding, roadmap a milestone verificabili (con runtime & review gate), checklist di consegna finale |
+| — | [`mockup/mockup.md`](./template/architecture/mockup/mockup.md) | Indice opzionale di wireframe/mockup dell'utente o proposti dall'AI (`architecture/mockup/`) |
+| — | [`changes/HISTORY.md`](./template/architecture/changes/HISTORY.md) | Storico cronologico persistente di tutte le modifiche (`SMALL` dirette e `COMPLEX` con link ai piani `CR-XXX-*.md` / `BUG-XXX-*.md` archiviati in `architecture/changes/`) |
+| — | [`state/progress.md`](./template/architecture/state/progress.md) | Stato vivo multi-sessione, evidenze ultima verifica e handoff (*Next Action*) |
+| — | [`state/features.json`](./template/architecture/state/features.json) | Registro macchina-leggibile dei requisiti `FR-XXX`/`BR-XXX` e delle evidenze di test |
+| — | [`state/lessons-learned.md`](./template/architecture/state/lessons-learned.md) | Memoria evolutiva di errori risolti, quirk di librerie e correzioni ricevute |
 
-### D. Libreria di Prompt Pronti (`harness/prompts/`)
+### D. Libreria di Prompt Pronti (`template/harness/prompts/`)
 
-Indice completo in [`harness/prompts/README.md`](./harness/prompts/README.md):
-- [`00-brownfield-discovery.md`](./harness/prompts/00-brownfield-discovery.md) — Discovery *As-Is* su progetto già esistente
-- [`01-check-request.md`](./harness/prompts/01-check-request.md) — Compilazione e validazione guidata di `architecture/request.md`
-- [`02-start-project.md`](./harness/prompts/02-start-project.md) — Lancio `harness/start.md` (specifiche → approvazione → sviluppo)
-- [`03-resume-development.md`](./harness/prompts/03-resume-development.md) — Ripresa sviluppo in una nuova sessione/milestone
-- [`04-milestone-review.md`](./harness/prompts/04-milestone-review.md) — Review indipendente (*Adversarial QA Gate*)
-- [`05-change-request.md`](./harness/prompts/05-change-request.md) — Nuova Change Request (`CR-XXX`) post-MVP
-- [`06-bugfix.md`](./harness/prompts/06-bugfix.md) — Bugfix strutturato (*regression test first*)
-- [`07-spec-drift-audit.md`](./harness/prompts/07-spec-drift-audit.md) — Audit di riallineamento codice ↔ specifiche
+Indice completo in [`harness/prompts/README.md`](./template/harness/prompts/README.md):
+- [`00-brownfield-discovery.md`](./template/harness/prompts/00-brownfield-discovery.md) — Discovery *As-Is* su progetto già esistente
+- [`01-check-request.md`](./template/harness/prompts/01-check-request.md) — Compilazione e validazione guidata di `architecture/request.md`
+- [`02-start-project.md`](./template/harness/prompts/02-start-project.md) — Lancio `harness/start.md` (specifiche → approvazione → sviluppo)
+- [`03-resume-development.md`](./template/harness/prompts/03-resume-development.md) — Ripresa sviluppo in una nuova sessione/milestone
+- [`04-milestone-review.md`](./template/harness/prompts/04-milestone-review.md) — Review indipendente (*Adversarial QA Gate*)
+- [`05-change-request.md`](./template/harness/prompts/05-change-request.md) — Nuova Change Request (`CR-XXX`) post-MVP
+- [`06-bugfix.md`](./template/harness/prompts/06-bugfix.md) — Bugfix strutturato (*regression test first*)
+- [`07-spec-drift-audit.md`](./template/harness/prompts/07-spec-drift-audit.md) — Audit di riallineamento codice ↔ specifiche
+- [`08-security-audit.md`](./template/harness/prompts/08-security-audit.md) — Audit di sicurezza on-demand (`VELOCE` / `MEDIO` / `COMPLETO`)
 
 ---
 
@@ -306,7 +308,7 @@ In [`examples/task-tracker-lite/`](./examples/task-tracker-lite/README.md) trovi
 Puoi verificarlo subito eseguendo:
 
 ```bash
-python harness/scripts/validate_harness.py --root examples/task-tracker-lite --mode all --require-approved --strict-warnings
+python template/harness/scripts/validate_harness.py --root examples/task-tracker-lite --mode all --require-approved --strict-warnings
 ```
 
 ---
@@ -318,7 +320,7 @@ python harness/scripts/validate_harness.py --root examples/task-tracker-lite --m
 - **Devo compilare 10 documenti lunghissimi anche per un tool piccolo?**
   No: seleziona il **Profilo `LITE`** in `architecture/request.md`. L'AI compilerà solo 3 documenti snelli (più DB/API/Infra solo se realmente presenti) e marcherà il resto `NON APPLICABILE — Profilo Lite`.
 - **Posso usarlo su un repository che ha già codice?**
-  Sì: incolla la cartella `harness/` nel repo esistente e avvia il prompt [`00-brownfield-discovery.md`](./harness/prompts/00-brownfield-discovery.md) per mappare prima lo stato attuale (*As-Is*) senza toccare il codice in produzione.
+  Sì: copia il contenuto di `template/` (o almeno `template/harness/` e `template/architecture/`) nel repo esistente e avvia il prompt [`00-brownfield-discovery.md`](./template/harness/prompts/00-brownfield-discovery.md) per mappare prima lo stato attuale (*As-Is*) senza toccare il codice in produzione.
 - **Serve installare dipendenze per usare `validate_harness.py`?**
   No: richiede solo Python 3.8+ (solo libreria standard, nessun `pip install`). Se lavori in un ambiente privo di Python, le stesse regole restano comunque eseguibili tramite le checklist di `harness/start.md`.
 - **Cosa succede se il progetto evolve dopo la v1?**

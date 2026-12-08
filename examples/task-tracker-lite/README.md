@@ -9,5 +9,5 @@ Serve a due scopi:
 2. **Fixture di test reale** per verificare il validatore meccanico:
 
 ```bash
-python harness/scripts/validate_harness.py --root examples/task-tracker-lite --mode all --require-approved --strict-warnings
+python template/harness/scripts/validate_harness.py --root examples/task-tracker-lite --mode all --require-approved --strict-warnings
 ```
