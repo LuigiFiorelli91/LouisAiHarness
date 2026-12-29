@@ -16,9 +16,22 @@
 
 Appena l'utente invoca `harness/start.md`, esegui **sempre** questi 2 passi preliminari:
 
-1. **Installazione automatica entrypoint multi-agente (se assenti nella root del repo):**
-   - Controlla se nella root del repository esistono `AGENTS.md`, `CLAUDE.md` e `.github/copilot-instructions.md`.
-   - Se mancano (es. l'utente ha appena incollato `harness/` e `architecture/` in un repo vuoto), **copiali automaticamente** da `harness/templates/` (`AGENTS.md`, `CLAUDE.md`, `copilot-instructions.md` → `.github/copilot-instructions.md`) così da questo momento qualsiasi agente AI si aggancia automaticamente all'harness.
+1. **Installazione automatica entrypoint multi-agente e multi-modello (se assenti nella root del repo):**
+   - Esegui lo script deterministico idempotente (zero dipendenze):
+     ```bash
+     python harness/scripts/setup_agents.py
+     ```
+   - Lo script verifica e copia nella root del repository solo gli entrypoint mancanti da `harness/templates/` (senza sovrascrivere eventuali personalizzazioni esistenti):
+     - `AGENTS.md` (standard universale: OpenAI Codex / ChatGPT, OpenCode, Antigravity, GitHub Copilot, Cursor, Windsurf, Cline, Roo Code, Aider, Zed, ecc.)
+     - `CLAUDE.md` (Anthropic Claude Code, Claude Desktop / Agent SDK)
+     - `GEMINI.md` (Google Antigravity, Gemini CLI, Gemini Code Assist)
+     - `.github/copilot-instructions.md` (GitHub Copilot IDE, CLI e Coding Agent)
+     - `.cursor/rules/harness.mdc` (Cursor — `alwaysApply: true`)
+     - `.windsurf/rules/harness.md` (Windsurf — `trigger: always_on`)
+     - `.clinerules/harness.md` (Cline — multi-modello: DeepSeek, Gemini, Claude, GPT, modelli locali/OpenRouter)
+     - `.roo/rules/harness.md` (Roo Code — multi-modello: DeepSeek, Gemini, Claude, GPT, modelli locali/OpenRouter)
+   - *(Se Python non è disponibile nell'ambiente corrente, copia manualmente i file mancanti da `harness/templates/` secondo la stessa mappatura.)*
+   - In questo modo qualsiasi agente o modello AI (**Gemini, ChatGPT/GPT, Claude, DeepSeek, Qwen, Llama, ecc.**) si aggancia automaticamente all'harness ad ogni nuova sessione senza che l'utente debba ripetere *"leggi AGENTS.md"*.
 2. **Rilevamento automatico della fase corrente (sviluppo iniziale E ulteriori sviluppi):**
    - Leggi [`architecture/state/progress.md`](../architecture/state/progress.md), [`architecture/changes/HISTORY.md`](../architecture/changes/HISTORY.md) e controlla lo stato dei file in `architecture/`.
    - **Se l'utente chiede una nuova modifica / feature / fix su un progetto già avviato (anche durante o dopo Fase 2):** applica **autonomamente il Triage (`SMALL` vs `COMPLEX`)** della **Sezione 10.0** prima di scrivere codice:
@@ -152,7 +165,7 @@ Principi non negoziabili:
 ────────────────────────────────────────────────────────────────────────────────
 
 [FASE 1 — SPECIFICA E PROGETTAZIONE (via `harness/start.md`)]
-1. Auto-bootstrap entrypoint root (`AGENTS.md`, `CLAUDE.md`, `.github/copilot-instructions.md`)
+1. Auto-bootstrap entrypoint multi-agente (`python harness/scripts/setup_agents.py`: `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, Copilot, Cursor, Windsurf, Cline, Roo)
 2. Valida `architecture/request.md` (`validate_harness.py --mode request`)
    ├── Non valido -> STOP: avvia `harness/check-request.md`
    └── Valido -> Intervista residua (solo se ci sono dubbi bloccanti) + Challenge & Defer
@@ -276,8 +289,9 @@ Assicurati che siano confermati (in `request.md` o in intervista):
 | `harness/protocols/review-protocol.md` | Protocollo QA / Review indipendente (*Adversarial Evaluator*) |
 | `harness/protocols/change-request.md` | Regole di triage (`SMALL`/`COMPLEX`) e template piani Fase 3 salvati in `architecture/changes/` |
 | `architecture/changes/HISTORY.md` | Storico cronologico persistente di tutte le modifiche (`SMALL` e `COMPLEX`) e link ai piani |
+| `harness/scripts/setup_agents.py` | Installer/verificatore automatico degli entrypoint multi-agente (`AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, Copilot, Cursor, Windsurf, Cline, Roo) |
 | `harness/scripts/validate_harness.py` | Validatore automatico deterministico (Python 3 stdlib) |
-| `harness/templates/` | Entrypoint root pronti (`AGENTS.md`, `CLAUDE.md`, `copilot-instructions.md`) |
+| `harness/templates/` | Sorgente stateless di tutti gli entrypoint multi-agente per l'aggancio automatico |
 | `harness/prompts/` | Libreria di prompt copia-incolla per ogni fase/ruolo |
 
 ---

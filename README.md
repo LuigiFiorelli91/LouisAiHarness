@@ -1,8 +1,8 @@
 # LouisAiHarness — AI Harness Universale per Sviluppo Software con Agenti AI
 
-**LouisAiHarness** è un **AI Harness generico, auto-contenuto e verificabile**, progettato per trasformare qualsiasi agente AI di coding (Claude Code, Codex, Cursor, Windsurf, GitHub Copilot, Antigravity, Gemini CLI, OpenCode, ecc.) da semplice generatore di codice in un **team ingegneristico disciplinato**.
+**LouisAiHarness** è un **AI Harness generico, multimodello, auto-contenuto e verificabile**, progettato per trasformare qualsiasi agente AI di coding (**Google Antigravity, Anthropic Claude Code, OpenAI Codex / ChatGPT, GitHub Copilot, OpenCode, Gemini CLI, Cursor, Windsurf, Cline, Roo Code**, ecc.) e qualsiasi famiglia di modelli (**Gemini, ChatGPT/GPT, Claude, DeepSeek, Qwen, Llama, ecc.**) da semplice generatore di codice in un **team ingegneristico disciplinato**.
 
-L'idea è semplicissima: **copi e incolli il contenuto della cartella [`template/`](./template/)** (le 2 cartelle `harness/` e `architecture/`) nella root di un repository vuoto (o già esistente), descrivi la tua idea in `architecture/request.md`, la rifinisci con l'assistente guidato `harness/check-request.md` e lanci `harness/start.md` per progettare, costruire, verificare e far evolvere la tua applicazione in modo ordinato e ripetibile.
+L'idea è semplicissima: **copi e incolli il contenuto della cartella [`template/`](./template/)** nella root di un repository vuoto (o già esistente). Gli **entrypoint multi-agente sono già inclusi nella root di `template/`** (e installabili/verificabili automaticamente anche via `harness/scripts/setup_agents.py`), quindi il tuo agente AI si **aggancia automaticamente fin dal primo messaggio** senza dover ripetere *"leggi AGENTS.md"* ogni volta. Poi descrivi la tua idea in `architecture/request.md`, la rifinisci con `harness/check-request.md` e lanci `harness/start.md` per progettare, costruire, verificare e far evolvere la tua applicazione in modo ordinato e ripetibile.
 
 > **In breve, cosa ti offre:**
 > - **Separazione netta (`harness/` 100% stateless vs `architecture/` stato del progetto):** `harness/` è puro motore AI riusabile — puoi aggiornarlo o sostituirlo in blocco in qualsiasi momento senza toccare nulla del tuo progetto. `architecture/` contiene tutto lo stato e la documentazione applicativa, mentre il codice dell'app nasce pulito nella root.
@@ -29,22 +29,30 @@ L'idea è semplicissima: **copi e incolli il contenuto della cartella [`template
 
 ## Guida Rapida (Quick Start in 4 Passi)
 
-### Passo 1 — Copia e incolla il contenuto di [`template/`](./template/) (`harness/` e `architecture/`) nel tuo repository
-Crea un nuovo repository vuoto (oppure aprine uno già esistente) e incollaci nella root tutto il contenuto della cartella [`template/`](./template/), ovvero le 2 cartelle [`template/harness/`](./template/harness/) e [`template/architecture/`](./template/architecture/):
+### Passo 1 — Copia e incolla il contenuto di [`template/`](./template/) nel tuo repository
+Crea un nuovo repository vuoto (oppure aprine uno già esistente) e incollaci nella root tutto il contenuto della cartella [`template/`](./template/) (le 2 cartelle [`harness/`](./template/harness/) e [`architecture/`](./template/architecture/) + gli entrypoint di aggancio automatico per tutti gli strumenti AI):
 
 ```text
 mio-nuovo-progetto/
-├── harness/                  <-- Cartella 1: motore AI 100% STATELESS (aggiornabile in blocco!)
-│   ├── check-request.md      <-- 2) Assistente AI per compilare e validare architecture/request.md
-│   ├── security-audit.md     <-- Audit di sicurezza on-demand (Veloce / Medio / Completo) + remediation
-│   ├── start.md              <-- 3) Avvia progettazione, bootstrap e sviluppo
-│   ├── protocols/            <-- Review indipendente e Triage/Change Request
-│   ├── prompts/              <-- Prompt pronti copia-incolla per ogni fase
-│   ├── templates/            <-- AGENTS.md, CLAUDE.md, copilot-instructions.md
-│   └── scripts/              <-- Validatore automatico (validate_harness.py)
-└── architecture/             <-- Cartella 2: workspace persistente del progetto (stato + architettura)
-    ├── request.md            <-- 1) Qui descrivi la tua idea
-    ├── functional-spec.md    <-- I 10 documenti SSOT (compilati dall'AI)
+├── AGENTS.md                         <-- Auto-hook universale (Codex/ChatGPT, OpenCode, Antigravity, Copilot, Cursor, Windsurf, Cline, Roo, Aider)
+├── CLAUDE.md                         <-- Auto-hook Anthropic (Claude Code, Claude Desktop / Agent SDK)
+├── GEMINI.md                         <-- Auto-hook Google (Antigravity, Gemini CLI, Gemini Code Assist)
+├── .github/copilot-instructions.md   <-- Auto-hook GitHub Copilot (VS Code, JetBrains, CLI, GitHub.com)
+├── .cursor/rules/harness.mdc         <-- Auto-hook Cursor (alwaysApply: true)
+├── .windsurf/rules/harness.md        <-- Auto-hook Windsurf (trigger: always_on)
+├── .clinerules/harness.md            <-- Auto-hook Cline (DeepSeek, Gemini, Claude, GPT, OpenRouter, Ollama)
+├── .roo/rules/harness.md             <-- Auto-hook Roo Code (DeepSeek, Gemini, Claude, GPT, OpenRouter, Ollama)
+├── harness/                          <-- Motore AI 100% STATELESS (aggiornabile in blocco!)
+│   ├── check-request.md              <-- 2) Assistente AI per compilare e validare architecture/request.md
+│   ├── security-audit.md             <-- Audit di sicurezza on-demand (Veloce / Medio / Completo) + remediation
+│   ├── start.md                      <-- 3) Avvia progettazione, bootstrap e sviluppo
+│   ├── protocols/                    <-- Review indipendente e Triage/Change Request
+│   ├── prompts/                      <-- Prompt pronti copia-incolla per ogni fase
+│   ├── templates/                    <-- Sorgente SSOT di tutti gli entrypoint multi-agente
+│   └── scripts/                      <-- setup_agents.py + validate_harness.py
+└── architecture/                     <-- Workspace persistente del progetto (stato + architettura)
+    ├── request.md                    <-- 1) Qui descrivi la tua idea
+    ├── functional-spec.md            <-- I 10 documenti SSOT (compilati dall'AI)
     ├── database-schema.md
     ├── api-spec.md
     ├── security.md
@@ -54,17 +62,30 @@ mio-nuovo-progetto/
     ├── infrastructure.md
     ├── coding-standards.md
     ├── implementation-plan.md
-    ├── mockup/               <-- Mockup utente (o proposte AI) per design e architettura
+    ├── mockup/                       <-- Mockup utente (o proposte AI) per design e architettura
     │   └── mockup.md
-    ├── changes/              <-- Storico (HISTORY.md) + piani persistenti CR-XXX / BUG-XXX
+    ├── changes/                      <-- Storico (HISTORY.md) + piani persistenti CR-XXX / BUG-XXX
     │   └── HISTORY.md
-    └── state/                <-- Memoria operativa del progetto (multi-sessione)
+    └── state/                        <-- Memoria operativa del progetto (multi-sessione)
         ├── progress.md
         ├── features.json
         └── lessons-learned.md
 ```
 
-> Non serve copiare altro nella root: al primo avvio, `harness/start.md` installa automaticamente nella root del tuo progetto `AGENTS.md`, `CLAUDE.md` e `.github/copilot-instructions.md` prendendoli da `harness/templates/`.
+> **Aggancio 100% automatico (zero "leggi AGENTS.md"):** copiando il contenuto di `template/`, tutti gli entrypoint sono già pronti nella root. Se invece copi solo `harness/` e `architecture/` in un repo già esistente, al primo avvio `harness/start.md` esegue `python harness/scripts/setup_agents.py` per installare solo gli entrypoint mancanti senza sovrascrivere eventuali file già personalizzati.
+
+#### Compatibilità Multi-Strumento e Multi-Modello
+
+| Strumento / Agente AI | File agganciato automaticamente | Modelli supportati |
+|---|---|---|
+| **Google Antigravity / Gemini CLI / Gemini Code Assist** | `GEMINI.md` + `AGENTS.md` | Gemini (e modelli configurati in Antigravity) |
+| **Anthropic Claude Code / Claude Desktop / Agent SDK** | `CLAUDE.md` | Claude (Opus, Sonnet, Haiku) |
+| **OpenAI Codex (CLI, IDE, ChatGPT Cloud)** | `AGENTS.md` | ChatGPT / GPT / o-series |
+| **OpenCode** | `AGENTS.md` *(fallback `CLAUDE.md`)* | Gemini, ChatGPT/GPT, Claude, DeepSeek, Qwen, Llama, Ollama |
+| **GitHub Copilot (VS Code, JetBrains, CLI, Web)** | `.github/copilot-instructions.md` + `AGENTS.md` | GPT/ChatGPT, Claude, Gemini, BYOK (DeepSeek, ecc.) |
+| **Cursor** | `.cursor/rules/harness.mdc` + `AGENTS.md` | Claude, GPT/ChatGPT, Gemini, DeepSeek |
+| **Windsurf** | `.windsurf/rules/harness.md` + `AGENTS.md` | Claude, GPT/ChatGPT, Gemini, DeepSeek |
+| **Cline / Roo Code** | `.clinerules/harness.md` / `.roo/rules/harness.md` + `AGENTS.md` | DeepSeek, Gemini, Claude, GPT, OpenRouter, Ollama |
 
 ### Passo 2 — Modifica `architecture/request.md` *(anche in bozza)*
 Apri [`architecture/request.md`](./template/architecture/request.md) e descrivi cosa vuoi costruire:
@@ -95,7 +116,7 @@ Leggi `harness/start.md` e `architecture/request.md` e avvia il progetto.
 ```
 
 Cosa succede da qui in poi:
-1. **Auto-bootstrap:** crea `AGENTS.md`, `CLAUDE.md` e `.github/copilot-instructions.md` nella root del tuo repo (se assenti).
+1. **Auto-bootstrap:** verifica e installa eventuali entrypoint multi-agente mancanti nella root (`python harness/scripts/setup_agents.py`: `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `.github/copilot-instructions.md`, `.cursor/rules/harness.mdc`, `.windsurf/rules/harness.md`, `.clinerules/harness.md`, `.roo/rules/harness.md`).
 2. **Progettazione ordinata (Fase 1):** compila solo i file pertinenti in `architecture/` secondo il Profilo (`LITE`/`STANDARD`/`FULL`), inizializza `architecture/state/features.json` e `architecture/state/progress.md`, esegue `validate_harness.py --mode all` e ti presenta un **Riepilogo Esecutivo** chiaro (stack, decisioni ADR, assunzioni, roadmap milestone).
 3. **Sviluppo incrementale (Fase 2):** appena dai l'OK al riepilogo, l'AI marca le specifiche `APPROVATO` e **costruisce l'applicazione nella root del repository una milestone alla volta**, verificando lint, typecheck, test, migrazioni, build e funzionamento reale a runtime prima di passare alla milestone successiva.
 
@@ -140,7 +161,7 @@ L'harness governa l'intero ciclo di vita del software in **4 fasi** coordinate d
           │
           ▼
 [FASE 1 — SPECIFICA E PROGETTAZIONE (via `harness/start.md`)]
-  Auto-bootstrap entrypoint root (AGENTS.md, CLAUDE.md, Copilot)
+  Auto-bootstrap entrypoint multi-agente (AGENTS.md, CLAUDE.md, GEMINI.md, Copilot, Cursor, Windsurf, Cline, Roo)
   -> Verifica `request.md` -> Compila i 10 file SSOT in `architecture/` (secondo Profilo)
   -> Inizializza `architecture/state/features.json` & `progress.md`
   -> Audit incrociato + `validate_harness.py --mode all` -> Approvazione utente
@@ -247,7 +268,7 @@ python template/harness/scripts/validate_harness.py --root examples/task-tracker
 | [`examples/task-tracker-lite/`](./examples/task-tracker-lite/README.md) | Golden Example compilato (Profilo `LITE`) + fixture di test | No (solo riferimento) |
 | [`README.md`](./README.md), [`LICENSE`](./LICENSE) | Documentazione di questo repository e licenza MIT | No |
 
-> Gli entrypoint multi-agente (`AGENTS.md`, `CLAUDE.md`, `.github/copilot-instructions.md`) si trovano in [`template/harness/templates/`](./template/harness/templates/) e vengono copiati automaticamente nella root del tuo nuovo progetto al primo avvio di `harness/start.md`.
+> Tutti gli entrypoint multi-agente (`AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `.github/copilot-instructions.md`, `.cursor/rules/harness.mdc`, `.windsurf/rules/harness.md`, `.clinerules/harness.md`, `.roo/rules/harness.md`) sono sia pre-installati nella root di [`template/`](./template/) sia mantenuti in [`template/harness/templates/`](./template/harness/templates/) e sincronizzabili in qualsiasi momento con `python harness/scripts/setup_agents.py`.
 
 ### B. Motore AI Stateless (`template/harness/`)
 
@@ -258,8 +279,9 @@ python template/harness/scripts/validate_harness.py --root examples/task-tracker
 | [`harness/start.md`](./template/harness/start.md) | Playbook master SSOT (Fasi 0, 1, 2, 3, Context Map, Triage Autonomo, Autonomia, Guardrail) |
 | [`harness/protocols/review-protocol.md`](./template/harness/protocols/review-protocol.md) | Protocollo QA / Review indipendente in sola lettura (`PASS` / `CHANGES REQUESTED`) |
 | [`harness/protocols/change-request.md`](./template/harness/protocols/change-request.md) | Regole di triage (`SMALL`/`COMPLEX`) e template piani Fase 3 (`CR-XXX` / `BUG-XXX`) |
+| [`harness/scripts/setup_agents.py`](./template/harness/scripts/setup_agents.py) | Installer/verificatore automatico degli entrypoint multi-agente (`--check`, `--force`) |
 | [`harness/scripts/validate_harness.py`](./template/harness/scripts/validate_harness.py) | Validatore meccanico deterministico (Python 3 stdlib) |
-| [`harness/templates/`](./template/harness/templates/) | Entrypoint root pronti (`AGENTS.md`, `CLAUDE.md`, `copilot-instructions.md`) |
+| [`harness/templates/`](./template/harness/templates/) | Sorgente SSOT di tutti gli entrypoint multi-agente (`AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, Copilot, Cursor, Windsurf, Cline, Roo) |
 
 ### C. Workspace di Progetto (`template/architecture/`)
 
@@ -315,8 +337,8 @@ python template/harness/scripts/validate_harness.py --root examples/task-tracker
 
 ## Domande Frequenti (FAQ)
 
-- **Con quali agenti AI funziona?**
-  Con qualsiasi agente capace di leggere/scrivere file ed eseguire comandi: Claude Code, OpenAI Codex, Cursor, Windsurf, GitHub Copilot, Antigravity, Gemini CLI, OpenCode, ecc. Gli entrypoint `AGENTS.md`, `CLAUDE.md` e `.github/copilot-instructions.md` sono installati automaticamente nella root al primo lancio di `start.md`.
+- **Con quali agenti e modelli AI funziona?**
+  Con qualsiasi agente capace di leggere/scrivere file ed eseguire comandi (**Google Antigravity, Anthropic Claude Code, OpenAI Codex / ChatGPT, GitHub Copilot, OpenCode, Gemini CLI, Cursor, Windsurf, Cline, Roo Code**, ecc.) e con qualsiasi famiglia di modelli (**Gemini, ChatGPT/GPT, Claude, DeepSeek, Qwen, Llama**, ecc.). Tutti gli 8 entrypoint di aggancio automatico (`AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `.github/copilot-instructions.md`, `.cursor/rules/harness.mdc`, `.windsurf/rules/harness.md`, `.clinerules/harness.md`, `.roo/rules/harness.md`) sono già pronti in `template/` e installabili/verificabili via `python harness/scripts/setup_agents.py`, così non devi mai ricordare *"leggi AGENTS.md"* ad ogni sessione.
 - **Devo compilare 10 documenti lunghissimi anche per un tool piccolo?**
   No: seleziona il **Profilo `LITE`** in `architecture/request.md`. L'AI compilerà solo 3 documenti snelli (più DB/API/Infra solo se realmente presenti) e marcherà il resto `NON APPLICABILE — Profilo Lite`.
 - **Posso usarlo su un repository che ha già codice?**
