@@ -404,6 +404,28 @@ Seleziona l'opzione più vicina al tuo scenario (o scrivi `proponi tu`):
 - [ ] **Controllo rigoroso sugli upload file** (limite peso, verifica tipo reale file, archivio privato)
 - [ ] **Privacy GDPR integrata:** export dei propri dati e cancellazione/anonimizzazione account su richiesta
 - [ ] **Protezione dati verso AI esterne** *(se l'app usa LLM)*: mascherare/non inviare dati sensibili a modelli di terze parti
+- [ ] **Analisi statica e sicurezza con SonarQube** *(dettagli e modalità in Sezione 12.3.1 qui sotto)*
+
+### 12.3.1 Check di qualità e sicurezza con SonarQube `[FACOLTATIVO]`
+
+> *Compila solo se vuoi abilitare (o valutare) l'analisi statica del codice e di sicurezza con SonarQube, oppure seleziona **"Proponi tu"** per far scegliere all'AI la modalità più adatta a privacy del codice, risorse locali, CI/CD e budget.*
+
+- **Abilitare i check con SonarQube?**
+  - [ ] **Sì — abilita SonarQube** *(seleziona la modalità preferita sotto)*
+  - [ ] **No — non usare SonarQube per ora** *(mantieni gli altri controlli SAST/SCA previsti dal Preset)*
+  - [ ] **Proponi tu** *(in base a stack, Preset di sicurezza, CI/CD e budget)*
+- **Modalità di esecuzione / hosting preferita** *(se abilitato)*:
+  - [ ] **Locale con Docker (SonarQube Community Build self-hosted)** — container dedicato (es. profilo opzionale in `docker-compose.yml` su `127.0.0.1:9000` con volume persistente e `sonar-scanner`). Tutto resta in locale senza inviare codice a servizi esterni; richiede RAM adeguata sulla macchina di sviluppo.
+  - [ ] **Cloud (SonarQube Cloud / SonarCloud)** — servizio SaaS gestito (gratuito per repository pubblici open source, piano a pagamento per repo privati), integrato in CI/CD tramite `SONAR_TOKEN` salvato nei secret della pipeline.
+  - [ ] **Server self-hosted aziendale / on-premise già esistente** — istanza SonarQube già gestita su server dedicato, VPS o Kubernetes (indicare nelle note solo URL/vincoli di rete, mai token o credenziali).
+  - [ ] **Altro metodo / strumento alternativo** *(es. `sonar-scanner` CLI/container effimero in CI, Semgrep, CodeQL, Qodana, Snyk Code o workflow personalizzato)*: [...]
+  - [ ] **Proponi tu** *(l'AI proporrà il metodo più coerente con privacy del codice, budget e infrastruttura)*
+- **Quando eseguire i check e comportamento del Quality Gate:**
+  - [ ] Solo manuale / on-demand (es. prima di una milestone o release)
+  - [ ] Automatico in CI su ogni Push / Pull Request *(bloccante se il Quality Gate fallisce)*
+  - [ ] Automatico in CI in modalità informativa *(warning senza bloccare il merge)*
+  - [ ] Proponi tu
+- **Note o vincoli SonarQube (es. organizzazione cloud, project key, report coverage, esclusioni):** [...]
 
 ### 12.4 Normative applicabili (seleziona se note)
 - [ ] GDPR (utenti in Unione Europea)

@@ -69,6 +69,7 @@ flowchart LR
 | `redis` | `[es. redis:7-alpine]` | `6379` | — | Cache/code (se applicabile) |
 | `mailpit` | `[es. axllent/mailpit:v1.21]` | `1025 / 8025` | — | Cattura email in locale |
 | `minio` | `[es. minio/minio:...]` | `9000 / 9001` | `minio_data` | Emulazione S3 locale (se applicabile) |
+| `sonarqube` *(opz.)* | `[es. sonarqube:community (versione pinnata)]` | `127.0.0.1:9000` | `sonarqube_data` | Analisi statica & sicurezza locale (solo se scelto in `request.md` Sez. 12.3.1, consigliato profilo Docker dedicato) |
 
 - **Procedura di avvio da zero:**
   1. `cp .env.example .env`
@@ -141,7 +142,7 @@ flowchart LR
 3. **Typecheck / Compilazione** (fail su errori)
 4. **Verifica Migrazioni DB (`up -> down -> up`):** su DB effimero in CI verifica che tutte le migrazioni siano idempotenti, retrocompatibili e reversibili tramite `up` e `down`
 5. **Unit & Integration Tests** (con DB di servizio effimero in CI)
-6. **Security Checks:** secret scanning + dependency vulnerability audit (SCA) + SAST (coerenti con il Preset di sicurezza in `security.md`)
+6. **Security Checks:** secret scanning + dependency vulnerability audit (SCA) + SAST + eventuale **SonarQube** e Quality Gate (coerenti con `security.md` e `request.md` Sez. 12.3.1)
 7. **Build Artefatti / Immagine Docker** (verifica build produzione)
 
 ### 7.2 Stage della pipeline CD (su merge in `main` / tag release)

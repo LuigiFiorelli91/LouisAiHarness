@@ -57,6 +57,7 @@
 - [ ] **Validazione rigorosa e isolamento upload file:** `[Sì / Non applicabile]`
 - [ ] **Flussi GDPR (export dati, cancellazione/anonimizzazione, consensi):** `[Sì / Non applicabile]`
 - [ ] **Nessun dato sensibile/PII inviato in chiaro a servizi AI/LLM esterni:** `[Sì / Non applicabile]`
+- [ ] **Check statici e sicurezza con SonarQube (`request.md` Sez. 12.3.1):** `[Abilitato (Locale Docker / Cloud / Self-hosted / Altro) / Disabilitato / Da decidere]`
 
 ### 1.4 Deroghe di sicurezza confermate dall'utente (Rischi accettati)
 *(Compilare solo se l'utente ha scelto consapevolmente di ridurre un controllo raccomandato dall'AI; altrimenti scrivere `Nessuna deroga attiva`.)*
@@ -197,6 +198,11 @@ Indicare per ogni voce la contromisura concreta implementata (o `Non applicabile
 
 - **Analisi dipendenze (SCA):** `[es. pnpm audit / pip-audit / Dependabot / Trivy in CI — blocco build su vulnerabilità Critical/High con fix disponibile]`
 - **Analisi statica sicurezza (SAST):** `[es. Semgrep / CodeQL / Bandit / ESLint security rules]`
+- **SonarQube (Quality & Security Gate — da `request.md` Sez. 12.3.1):**
+  - **Stato:** `[Abilitato | Disabilitato — Non applicabile]`
+  - **Modalità:** `[Locale con Docker (Community Build su 127.0.0.1:9000) | Cloud (SonarQube Cloud / SonarCloud) | Server self-hosted aziendale | CLI / container scanner effimero | Alternativa custom]`
+  - **Esecuzione e Quality Gate:** `[Manuale / on-demand | CI bloccante | CI informativa]`
+  - **Sicurezza token e config:** `[SONAR_TOKEN esclusivamente in env/secret manager (mai nel codice o in sonar-project.properties); escludere directory di build, dipendenze e file sensibili]`
 - **Test di sicurezza automatici richiesti:** `[Test negativi per ogni endpoint protetto: nessun token -> 401, ruolo errato -> 403, risorsa altro utente/tenant -> 403/404]`
 
 ---

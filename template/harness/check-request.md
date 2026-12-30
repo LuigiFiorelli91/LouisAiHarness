@@ -88,7 +88,10 @@ Oltre ai segnaposto mancanti, verifica attivamente questi **7 segnali critici**:
    personali, login pubblico o pagamenti, raccomanda almeno `Preset B` (o `C`
    per dati sanitari/finanziari/multi-tenant critico) e verifica i check della
    Sezione 12.3 (pagamenti via PSP, 2FA admin, audit log, GDPR, upload sicuri,
-   privacy verso LLM).
+   privacy verso LLM). Se l'utente ha compilato (o vuole valutare) la **Sezione
+   12.3.1 (SonarQube)**, verifica che la modalità scelta (locale con Docker,
+   SonarQube Cloud, self-hosted aziendale o strumento alternativo) sia coerente
+   con privacy del codice, budget (repo privato vs pubblico), risorse locali e CI/CD.
 6. **Coerenza Piattaforma ↔ Funzionalità ↔ Notifiche Push / Real-Time:** segnala
    conflitti (es. app locale offline con multi-tenant/notifiche push, o app
    offline senza strategia sync). Se sono previste notifiche push o real-time
@@ -124,7 +127,9 @@ massimo per turno**, nell'ordine:
    `proponi tu` o scelta tra pacchetto `dist/` auto-installante, Docker+CI/CD, PaaS,
    solo locale), **gestione configurazioni** (Sezione 9.2: `proponi tu`, cartella
    `config/` nel BE con template non distruttivo, `.env`, multi-ambiente, Secret
-   Manager, ibrida o custom), Preset sicurezza, migrazioni DB e strategia changelog (se
+   Manager, ibrida o custom), Preset sicurezza, eventuale **SonarQube**
+   (Sezione 12.3.1: locale con Docker, Cloud, self-hosted, alternativa o `proponi tu`),
+   migrazioni DB e strategia changelog (se
    `proponi tu`, proponi subito uno stack, un deploy e una gestione configurazioni
    coerenti e chiedi conferma in blocco).
 
